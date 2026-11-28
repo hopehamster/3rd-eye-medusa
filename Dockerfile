@@ -26,7 +26,7 @@ COPY --from=builder /app/apps/backend/.medusa/server ./
 # The Oracle reads brand/canon markdown from ./canon at runtime.
 COPY --from=builder /app/apps/backend/canon ./canon
 
-RUN npm install --omit=dev --no-audit --no-fund
+RUN npm install --omit=dev --no-audit --no-fund --legacy-peer-deps
 
 EXPOSE 9000
 # Migrations are idempotent — safe to run on every start.
