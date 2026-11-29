@@ -32,19 +32,38 @@ import { useReducedMotion } from "framer-motion"
  * free-shipping popup (z-10) and the nav (z-40) stay above them.
  *
  * The files live in the repo under public/videos/.
+ *
+ * Download fix (issue #344): the resolution is chosen BEFORE any
+ * video file can start downloading. The component first renders only
+ * the poster still; an effect then reads the viewport width once and
+ * only after that decision is known is a <video> element mounted at
+ * all, carrying <source> elements for exactly one resolution — WebM
+ * first, MP4 as the fallback — so a wide screen never downloads a
+ * byte of the 1080p file and a narrow screen never downloads a byte
+ * of the 4K file. (The previous version mounted the 1080p MP4 with
+ * preload="auto" and swapped the src to 4K in an effect afterwards,
+ * so large screens paid for both downloads.) This hero sits above
+ * the fold, so it is deliberately NOT lazy-loaded: per Modern Web
+ * Guidance, lazy loading an LCP-region video would delay both its
+ * poster and its data; instead the saving comes from downloading
+ * exactly one file, in the best format the browser supports.
  */
-const VIDEO_1080 = "/videos/zen-fountain-hero-loop-1080.mp4"
-const VIDEO_4K = "/videos/zen-fountain-hero-loop-4k.mp4"
+const VIDEO_1080_WEBM = "/videos/zen-fountain-hero-loop-1080.webm"
+const VIDEO_1080_MP4 = "/videos/zen-fountain-hero-loop-1080.mp4"
+const VIDEO_4K_WEBM = "/videos/zen-fountain-hero-loop-4k.webm"
+const VIDEO_4K_MP4 = "/videos/zen-fountain-hero-loop-4k.mp4"
 const POSTER = "/videos/zen-fountain-poster-1920.jpg"
+const WIDE_VIEWPORT_MIN_WIDTH = 1600
 
 const FountainBackground = () => {
   const prefersReducedMotion = useReducedMotion()
-  const [src, setSrc] = useState(VIDEO_1080)
+  // null = the viewport has not been measured yet. No <video> is
+  // rendered in that state, so no video download can begin before
+  // the resolution choice is made.
+  const [isWideViewport, setIsWideViewport] = useState<boolean | null>(null)
 
   useEffect(() => {
-    if (window.innerWidth >= 1600) {
-      setSrc(VIDEO_4K)
-    }
+    setIsWideViewport(window.innerWidth >= WIDE_VIEWPORT_MIN_WIDTH)
   }, [])
 
   return (
@@ -52,7 +71,7 @@ const FountainBackground = () => {
       aria-hidden="true"
       className="pointer-events-none fixed inset-0 z-0 overflow-hidden"
     >
-      {prefersReducedMotion ? (
+      {prefersReducedMotion || isWideViewport === null ? (
         <img
           src={POSTER}
           alt=""
@@ -60,8 +79,7 @@ const FountainBackground = () => {
         />
       ) : (
         <video
-          key={src}
-          src={src}
+          key={isWideViewport ? "4k" : "1080"}
           poster={POSTER}
           className="h-full w-full object-cover object-[35%_50%]"
           autoPlay
@@ -69,7 +87,19 @@ const FountainBackground = () => {
           loop
           playsInline
           preload="auto"
-        />
+        >
+          {isWideViewport ? (
+            <>
+              <source src={VIDEO_4K_WEBM} type="video/webm" />
+              <source src={VIDEO_4K_MP4} type="video/mp4" />
+            </>
+          ) : (
+            <>
+              <source src={VIDEO_1080_WEBM} type="video/webm" />
+              <source src={VIDEO_1080_MP4} type="video/mp4" />
+            </>
+          )}
+        </video>
       )}
       <div className="absolute inset-0 bg-[#2E5339]/10" />
     </div>
