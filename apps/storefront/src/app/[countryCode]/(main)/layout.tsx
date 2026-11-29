@@ -39,7 +39,7 @@ export default async function PageLayout(props: { children: React.ReactNode }) {
           shippingOptions={shippingOptions}
         />
       )}
-      {/* Page content fades in once on landing (~400ms, quiet). */}
+      {/* Page content renders visible in the server output (issue #343). */}
       <PageFade>{props.children}</PageFade>
       <Footer />
     </>

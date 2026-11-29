@@ -26,13 +26,11 @@ import LocalizedClientLink from "@modules/common/components/localized-client-lin
  * follow-up). It used to be a hard-coded third-party URL, which meant the
  * biggest image on the site was not something the shop sells.
  *
- * Entrance (issue #198): on arrival the headline rises a few pixels and
- * fades in, then the photo, then the buttons, one after another over about
- * a second. Quiet and short — each step is half a second. No glow effects.
- *
- * Reduced motion: when the user prefers reduced motion, the entrance is
- * skipped entirely — the hero renders in its final state, no fade, no
- * rise, no stagger delays (same pattern as the store tiles, issue #203).
+ * Entrance (issue #198, removed in #343): the headline, photo, and
+ * buttons used to fade in staggered from opacity 0. Framer Motion baked
+ * that hidden state into the server-rendered output, so the hero could
+ * not paint until hydration. They now render in their final, visible
+ * state in the server output — no opacity-0 start, no stagger delays.
  *
  * Slow drift (issue #209): the photo breathes almost imperceptibly,
  * growing from 100% to 103% and back over about 20 seconds. The scale
@@ -59,13 +57,7 @@ const Hero = ({ product }: { product: HttpTypes.StoreProduct | null }) => {
     <section className="relative border-b border-paper-border paper-grain text-paper-text">
       <div className="content-container relative z-[2] grid grid-cols-1 items-center gap-10 py-20 small:grid-cols-2 small:gap-14 sm:py-28">
         <div className="rounded-specimen border border-paper-border bg-paper-bg/95 p-8 sm:p-12">
-          <motion.div
-            initial={
-              prefersReducedMotion ? false : { opacity: 0, y: 8 }
-            }
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5, ease: "easeOut" }}
-          >
+          <div>
             <p className="mb-5 font-humanist text-[12px] font-semibold uppercase tracking-[0.18em] text-paper-accent">
               Where AI meets the metaphysical arts — a wellness shop unlike any other.
             </p>
@@ -84,19 +76,8 @@ const Hero = ({ product }: { product: HttpTypes.StoreProduct | null }) => {
               actually is — color, cut, weight, and what people have
               traditionally reached for it for.
             </p>
-          </motion.div>
-          <motion.div
-            initial={
-              prefersReducedMotion ? false : { opacity: 0, y: 8 }
-            }
-            animate={{ opacity: 1, y: 0 }}
-            transition={{
-              duration: 0.5,
-              ease: "easeOut",
-              delay: prefersReducedMotion ? 0 : 0.5,
-            }}
-            className="mt-9 flex flex-wrap items-center gap-4"
-          >
+          </div>
+          <div className="mt-9 flex flex-wrap items-center gap-4">
             <LocalizedClientLink
               href="/oracle"
               className="inline-flex h-12 items-center justify-center rounded-specimen bg-paper-accent px-8 font-humanist text-[12px] font-semibold uppercase tracking-wider text-paper-raised transition-colors duration-200 hover:bg-[#24422D]"
@@ -109,21 +90,11 @@ const Hero = ({ product }: { product: HttpTypes.StoreProduct | null }) => {
             >
               Browse the shelves
             </LocalizedClientLink>
-          </motion.div>
+          </div>
         </div>
 
         {picture && (
-          <motion.div
-            initial={
-              prefersReducedMotion ? false : { opacity: 0, y: 8 }
-            }
-            animate={{ opacity: 1, y: 0 }}
-            transition={{
-              duration: 0.5,
-              ease: "easeOut",
-              delay: prefersReducedMotion ? 0 : 0.25,
-            }}
-          >
+          <div>
             <LocalizedClientLink
               href={product?.handle ? `/products/${product.handle}` : "/store"}
               className="specimen-card block overflow-hidden"
@@ -157,7 +128,7 @@ const Hero = ({ product }: { product: HttpTypes.StoreProduct | null }) => {
                 </span>
               </div>
             </LocalizedClientLink>
-          </motion.div>
+          </div>
         )}
       </div>
     </section>
