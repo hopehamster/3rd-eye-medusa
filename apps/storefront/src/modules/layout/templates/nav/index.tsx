@@ -84,6 +84,8 @@ export default async function Nav() {
               <img
                 src="/logo-mark.png"
                 alt=""
+                width={621}
+                height={398}
                 className="h-9 w-auto shrink-0"
               />
               3RD EYE <span className="text-paper-accent">SUPPLY</span>

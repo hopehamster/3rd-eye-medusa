@@ -180,7 +180,7 @@ const EditAddress: React.FC<EditAddressProps> = ({
                   label="City"
                   name="city"
                   required
-                  autoComplete="locality"
+                  autoComplete="address-level2"
                   defaultValue={address.city || undefined}
                   data-testid="city-input"
                 />
@@ -203,7 +203,7 @@ const EditAddress: React.FC<EditAddressProps> = ({
               <Input
                 label="Phone"
                 name="phone"
-                autoComplete="phone"
+                autoComplete="tel"
                 defaultValue={address.phone || undefined}
                 data-testid="phone-input"
               />

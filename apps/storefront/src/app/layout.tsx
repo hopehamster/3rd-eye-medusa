@@ -51,6 +51,12 @@ export default function RootLayout(props: { children: React.ReactNode }) {
       className={`dark ${fraunces.variable} ${inter.variable}`}
     >
       <body className="bg-cosmos-bg text-cosmos-text antialiased flex h-[100dvh] flex-col overflow-hidden">
+        <a
+          href="#main-content"
+          className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-[100] focus:rounded-specimen focus:border focus:border-paper-border focus:bg-paper-raised focus:px-4 focus:py-2 focus:text-paper-text focus:outline-none"
+        >
+          Skip to main content
+        </a>
         <PostHogProvider>
           <ScrollReset />
           <FilmGrain />
@@ -63,6 +69,8 @@ export default function RootLayout(props: { children: React.ReactNode }) {
             overlaying content, so no primary action can sit underneath it.
           */}
           <main
+            id="main-content"
+            tabIndex={-1}
             data-scroll-root
             className="relative flex-1 min-h-0 overflow-y-auto"
           >

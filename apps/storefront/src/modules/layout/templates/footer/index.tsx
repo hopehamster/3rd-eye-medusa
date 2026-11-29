@@ -38,6 +38,8 @@ export default async function Footer() {
               <img
                 src="/logo.png"
                 alt="3rd Eye Supply"
+                width={887}
+                height={552}
                 className="h-24 w-auto mb-5"
               />
               <FooterLiftLink
