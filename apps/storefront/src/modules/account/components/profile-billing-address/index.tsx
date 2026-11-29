@@ -127,7 +127,7 @@ const ProfileBillingAddress: React.FC<MyInformationProps> = ({
             label="Phone"
             name="phone"
             type="phone"
-            autoComplete="phone"
+            autoComplete="tel"
             required
             defaultValue={billingAddress?.phone ?? customer?.phone ?? ""}
             data-testid="billing-phone-input"
@@ -135,6 +135,7 @@ const ProfileBillingAddress: React.FC<MyInformationProps> = ({
           <Input
             label="Address"
             name="address_1"
+            autoComplete="address-line1"
             defaultValue={billingAddress?.address_1 || undefined}
             required
             data-testid="billing-address-1-input"
@@ -149,6 +150,7 @@ const ProfileBillingAddress: React.FC<MyInformationProps> = ({
             <Input
               label="Postal code"
               name="postal_code"
+              autoComplete="postal-code"
               defaultValue={billingAddress?.postal_code || undefined}
               required
               data-testid="billing-postcal-code-input"

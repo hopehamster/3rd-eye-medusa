@@ -109,7 +109,7 @@ const AddAddress = ({
                   label="City"
                   name="city"
                   required
-                  autoComplete="locality"
+                  autoComplete="address-level2"
                   data-testid="city-input"
                 />
               </div>
@@ -129,7 +129,7 @@ const AddAddress = ({
               <Input
                 label="Phone"
                 name="phone"
-                autoComplete="phone"
+                autoComplete="tel"
                 data-testid="phone-input"
               />
             </div>
