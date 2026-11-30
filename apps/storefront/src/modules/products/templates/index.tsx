@@ -4,7 +4,8 @@ import ImageGallery from "@modules/products/components/image-gallery"
 import { hasReal3DModel } from "@modules/products/components/crystal-viewer/stone-profile"
 import BuyBoxTrust from "@modules/products/components/buy-box-trust"
 import ProductActions from "@modules/products/components/product-actions"
-import ProductTabs from "@modules/products/components/product-tabs"
+import Breadcrumbs from "@modules/common/components/breadcrumbs"
+import { getProductShelf } from "@modules/store/data/shelves"
 import ProductViewTracker from "@modules/products/components/product-view-tracker"
 import RelatedProducts from "@modules/products/components/related-products"
 import RitualBlock from "@modules/products/components/ritual-block"
@@ -35,7 +36,10 @@ type ProductTemplateProps = {
  * the customer and the price. On mobile the panel leads and the gallery
  * follows, so price + add-to-cart are in the first viewport at 390 too.
  *
- * Below the fold: story + ritual block, shipping/returns, related pieces.
+ * Below the fold: story + ritual block, related pieces. Shipping,
+ * returns, and payment are stated once, in the BuyBoxTrust block in
+ * the panel below the buy block (#359) — the old below-fold
+ * Shipping & Returns tab repeated them and is gone.
  */
 const ProductTemplate: React.FC<ProductTemplateProps> = ({
   product,
@@ -47,6 +51,20 @@ const ProductTemplate: React.FC<ProductTemplateProps> = ({
     return notFound()
   }
 
+  // Breadcrumb (#357): Store, then the product's own shelf, then the
+  // product. A product on no shelf skips the middle step.
+  const shelf = getProductShelf(product)
+  const breadcrumbItems = [
+    { label: "Store", href: "/store" },
+    ...(shelf
+      ? [{ label: shelf.label, href: `/store/shelf/${shelf.intent}` }]
+      : []),
+    {
+      label: product.title ?? "Product",
+      href: product.handle ? `/products/${product.handle}` : undefined,
+    },
+  ]
+
   return (
     <div className="bg-paper-bg paper-grain text-paper-text font-humanist">
       <ProductViewTracker
@@ -55,6 +73,9 @@ const ProductTemplate: React.FC<ProductTemplateProps> = ({
         handle={product.handle ?? undefined}
       />
       <div className="max-w-6xl mx-auto px-6 py-12" data-testid="product-container">
+        <div className="mb-10">
+          <Breadcrumbs items={breadcrumbItems} />
+        </div>
         <div className="grid grid-cols-1 small:grid-cols-12 gap-12 items-start">
           <div className="order-2 w-full min-w-0 small:order-1 small:col-span-7 small:sticky small:top-24">
             {/* Keyed by handle so a soft navigation to another product
@@ -95,10 +116,6 @@ const ProductTemplate: React.FC<ProductTemplateProps> = ({
         </div>
 
         <RitualBlock product={product} />
-
-        <div className="mt-12 max-w-3xl">
-          <ProductTabs product={product} />
-        </div>
       </div>
       <div
         className="content-container pb-16 small:pb-24"

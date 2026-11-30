@@ -3,6 +3,7 @@ import Image from "next/image"
 import { HttpTypes } from "@medusajs/types"
 
 import LocalizedClientLink from "@modules/common/components/localized-client-link"
+import Breadcrumbs from "@modules/common/components/breadcrumbs"
 import ShelfCount from "@modules/store/components/shelf-count"
 import ShelfProductCard from "@modules/store/components/shelf-product-card"
 import {
@@ -87,6 +88,15 @@ export default function ShelfTemplate({
     <div className="paper-grain bg-paper-bg text-paper-text">
       {/* Editorial header */}
       <header className="content-container relative z-[2] pb-8 pt-10">
+        {/* Breadcrumb (#357): Store, then this shelf. */}
+        <div className="mb-8">
+          <Breadcrumbs
+            items={[
+              { label: "Store", href: "/store" },
+              { label: shelf.label, href: `/store/shelf/${shelf.intent}` },
+            ]}
+          />
+        </div>
         <div className="grid gap-8 small:grid-cols-2 small:items-center">
           <div>
             <h1 className="font-display text-5xl font-light leading-[1.05] tracking-tight small:text-6xl">

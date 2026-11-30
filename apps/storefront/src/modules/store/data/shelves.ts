@@ -229,6 +229,26 @@ export const filterShelfProducts = <
   return [...curated, ...tagged]
 }
 
+/**
+ * The one shelf a product belongs to, for the product page breadcrumb
+ * (#357). Same membership rules as filterShelfProducts — metadata
+ * intents first, the curated handle lists as fallback — and the first
+ * matching shelf in SHELVES order wins, so the breadcrumb names the
+ * same shelf the store page would file the piece under. Undefined
+ * when the product is on no shelf.
+ */
+export const getProductShelf = (product: {
+  handle?: string | null
+  metadata?: Record<string, unknown> | null
+}): ShelfDefinition | undefined => {
+  const intents = productIntents(product)
+  return SHELVES.find(
+    (shelf) =>
+      intents.includes(shelf.intent) ||
+      (product.handle != null && shelf.handles.includes(product.handle))
+  )
+}
+
 /** The catalogue fields a shelf card needs to picture and name a product. */
 type ShelfProductLike = {
   handle?: string | null

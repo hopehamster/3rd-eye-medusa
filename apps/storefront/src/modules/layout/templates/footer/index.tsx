@@ -143,7 +143,7 @@ export default async function Footer() {
                       href="/oracle"
                       className="font-humanist text-[13px] text-paper-muted leading-relaxed block hover:text-paper-accent hover:translate-x-0.5 transition-all mb-2.5"
                     >
-                      The Oracle
+                      The Oracles
                     </FooterLiftLink>
                   </li>
                   <li>
