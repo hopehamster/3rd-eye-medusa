@@ -1,16 +1,59 @@
 import { login } from "@lib/data/customer"
 import { LOGIN_VIEW } from "@modules/account/templates/login-template"
-import ErrorMessage from "@modules/checkout/components/error-message"
 import { SubmitButton } from "@modules/checkout/components/submit-button"
 import Input from "@modules/common/components/input"
-import { useActionState } from "react"
+import { PageAlert } from "@modules/common/components/ui"
+import {
+  FieldErrors,
+  blockInvalidSubmit,
+  fieldErrorFromMessage,
+  focusFirstFieldError,
+} from "@lib/util/field-errors"
+import { useActionState, useEffect, useRef, useState } from "react"
 
 type Props = {
   setCurrentView: (view: LOGIN_VIEW) => void
 }
 
+const LOGIN_FIELD_NAMES = ["email", "password"]
+
 const Login = ({ setCurrentView }: Props) => {
   const [message, formAction] = useActionState(login, null)
+  const [fieldErrors, setFieldErrors] = useState<FieldErrors>({})
+  const [pageError, setPageError] = useState<string | null>(null)
+  const formRef = useRef<HTMLFormElement>(null)
+
+  // A service failure that names a field goes to that field; the rest are
+  // page-level and go to the alert at the top of the form (#351, #352).
+  useEffect(() => {
+    if (message?.state !== "error") {
+      return
+    }
+    const mapped = fieldErrorFromMessage(message.error, LOGIN_FIELD_NAMES)
+    if (mapped) {
+      const next = { [mapped.field]: mapped.message }
+      setFieldErrors(next)
+      setPageError(null)
+      requestAnimationFrame(() => focusFirstFieldError(formRef.current, next))
+    } else {
+      setFieldErrors({})
+      setPageError(message.error)
+    }
+  }, [message])
+
+  const clearFieldError = (name?: string) => {
+    if (!name) {
+      return
+    }
+    setFieldErrors((prev) => {
+      if (!prev[name]) {
+        return prev
+      }
+      const next = { ...prev }
+      delete next[name]
+      return next
+    })
+  }
 
   return (
     <div
@@ -30,7 +73,19 @@ const Login = ({ setCurrentView }: Props) => {
           Please verify your email, then sign in.
         </div>
       )}
-      <form className="w-full" action={formAction}>
+      <form
+        className="w-full"
+        ref={formRef}
+        action={formAction}
+        onSubmit={(event) => {
+          setPageError(null)
+          blockInvalidSubmit(event, setFieldErrors)
+        }}
+        onChange={(event) =>
+          clearFieldError((event.target as HTMLInputElement).name)
+        }
+      >
+        <PageAlert message={pageError} data-testid="login-error-message" />
         <div className="flex flex-col w-full gap-y-2">
           <Input
             label="Email"
@@ -39,6 +94,7 @@ const Login = ({ setCurrentView }: Props) => {
             title="Enter a valid email address."
             autoComplete="email"
             required
+            error={fieldErrors["email"]}
             data-testid="email-input"
           />
           <Input
@@ -47,13 +103,10 @@ const Login = ({ setCurrentView }: Props) => {
             type="password"
             autoComplete="current-password"
             required
+            error={fieldErrors["password"]}
             data-testid="password-input"
           />
         </div>
-        <ErrorMessage
-          error={message?.state === "error" ? message.error : null}
-          data-testid="login-error-message"
-        />
         <SubmitButton data-testid="sign-in-button" className="w-full mt-6">
           Sign in
         </SubmitButton>
