@@ -19,7 +19,7 @@ const GuidesPreview = async () => {
         <p className="text-xs uppercase tracking-widest text-cosmos-gold mb-2">
           From the canon
         </p>
-        <h2 className="text-3xl font-light font-display text-cosmos-text">
+        <h2 className="type-h2 text-paper-text">
           Learn the craft
         </h2>
         <p className="text-cosmos-muted mt-2 max-w-xl mx-auto">

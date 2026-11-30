@@ -20,7 +20,7 @@ const OracleFrontDoor = () => {
       <div className="content-container py-16 small:py-24">
         <div className="grid grid-cols-1 gap-10 small:grid-cols-2 small:gap-16">
           <div>
-            <h2 className="font-display text-4xl font-light tracking-tight small:text-5xl">
+            <h2 className="type-h2">
               The Oracle keeps the counter.
             </h2>
             <p className="mt-5 max-w-md font-humanist text-base leading-7 text-paper-raised/85">

@@ -38,18 +38,18 @@ const CheckoutProgress = ({
       aria-valuemax={TOTAL_STEPS}
       aria-valuenow={currentStep + 1}
       data-testid="checkout-progress"
-      className="mb-8 h-0.5 w-full bg-ui-border-base"
+      className="mb-8 h-0.5 w-full bg-paper-border"
     >
       {prefersReducedMotion ? (
         <div
           data-testid="checkout-progress-fill"
-          className="h-full bg-cosmos-gold"
+          className="h-full bg-paper-accent"
           style={{ width: `${progress * 100}%` }}
         />
       ) : (
         <motion.div
           data-testid="checkout-progress-fill"
-          className="h-full origin-left bg-cosmos-gold"
+          className="h-full origin-left bg-paper-accent"
           initial={false}
           animate={{ scaleX: progress }}
           transition={{ duration: 0.4, ease: "easeOut" }}

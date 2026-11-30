@@ -230,7 +230,7 @@ export default function OracleQuiz({ onComplete }: OracleQuizProps) {
         ))}
       </div>
 
-      <h2 className="mb-2 font-display text-3xl font-light text-paper-text">
+      <h2 className="type-h2 text-paper-text mb-2">
         {question.question}
       </h2>
       <p className="mb-6 font-humanist text-sm text-paper-faint">

@@ -33,7 +33,7 @@ const EmptyCartMessage = () => {
       aria-hidden="true"
       viewBox="0 0 120 84"
       fill="none"
-      className="mb-8 h-16 w-auto text-ui-fg-subtle opacity-40"
+      className="mb-8 h-16 w-auto text-paper-muted opacity-40"
     >
       <path
         d="M60 6C86 6 110 26 110 50C110 70 88 78 60 78C32 78 10 70 10 50C10 26 34 6 60 6Z"
@@ -61,11 +61,11 @@ const EmptyCartMessage = () => {
       {illustration}
       <Heading
         level="h1"
-        className="flex flex-row text-3xl-regular gap-x-2 items-baseline"
+        className="flex flex-row text-3xl gap-x-2 items-baseline"
       >
         Cart
       </Heading>
-      <Text className="text-base-regular mt-4 mb-6 max-w-[32rem]">
+      <Text className="text-base mt-4 mb-6 max-w-[32rem]">
         You don&apos;t have anything in your cart. Let&apos;s change that, use
         the link below to start browsing our products.
       </Text>

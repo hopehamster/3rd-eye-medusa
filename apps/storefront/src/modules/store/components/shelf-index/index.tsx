@@ -34,7 +34,7 @@ export default async function ShelfIndex({
     <section className="paper-grain bg-paper-bg text-paper-text">
       <div className="content-container relative z-[2] pb-10 pt-12">
         <div className="bg-paper-surface border border-paper-border rounded-specimen px-6 py-5 mb-8">
-          <h2 className="font-display text-4xl font-light tracking-tight small:text-5xl">
+          <h2 className="type-h2">
             What are you shopping for?
           </h2>
           <p className="mt-3 max-w-xl font-humanist text-[16px] leading-relaxed text-paper-muted">

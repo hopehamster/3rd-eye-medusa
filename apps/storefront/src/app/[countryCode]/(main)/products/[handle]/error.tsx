@@ -23,7 +23,7 @@ export default function ProductError({
 
   return (
     <div className="content-container flex flex-col items-center justify-center gap-6 py-24 text-center">
-      <h1 className="font-display text-2xl text-paper-text">
+      <h1 className="type-h1 text-paper-text">
         This piece isn&apos;t available right now
       </h1>
       <p className="max-w-md text-sm text-paper-text-muted">

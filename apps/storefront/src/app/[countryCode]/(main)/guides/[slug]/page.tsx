@@ -91,7 +91,7 @@ export default async function GuidePage({
       <p className="text-xs uppercase tracking-widest text-violet-400 mb-3">
         3rd Eye Supply Guide
       </p>
-      <h1 className="text-3xl font-semibold mb-2">{guide.title}</h1>
+      <h1 className="type-h1 mb-2">{guide.title}</h1>
       {guide.topics.length > 0 && (
         <p className="text-sm text-gray-400 mb-8">{guide.topics.join(" · ")}</p>
       )}

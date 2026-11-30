@@ -12,7 +12,7 @@ const RitualBuilderHome = () => {
     <section className="paper-grain text-paper-text">
       <div className="content-container relative z-[2] py-16 small:py-20">
         <div className="mx-auto max-w-3xl rounded-specimen border border-paper-border bg-paper-raised p-8">
-          <h2 className="font-display text-4xl font-light tracking-tight text-paper-text">
+          <h2 className="type-h2 text-paper-text">
             Bought the stones? The Ritual Builder puts them to work.
           </h2>
           <p className="mt-4 font-humanist text-base leading-7 text-paper-muted">

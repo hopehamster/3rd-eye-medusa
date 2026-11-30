@@ -240,7 +240,7 @@ export default function RitualBuilder({
 
       {step === 0 && (
         <div>
-          <h2 className="text-2xl font-semibold mb-2">
+          <h2 className="type-h2 mb-2">
             What are you building this ritual for?
           </h2>
           <p className="text-sm text-gray-400 mb-6">
@@ -269,7 +269,7 @@ export default function RitualBuilder({
 
       {step === 1 && intention && (
         <div>
-          <h2 className="text-2xl font-semibold mb-2">
+          <h2 className="type-h2 mb-2">
             Choose your components
           </h2>
           <p className="text-sm text-gray-400 mb-6">
@@ -347,7 +347,7 @@ export default function RitualBuilder({
           <p className="text-xs uppercase tracking-widest text-violet-400 mb-2">
             Your {intention.label} ritual
           </p>
-          <h2 className="text-2xl font-semibold mb-6">
+          <h2 className="type-h2 mb-6">
             {selectedProducts.length} {selectedProducts.length === 1 ? "piece" : "pieces"},
             one working
           </h2>

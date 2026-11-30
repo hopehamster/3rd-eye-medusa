@@ -22,7 +22,7 @@ const QuizGreeter = () => {
         <div className="mx-auto max-w-3xl rounded-specimen border border-paper-border bg-paper-raised p-8">
         <div className="grid grid-cols-1 gap-10 small:grid-cols-[1fr_1.2fr] small:gap-16">
           <div>
-            <h2 className="font-display text-4xl font-light tracking-tight text-paper-text">
+            <h2 className="type-h2 text-paper-text">
               Not sure where to begin?
             </h2>
             <p className="mt-4 max-w-md font-humanist text-base leading-7 text-paper-muted">

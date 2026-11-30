@@ -23,7 +23,7 @@ export default async function GuidesPage({
       <p className="text-xs uppercase tracking-widest text-violet-400 mb-3">
         The Canon
       </p>
-      <h1 className="text-3xl font-semibold mb-2">Guides</h1>
+      <h1 className="type-h1 mb-2">Guides</h1>
       <p className="text-gray-400 mb-10 max-w-2xl">
         Plain-language guides on the metaphysical basics — crystals, cleansing,
         rituals, moon work, and more. The same knowledge the Oracle draws on.

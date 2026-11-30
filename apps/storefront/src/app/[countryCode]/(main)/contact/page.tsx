@@ -15,7 +15,7 @@ export default async function ContactPage() {
     <div className="bg-paper-bg paper-grain text-paper-text">
       <div className="relative z-[2] mx-auto max-w-4xl px-6 py-12">
         <header className="mb-10 max-w-2xl">
-          <h1 className="font-display text-4xl small:text-5xl font-light tracking-tight text-paper-text mb-4">
+          <h1 className="type-h1 text-paper-text mb-4">
             Contact
           </h1>
           <p className="font-humanist text-paper-muted leading-7">
@@ -29,22 +29,22 @@ export default async function ContactPage() {
         </header>
 
         <section>
-          <h2 className="font-display text-2xl font-light tracking-tight text-paper-text mt-12 mb-4">
+          <h2 className="type-h2 text-paper-text mt-12 mb-4">
             The one route: email
           </h2>
-          <p className="font-humanist text-[15px] leading-7 text-paper-text">
+          <p className="font-humanist text-base leading-7 text-paper-text">
             <strong className="font-semibold">support@3rdeyesupply.com</strong>
           </p>
-          <p className="mt-4 font-humanist text-[15px] leading-7 text-paper-text">
+          <p className="mt-4 font-humanist text-base leading-7 text-paper-text">
             Orders, returns, damaged parcels, payment questions and data requests
             all go there. It is the only support channel we run, and it keeps a
             written record of every return and dispute — which protects you as
             much as it protects us.
           </p>
-          <p className="mt-4 font-humanist text-[15px] leading-7 text-paper-text">
+          <p className="mt-4 font-humanist text-base leading-7 text-paper-text">
             Put the subject line to work. It is how messages get sorted:
           </p>
-          <ul className="mt-5 list-disc pl-5 space-y-2 font-humanist text-[15px] leading-7 text-paper-text marker:text-paper-border">
+          <ul className="mt-5 list-disc pl-5 space-y-2 font-humanist text-base leading-7 text-paper-text marker:text-paper-border">
             <li>
               <strong className="font-semibold">Order #1234 — question.</strong>{" "}
               Anything about an order you have already placed.
@@ -69,10 +69,10 @@ export default async function ContactPage() {
         </section>
 
         <section>
-          <h2 className="font-display text-2xl font-light tracking-tight text-paper-text mt-12 mb-4">
+          <h2 className="type-h2 text-paper-text mt-12 mb-4">
             What to put in the message
           </h2>
-          <ul className="mt-5 list-disc pl-5 space-y-2 font-humanist text-[15px] leading-7 text-paper-text marker:text-paper-border">
+          <ul className="mt-5 list-disc pl-5 space-y-2 font-humanist text-base leading-7 text-paper-text marker:text-paper-border">
             <li>
               Your order number if there is one, and the email address you used at
               checkout. The two together let us find the order without a round
@@ -92,17 +92,17 @@ export default async function ContactPage() {
               an answer. It saves a step if we know what outcome you are after.
             </li>
           </ul>
-          <p className="mt-5 font-humanist text-[15px] leading-7 text-paper-text">
+          <p className="mt-5 font-humanist text-base leading-7 text-paper-text">
             Please do not send card numbers, passwords or identity documents. We
             never need them, and email is not a safe place for them.
           </p>
         </section>
 
         <section>
-          <h2 className="font-display text-2xl font-light tracking-tight text-paper-text mt-12 mb-4">
+          <h2 className="type-h2 text-paper-text mt-12 mb-4">
             When to expect a reply
           </h2>
-          <p className="font-humanist text-[15px] leading-7 text-paper-text">
+          <p className="font-humanist text-base leading-7 text-paper-text">
             We aim to answer within{" "}
             <strong className="font-semibold">[FILL: response time]</strong> on
             business days, Monday to Friday, excluding US public holidays.
@@ -110,13 +110,13 @@ export default async function ContactPage() {
             queue up behind each other, so a Monday morning backlog is normal and
             is not a sign that nothing is happening.
           </p>
-          <p className="mt-4 font-humanist text-[15px] leading-7 text-paper-text">
+          <p className="mt-4 font-humanist text-base leading-7 text-paper-text">
             Some things genuinely take longer, and we will say so when they do:
             carrier traces, customs enquiries, and supplier investigations into a
             missing parcel. We will give you a date by which we expect to know
             more, rather than leave you guessing.
           </p>
-          <p className="mt-4 font-humanist text-[15px] leading-7 text-paper-text">
+          <p className="mt-4 font-humanist text-base leading-7 text-paper-text">
             If our stated window has passed and you have heard nothing, send a
             follow-up on the same thread. That is not rude, and it will not push
             you to the back of anything — it moves a message that has sunk.
@@ -124,17 +124,17 @@ export default async function ContactPage() {
         </section>
 
         <section>
-          <h2 className="font-display text-2xl font-light tracking-tight text-paper-text mt-12 mb-4">
+          <h2 className="type-h2 text-paper-text mt-12 mb-4">
             Post, and notices
           </h2>
-          <p className="font-humanist text-[15px] leading-7 text-paper-text">
+          <p className="font-humanist text-base leading-7 text-paper-text">
             For anything that has to go by post — a statutory notice, a formal
             complaint, or a return we have authorised — the address is{" "}
             <strong className="font-semibold">[FILL: business address]</strong>.
             That is the address for service on [FILL: registered business name],
             trading as 3rd Eye Supply, a sole proprietorship in Las Vegas, Nevada.
           </p>
-          <p className="mt-4 font-humanist text-[15px] leading-7 text-paper-text">
+          <p className="mt-4 font-humanist text-base leading-7 text-paper-text">
             Please do not post a return until we have replied. Unannounced
             parcels, and parcels sent to the address printed on the shipping
             label — that is the supplier&rsquo;s warehouse, often overseas — will
@@ -143,10 +143,10 @@ export default async function ContactPage() {
         </section>
 
         <section>
-          <h2 className="font-display text-2xl font-light tracking-tight text-paper-text mt-12 mb-4">
+          <h2 className="type-h2 text-paper-text mt-12 mb-4">
             EU responsible person
           </h2>
-          <p className="font-humanist text-[15px] leading-7 text-paper-text">
+          <p className="font-humanist text-base leading-7 text-paper-text">
             For products placed on the European Union market, the responsible
             economic operator established in the Union is{" "}
             <strong className="font-semibold">
@@ -159,10 +159,10 @@ export default async function ContactPage() {
         </section>
 
         <section>
-          <h2 className="font-display text-2xl font-light tracking-tight text-paper-text mt-12 mb-4">
+          <h2 className="type-h2 text-paper-text mt-12 mb-4">
             Payments and card disputes
           </h2>
-          <p className="font-humanist text-[15px] leading-7 text-paper-text">
+          <p className="font-humanist text-base leading-7 text-paper-text">
             Cards are processed by Stripe, and the charge appears on your
             statement as{" "}
             <strong className="font-semibold">the business name Stripe holds for us</strong>
@@ -174,10 +174,10 @@ export default async function ContactPage() {
         </section>
 
         <section>
-          <h2 className="font-display text-2xl font-light tracking-tight text-paper-text mt-12 mb-4">
+          <h2 className="type-h2 text-paper-text mt-12 mb-4">
             Before you write
           </h2>
-          <p className="font-humanist text-[15px] leading-7 text-paper-text">
+          <p className="font-humanist text-base leading-7 text-paper-text">
             Three pages answer most of what lands in the inbox. Shipping &amp;
             Delivery covers dispatch times, delivery estimates, split parcels,
             tracking that has gone quiet, and who pays import VAT and duty.

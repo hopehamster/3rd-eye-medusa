@@ -30,7 +30,7 @@ export default function OracleExperience({
     <div className="bg-paper-bg paper-grain text-paper-text">
       <div className="relative z-[2] mx-auto max-w-4xl px-6 py-12">
         <div className="mb-10 max-w-2xl">
-          <h1 className="font-display text-4xl small:text-5xl font-light tracking-tight text-paper-text mb-4">
+          <h1 className="type-h1 text-paper-text mb-4">
             Ask the Oracle
           </h1>
           <p className="font-humanist text-paper-muted leading-7">

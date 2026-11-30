@@ -2,7 +2,7 @@ import Spinner from "@modules/common/icons/spinner"
 
 export default function Loading() {
   return (
-    <div className="w-full text-ui-fg-base">
+    <div className="w-full text-paper-text">
       {/*
         Spinner is fixed to the centre of the content area, not centred in
         its box: below `small` the AccountNav stacks above this cell and its
