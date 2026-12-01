@@ -75,7 +75,7 @@ const DeleteButton = ({
       )}
     >
       <button
-        className="flex gap-x-1 text-paper-muted hover:text-paper-text cursor-pointer"
+        className="flex items-center justify-center gap-x-1 min-h-[44px] min-w-[44px] text-paper-muted hover:text-paper-text cursor-pointer"
         onClick={() => handleDelete(id)}
         data-testid={dataTestId}
       >
