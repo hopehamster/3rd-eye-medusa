@@ -6,17 +6,22 @@ import { mapKeys } from "lodash"
 import React, { useEffect, useMemo, useState } from "react"
 import AddressSelect from "../address-select"
 import CountrySelect from "../country-select"
+import { FieldErrors } from "@lib/util/field-errors"
 
 const ShippingAddress = ({
   customer,
   cart,
   checked,
   onChange,
+  errors,
+  onClearError,
 }: {
   customer: HttpTypes.StoreCustomer | null
   cart: HttpTypes.StoreCart | null
   checked: boolean
   onChange: () => void
+  errors?: FieldErrors
+  onClearError?: (name: string) => void
 }) => {
   const [formData, setFormData] = useState<Record<string, string>>({
     "shipping_address.first_name": cart?.shipping_address?.first_name || "",
@@ -88,6 +93,7 @@ const ShippingAddress = ({
       HTMLInputElement | HTMLInputElement | HTMLSelectElement
     >
   ) => {
+    onClearError?.(e.target.name)
     setFormData({
       ...formData,
       [e.target.name]: e.target.value,
@@ -116,6 +122,7 @@ const ShippingAddress = ({
         <Input
           label="First name"
           name="shipping_address.first_name"
+          error={errors?.["shipping_address.first_name"]}
           autoComplete="given-name"
           value={formData["shipping_address.first_name"]}
           onChange={handleChange}
@@ -125,6 +132,7 @@ const ShippingAddress = ({
         <Input
           label="Last name"
           name="shipping_address.last_name"
+          error={errors?.["shipping_address.last_name"]}
           autoComplete="family-name"
           value={formData["shipping_address.last_name"]}
           onChange={handleChange}
@@ -134,6 +142,7 @@ const ShippingAddress = ({
         <Input
           label="Address"
           name="shipping_address.address_1"
+          error={errors?.["shipping_address.address_1"]}
           autoComplete="address-line1"
           value={formData["shipping_address.address_1"]}
           onChange={handleChange}
@@ -143,6 +152,7 @@ const ShippingAddress = ({
         <Input
           label="Company"
           name="shipping_address.company"
+          error={errors?.["shipping_address.company"]}
           value={formData["shipping_address.company"]}
           onChange={handleChange}
           autoComplete="organization"
@@ -151,6 +161,7 @@ const ShippingAddress = ({
         <Input
           label="Postal code"
           name="shipping_address.postal_code"
+          error={errors?.["shipping_address.postal_code"]}
           autoComplete="postal-code"
           value={formData["shipping_address.postal_code"]}
           onChange={handleChange}
@@ -160,6 +171,7 @@ const ShippingAddress = ({
         <Input
           label="City"
           name="shipping_address.city"
+          error={errors?.["shipping_address.city"]}
           autoComplete="address-level2"
           value={formData["shipping_address.city"]}
           onChange={handleChange}
@@ -168,6 +180,7 @@ const ShippingAddress = ({
         />
         <CountrySelect
           name="shipping_address.country_code"
+          error={errors?.["shipping_address.country_code"]}
           autoComplete="country"
           region={cart?.region}
           value={formData["shipping_address.country_code"]}
@@ -178,6 +191,7 @@ const ShippingAddress = ({
         <Input
           label="State / Province"
           name="shipping_address.province"
+          error={errors?.["shipping_address.province"]}
           autoComplete="address-level1"
           value={formData["shipping_address.province"]}
           onChange={handleChange}
@@ -197,6 +211,7 @@ const ShippingAddress = ({
         <Input
           label="Email"
           name="email"
+          error={errors?.["email"]}
           type="email"
           title="Enter a valid email address."
           autoComplete="email"
@@ -208,6 +223,7 @@ const ShippingAddress = ({
         <Input
           label="Phone"
           name="shipping_address.phone"
+          error={errors?.["shipping_address.phone"]}
           autoComplete="tel"
           value={formData["shipping_address.phone"]}
           onChange={handleChange}

@@ -5,12 +5,11 @@ import { placeOrder } from "@lib/data/cart"
 import { CheckCircleMiniSolid } from "@medusajs/icons"
 import { getPaymentErrorMessage } from "@lib/util/payment-error"
 import { HttpTypes } from "@medusajs/types"
-import { Button } from "@modules/common/components/ui"
+import { Button, PageAlert } from "@modules/common/components/ui"
 import { useElements, useStripe } from "@stripe/react-stripe-js"
 import { motion, useReducedMotion } from "framer-motion"
 import { useParams } from "next/navigation"
 import React, { useState } from "react"
-import ErrorMessage from "../error-message"
 
 // How long the green confirmed state stays visible before the order is
 // placed. placeOrder redirects to the confirmation page on success, so
@@ -222,8 +221,8 @@ const StripePaymentButton = ({
           "Place order"
         )}
       </Button>
-      <ErrorMessage
-        error={errorMessage}
+      <PageAlert
+        message={errorMessage}
         data-testid="stripe-payment-error-message"
       />
     </>
@@ -295,8 +294,8 @@ const ManualTestPaymentButton = ({ notReady }: { notReady: boolean }) => {
           "Place order"
         )}
       </Button>
-      <ErrorMessage
-        error={errorMessage}
+      <PageAlert
+        message={errorMessage}
         data-testid="manual-payment-error-message"
       />
     </>

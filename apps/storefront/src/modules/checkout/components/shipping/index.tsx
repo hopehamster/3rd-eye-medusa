@@ -5,11 +5,10 @@ import { calculatePriceForShippingOption } from "@lib/data/fulfillment"
 import { convertToLocale } from "@lib/util/money"
 import { CheckCircleSolid, Loader } from "@medusajs/icons"
 import { HttpTypes } from "@medusajs/types"
-import ErrorMessage from "@modules/checkout/components/error-message"
 import CheckoutStepSlide from "@modules/checkout/components/checkout-step-slide"
 import Divider from "@modules/common/components/divider"
 import MedusaRadio from "@modules/common/components/radio"
-import { Button, clx, Heading, Text } from "@modules/common/components/ui"
+import { Button, PageAlert, clx, Heading, Text } from "@modules/common/components/ui"
 import { usePathname, useRouter, useSearchParams } from "next/navigation"
 import { useEffect, useState } from "react"
 
@@ -114,6 +113,10 @@ const Shipping: React.FC<ShippingProps> = ({
     router.push(pathname + "?step=delivery", { scroll: false })
   }
 
+  const handleBack = () => {
+    router.push(pathname + "?step=address", { scroll: false })
+  }
+
   const handleSubmit = () => {
     router.push(pathname + "?step=payment", { scroll: false })
   }
@@ -174,7 +177,14 @@ const Shipping: React.FC<ShippingProps> = ({
           cart?.shipping_address &&
           cart?.billing_address &&
           cart?.email && (
-            <Text>
+            <Text className="flex items-center gap-x-4">
+              <button
+                onClick={handleBack}
+                className="text-ui-fg-interactive hover:text-ui-fg-interactive-hover"
+                data-testid="back-delivery-button"
+              >
+                Back
+              </button>
               <button
                 onClick={handleEdit}
                 className="text-ui-fg-interactive hover:text-ui-fg-interactive-hover"
@@ -368,12 +378,12 @@ const Shipping: React.FC<ShippingProps> = ({
           )}
 
           <div>
-            <ErrorMessage
-              error={error}
+            <PageAlert
+              message={error}
               data-testid="delivery-option-error-message"
             />
             <Button
-              size="large"
+              size="medium"
               className="mt"
               onClick={handleSubmit}
               isLoading={isLoading}
