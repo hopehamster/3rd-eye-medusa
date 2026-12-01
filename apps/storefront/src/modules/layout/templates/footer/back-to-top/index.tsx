@@ -56,7 +56,7 @@ export default function BackToTop() {
   }
 
   const buttonClassName =
-    "fixed bottom-[calc(var(--consent-dock)+1.25rem)] right-5 z-50 flex h-10 w-10 items-center justify-center rounded-full border border-cosmos-borderSoft bg-cosmos-surface text-cosmos-text shadow-lg transition-colors hover:border-cosmos-gold hover:text-cosmos-goldBright focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cosmos-gold"
+    "fixed bottom-[calc(var(--consent-dock)+1.25rem)] right-5 z-50 flex h-10 w-10 items-center justify-center rounded-full border border-paper-borderSoft bg-paper-surface text-paper-text transition-colors hover:border-paper-accent hover:text-paper-accentBright focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-paper-accent"
 
   // Reduced motion: instant show and hide, no fade. The button still
   // appears and disappears at the same thresholds.

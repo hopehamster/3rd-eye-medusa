@@ -70,12 +70,12 @@ const DeleteButton = ({
   return (
     <div
       className={clx(
-        "flex items-center justify-between text-small-regular",
+        "flex items-center justify-between text-sm",
         className
       )}
     >
       <button
-        className="flex gap-x-1 text-ui-fg-subtle hover:text-ui-fg-base cursor-pointer"
+        className="flex gap-x-1 text-paper-muted hover:text-paper-text cursor-pointer"
         onClick={() => handleDelete(id)}
         data-testid={dataTestId}
       >

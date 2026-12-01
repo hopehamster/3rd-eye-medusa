@@ -180,7 +180,7 @@ const Shipping: React.FC<ShippingProps> = ({
             <Text className="flex items-center gap-x-4">
               <button
                 onClick={handleBack}
-                className="text-ui-fg-interactive hover:text-ui-fg-interactive-hover"
+                className="text-paper-accent hover:text-paper-accentBright"
                 data-testid="back-delivery-button"
               >
                 Back

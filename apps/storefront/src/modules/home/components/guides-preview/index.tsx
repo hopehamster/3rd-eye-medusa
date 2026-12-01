@@ -16,13 +16,13 @@ const GuidesPreview = async () => {
   return (
     <div className="content-container py-16 small:py-24">
       <div className="text-center mb-10">
-        <p className="text-xs uppercase tracking-widest text-cosmos-gold mb-2">
+        <p className="text-xs uppercase tracking-widest text-paper-accent mb-2">
           From the canon
         </p>
         <h2 className="type-h2 text-paper-text">
           Learn the craft
         </h2>
-        <p className="text-cosmos-muted mt-2 max-w-xl mx-auto">
+        <p className="text-paper-muted mt-2 max-w-xl mx-auto">
           Plain-language guides on crystals, rituals, and the metaphysical
           basics — the same knowledge the Oracles draw on.
         </p>
@@ -32,19 +32,19 @@ const GuidesPreview = async () => {
           <LocalizedClientLink
             key={g.slug}
             href={`/guides/${g.slug}`}
-            className="group rounded-lg border border-cosmos-borderSoft bg-white/[0.02] p-6 hover:border-cosmos-gold/50 hover:bg-white/[0.04] transition"
+            className="group rounded-specimen border border-paper-borderSoft bg-paper-raised p-6 hover:border-paper-accent/50 hover:bg-paper-surface transition"
           >
-            <h3 className="font-display text-lg text-cosmos-text group-hover:text-cosmos-goldBright transition mb-2">
+            <h3 className="font-display text-lg text-paper-text group-hover:text-paper-accentBright transition mb-2">
               {g.title}
             </h3>
-            <p className="text-sm text-cosmos-muted line-clamp-3">{g.excerpt}</p>
+            <p className="text-sm text-paper-muted line-clamp-3">{g.excerpt}</p>
           </LocalizedClientLink>
         ))}
       </div>
       <div className="text-center mt-8">
         <LocalizedClientLink
           href="/guides"
-          className="text-sm text-cosmos-gold hover:text-cosmos-goldBright transition"
+          className="text-sm text-paper-accent hover:text-paper-accentBright transition"
         >
           Browse all guides →
         </LocalizedClientLink>

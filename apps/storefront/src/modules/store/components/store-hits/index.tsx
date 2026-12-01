@@ -54,7 +54,7 @@ const StoreHits = ({ hitsPerPage, currencyCode }: StoreHitsProps) => {
   if (status === "error") {
     return (
       <Text
-        className="py-16 text-center text-base text-ui-fg-error"
+        className="py-16 text-center text-base text-rose-600"
         data-testid="products-error"
       >
         Couldn&apos;t load products

@@ -70,18 +70,18 @@ export default async function SearchPage(props: Props) {
       </h1>
       <SearchForm countryCode={countryCode} defaultValue={query} className="mb-8 max-w-xl" />
       {query && hasMoreBehindLimit && filteredProducts.length > 0 ? (
-        <p className="text-small-regular text-ui-fg-subtle mb-6">
+        <p className="text-sm text-paper-muted mb-6">
           Showing {filteredProducts.length}{" "}
           {filteredProducts.length === 1 ? "product" : "products"}
         </p>
       ) : query && filteredProducts.length > 0 ? (
-        <p className="text-small-regular text-ui-fg-subtle mb-6">
+        <p className="text-sm text-paper-muted mb-6">
           {filteredProducts.length}{" "}
           {filteredProducts.length === 1 ? "product" : "products"} found
         </p>
       ) : null}
       {query && filteredProducts.length === 0 ? (
-        <p className="text-ui-fg-subtle">
+        <p className="text-paper-muted">
           {hasMoreBehindLimit
             ? "No matching products in the results shown. Try a different keyword."
             : "No products match your search. Try a different keyword."}

@@ -86,7 +86,7 @@ const SemanticFallback = ({
 
   if (hits === null) {
     return (
-      <Text className="px-4 py-6 text-center text-ui-fg-muted">
+      <Text className="px-4 py-6 text-center text-paper-faint">
         No exact matches — asking the Oracle&apos;s memory&hellip;
       </Text>
     )
@@ -101,7 +101,7 @@ const SemanticFallback = ({
     // alone would NOT do that — it preserves opacity animations.
     const noResults = (
       <Text
-        className="px-4 py-6 text-center text-ui-fg-subtle"
+        className="px-4 py-6 text-center text-paper-muted"
         data-testid="search-no-results"
       >
         No products found for &quot;{query}&quot;

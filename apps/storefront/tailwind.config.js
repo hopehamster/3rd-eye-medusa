@@ -20,25 +20,11 @@ module.exports = {
         padding: "padding-top padding-right padding-bottom padding-left",
       },
       colors: {
-        // 3rd Eye Supply — dark cosmic palette
-        cosmos: {
-          bg: "#0B0B10", // near-black with a violet hint — never pure black
-          surface: "#12121A",
-          raised: "#16161F",
-          border: "#26262F",
-          borderSoft: "#1E1E28",
-          text: "#EDEAE2", // warm off-white
-          muted: "#9B978C",
-          faint: "#6E6A60",
-          gold: "#C9A227",
-          goldBright: "#E3B94E",
-          violet: "#8B7BC7",
-          teal: "#5E9C8F",
-        },
         // 3rd Eye Supply — bright apothecary palette (issue #20)
         // Warm paper surfaces, ink text, stone-tone hairlines, and one
-        // disciplined accent: deep botanical green. Cosmos tokens above stay
-        // in place during the migration; this group is additive.
+        // disciplined accent: deep botanical green. The legacy dark cosmos
+        // palette was removed in the issue #364 migration, once its last
+        // usages moved to these paper tokens.
         paper: {
           bg: "#FAF6EF", // warm cream — default page surface
           surface: "#F4EEE1", // deeper cream — panels, shelves

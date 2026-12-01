@@ -81,7 +81,7 @@ const DiscountCode: React.FC<DiscountCodeProps> = ({ cart }) => {
             </button>
 
             {/* <Tooltip content="You can add multiple promotion codes">
-              <InformationCircleSolid color="var(--fg-muted)" />
+              <InformationCircleSolid color="#A39A86" />
             </Tooltip> */}
           </Label>
 

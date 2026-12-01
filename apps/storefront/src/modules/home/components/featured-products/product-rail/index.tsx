@@ -29,12 +29,12 @@ export default async function ProductRail({
   return (
     <div className="content-container py-12 small:py-24">
       <div className="flex justify-between items-baseline mb-10">
-        <Text className="font-display text-3xl small:text-4xl font-light tracking-wide text-cosmos-text">
+        <Text className="font-display text-3xl small:text-4xl font-light tracking-wide text-paper-text">
           {collection.title}
         </Text>
         <LocalizedClientLink
           href={`/collections/${collection.handle}`}
-          className="text-cosmos-gold hover:text-cosmos-goldBright transition-colors text-sm tracking-wide"
+          className="text-paper-accent hover:text-paper-accentBright transition-colors text-sm tracking-wide"
         >
           View all →
         </LocalizedClientLink>
