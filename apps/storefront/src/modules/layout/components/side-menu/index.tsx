@@ -148,7 +148,7 @@ const SideMenu = ({ regions, locales, currentLocale }: SideMenuProps) => {
                           )}
                         />
                       </div>
-                      <Text className="flex justify-between txt-compact-small">
+                      <Text className="flex justify-between text-sm">
                         © {new Date().getFullYear()} 3rd Eye Supply. All rights
                         reserved.
                       </Text>
