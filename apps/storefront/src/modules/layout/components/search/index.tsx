@@ -140,7 +140,7 @@ const Search = () => {
           open()
         }}
         aria-label="Search products"
-        className="flex items-center hover:text-ui-fg-base"
+        className="flex items-center justify-center min-h-[44px] min-w-[44px] hover:text-ui-fg-base"
         data-testid="nav-search-button"
       >
         <MagnifyingGlass />
