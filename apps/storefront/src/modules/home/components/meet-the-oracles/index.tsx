@@ -4,8 +4,12 @@ import LocalizedClientLink from "@modules/common/components/localized-client-lin
  * Meet the Oracles — the four AI guides, introduced by name on the
  * homepage (positioning, 2026-11-28). Until now the guides were
  * named only on the Oracle page itself; this section is the upsell:
- * who each guide is, what each one does, and the members gate stated
- * in the open on the button instead of sprung on the Oracle page.
+ * who each guide is, and what each one does.
+ *
+ * Button wording (#356): the primary Oracle action carries the one
+ * shared wording — "Ask the Oracles" — wherever it appears. The
+ * free-account note that used to ride on this button now lives in
+ * the copy above it (readings are saved to your account).
  * Copy: COPY-UPGRADE.md section 2.
  */
 const GUIDES = [
@@ -74,7 +78,7 @@ const MeetTheOracles = () => {
           href="/oracle"
           className="mt-7 inline-flex items-center justify-center bg-paper-accent px-7 py-3.5 font-humanist text-sm font-semibold tracking-wide text-paper-raised transition-colors duration-200 hover:bg-paper-accentBright"
         >
-          Meet the guides — it takes a free account
+          Ask the Oracles
         </LocalizedClientLink>
       </div>
     </section>

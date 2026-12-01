@@ -5,6 +5,11 @@ import LocalizedClientLink from "@modules/common/components/localized-client-lin
  * actions in the PDP specimen panel, so shipping, returns and payment are
  * visible before the fold instead of buried in small print below it.
  *
+ * Since #359 this is the product page's ONE policy block: the TrustNotes
+ * shipping/returns repeats and the below-fold Shipping & Returns tab
+ * were deleted, so this wording is the only statement of the policies
+ * on the page.
+ *
  * Honesty rules for this store (CJ dropshipping, issue #8 / #26, #139):
  * - Every line here is backed by a policy page this file was checked
  *   against (/us/shipping, /us/returns) or by checkout code. Nothing is

@@ -4,9 +4,9 @@ import OracleMemory from "@modules/oracle/components/oracle-memory"
 import { retrieveCustomer } from "@lib/data/customer"
 
 export const metadata: Metadata = {
-  title: "The Oracle | 3rd Eye Supply",
+  title: "The Oracles | 3rd Eye Supply",
   description:
-    "Ask the Oracle for metaphysical guidance — or take the guided quiz. Products, rituals, and knowledge, tailored to what you need.",
+    "Ask the Oracles for metaphysical guidance — or take the guided quiz. Products, rituals, and knowledge, tailored to what you need.",
 }
 
 export default async function OraclePage({

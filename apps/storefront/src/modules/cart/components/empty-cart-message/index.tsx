@@ -5,6 +5,7 @@ import { motion, useReducedMotion } from "framer-motion"
 import { Heading, Text } from "@modules/common/components/ui"
 
 import InteractiveLink from "@modules/common/components/interactive-link"
+import { SHELVES } from "@modules/store/data/shelves"
 
 /**
  * Empty cart illustration (issue #224): a faint line drawing of a
@@ -66,11 +67,30 @@ const EmptyCartMessage = () => {
         Cart
       </Heading>
       <Text className="text-base-regular mt-4 mb-6 max-w-[32rem]">
-        You don&apos;t have anything in your cart. Let&apos;s change that, use
-        the link below to start browsing our products.
+        You don&apos;t have anything in your cart. Let&apos;s change that —
+        start on a shelf, browse everything, or ask the Oracles, the fast
+        way in.
       </Text>
       <div>
         <InteractiveLink href="/store">Explore products</InteractiveLink>
+      </div>
+      {/* Next actions (#360): the six shelves and the Oracles, so the
+          empty cart ends with somewhere to go instead of one link. */}
+      <nav aria-label="Shop by shelf" className="mt-10">
+        <Text className="text-base-semi mb-3">The six shelves</Text>
+        <ul className="flex flex-col gap-y-2">
+          {SHELVES.map((shelf) => (
+            <li key={shelf.intent}>
+              <InteractiveLink href={`/store/shelf/${shelf.intent}`}>
+                {shelf.label} — {shelf.headline.toLowerCase()}
+              </InteractiveLink>
+            </li>
+          ))}
+        </ul>
+      </nav>
+      <div className="mt-10">
+        <Text className="text-base-semi mb-3">Not sure where to begin?</Text>
+        <InteractiveLink href="/oracle">Ask the Oracles</InteractiveLink>
       </div>
     </motion.div>
   )

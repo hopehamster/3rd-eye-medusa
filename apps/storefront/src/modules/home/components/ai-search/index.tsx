@@ -29,7 +29,7 @@ const AiSearch = () => {
             href="/oracle"
             className="mt-7 inline-flex items-center justify-center bg-paper-accent px-7 py-3.5 font-humanist text-sm font-semibold tracking-wide text-paper-raised transition-colors duration-200 hover:bg-paper-accentBright"
           >
-            Ask in your own words
+            Ask the Oracles
           </LocalizedClientLink>
         </div>
       </div>

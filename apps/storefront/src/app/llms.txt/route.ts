@@ -14,8 +14,8 @@ export async function GET() {
     "",
     "> A metaphysical shop. Plain-language guides on crystals, rituals,",
     "> cleansing, moon work, and spiritual practice — plus a curated catalog",
-    "> of metaphysical goods. The Oracle (https://3rdeyesupply.com/us/oracle)",
-    "> answers questions using this knowledge.",
+    "> of metaphysical goods. The Oracles (https://3rdeyesupply.com/us/oracle)",
+    "> answer questions using this knowledge.",
     "",
     "## Guides",
     "",
@@ -26,9 +26,9 @@ export async function GET() {
       lines.push(`  Topics: ${g.topics.join(", ")}`)
     }
   }
-  lines.push("", "## The Oracle", "")
+  lines.push("", "## The Oracles", "")
   lines.push(
-    "- [Consult the Oracle](https://3rdeyesupply.com/us/oracle): describe a need or question in plain language; the Oracle guides you to knowledge or relevant in-stock products."
+    "- [Ask the Oracles](https://3rdeyesupply.com/us/oracle): describe a need or question in plain language; the Oracles guide you to knowledge or relevant in-stock products."
   )
   lines.push("")
 
