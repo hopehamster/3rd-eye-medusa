@@ -1,11 +1,5 @@
 "use client"
 
-import {
-  Popover,
-  PopoverButton,
-  PopoverPanel,
-  Transition,
-} from "@headlessui/react"
 import { listCartOptions } from "@lib/data/cart"
 import { convertToLocale } from "@lib/util/money"
 import { HttpTypes } from "@medusajs/types"
@@ -18,7 +12,7 @@ import Thumbnail from "@modules/products/components/thumbnail"
 import ShippingPriceNudge from "@modules/shipping/components/free-shipping-price-nudge"
 import { motion, useReducedMotion } from "framer-motion"
 import { usePathname } from "next/navigation"
-import { Fragment, useEffect, useRef, useState } from "react"
+import { useEffect, useRef, useState } from "react"
 
 const CartDropdown = ({
   cart: cartState,
@@ -35,6 +29,32 @@ const CartDropdown = ({
 
   const open = () => setCartDropdownOpen(true)
   const close = () => setCartDropdownOpen(false)
+
+  // Native dialog (issue #346, Modern Web Guidance dialog and
+  // navigation-drawer guides): the panel is a modal <dialog>, so the
+  // browser provides the top layer, the ::backdrop, Escape dismissal,
+  // focus containment, and focus return to the invoker. No role,
+  // aria-modal, focus trap, inert toggling, or Escape handler is added
+  // by hand -- showModal() already provides all of them. React state
+  // stays the source of truth for the existing triggers (hover and the
+  // timed auto-open below); this effect only mirrors that state onto
+  // the dialog, and the dialog's own close event mirrors dismissal
+  // (Escape, backdrop click) back into the state.
+  const dialogRef = useRef<HTMLDialogElement>(null)
+
+  useEffect(() => {
+    const dialog = dialogRef.current
+
+    if (!dialog) {
+      return
+    }
+
+    if (cartDropdownOpen && !dialog.open) {
+      dialog.showModal()
+    } else if (!cartDropdownOpen && dialog.open) {
+      dialog.close()
+    }
+  }, [cartDropdownOpen])
 
   const totalItems =
     cartState?.items?.reduce((acc, item) => {
@@ -119,12 +139,15 @@ const CartDropdown = ({
       onMouseEnter={openAndCancel}
       onMouseLeave={close}
     >
-      <Popover className="relative h-full">
-        <PopoverButton className="h-full">
+      <div className="relative h-full">
+        <div className="h-full">
           <LocalizedClientLink
             className="border border-paper-border bg-paper-raised rounded-specimen px-2.5 py-1 text-[11px] font-semibold text-paper-text hover:border-paper-accent transition-colors inline-flex items-center justify-center min-h-[44px]"
             href="/cart"
             data-testid="nav-cart-link"
+            aria-haspopup="dialog"
+            aria-expanded={cartDropdownOpen}
+            aria-controls="cart-drawer"
           >
             Cart (
             {shouldReduceMotion ? (
@@ -142,24 +165,33 @@ const CartDropdown = ({
             )}
             )
           </LocalizedClientLink>
-        </PopoverButton>
-        <Transition
-          show={cartDropdownOpen}
-          as={Fragment}
-          enter="transition ease-out duration-200"
-          enterFrom="opacity-0 translate-y-1"
-          enterTo="opacity-100 translate-y-0"
-          leave="transition ease-in duration-150"
-          leaveFrom="opacity-100 translate-y-0"
-          leaveTo="opacity-0 translate-y-1"
+        </div>
+        <dialog
+          ref={dialogRef}
+          id="cart-drawer"
+          aria-labelledby="cart-drawer-title"
+          className="cart-drawer bg-white border-x border-b border-gray-200 w-[420px] text-ui-fg-base"
+          data-testid="nav-cart-dropdown"
+          onClose={close}
+          onClick={(event) => {
+            // Light dismiss: a click on the dialog's own backdrop area
+            // (the dialog element itself, not its content) closes it.
+            if (event.target === event.currentTarget) {
+              close()
+            }
+          }}
+          onMouseMove={(event) => {
+            // The modal backdrop covers the page, so the wrapper's
+            // mouse-leave cannot fire while the pointer crosses it.
+            // Moving onto the backdrop itself keeps the original
+            // hover-away-to-close behaviour.
+            if (event.target === event.currentTarget) {
+              close()
+            }
+          }}
         >
-          <PopoverPanel
-            static
-            className="hidden small:block absolute top-[calc(100%+1px)] right-0 bg-white border-x border-b border-gray-200 w-[420px] text-ui-fg-base"
-            data-testid="nav-cart-dropdown"
-          >
             <div className="p-4 flex items-center justify-center">
-              <h3 className="text-large-semi">Cart</h3>
+              <h3 className="text-large-semi" id="cart-drawer-title">Cart</h3>
             </div>
             {cartState && cartState.items?.length ? (
               <>
@@ -283,9 +315,8 @@ const CartDropdown = ({
                 </div>
               </div>
             )}
-          </PopoverPanel>
-        </Transition>
-      </Popover>
+        </dialog>
+      </div>
     </div>
   )
 }

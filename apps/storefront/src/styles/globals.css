@@ -141,6 +141,65 @@
 }
 
 @layer components {
+  /* ---- Cart drawer: native dialog (issue #346) ---------------------------
+     The cart panel is a modal <dialog> opened with showModal() (Modern
+     Web Guidance dialog + navigation-drawer guides). The browser gives
+     the top layer, Escape dismissal, focus containment, and focus
+     return; this block only resets the centred user-agent dialog
+     styles, anchors the panel under the header at the right edge of
+     the content container, and styles its backdrop. The backdrop stays
+     transparent: the panel looked the same before, with no dimmed page
+     behind it. Display is scoped to [open] -- an unconditional display
+     rule would override the closed state. Below the small breakpoint
+     (1024px) the panel stays hidden, exactly as the old
+     hidden small:block panel did. */
+  .cart-drawer {
+    position: fixed;
+    top: 4rem;
+    right: max(1.5rem, calc((100vw - 1440px) / 2 + 1.5rem));
+    left: auto;
+    margin: 0;
+    padding: 0;
+    max-width: none;
+    max-height: none;
+    opacity: 0;
+    transform: translateY(4px);
+    transition-property: opacity, transform, display, overlay;
+    transition-duration: 0.2s;
+    transition-timing-function: ease-out;
+    transition-behavior: allow-discrete;
+  }
+  .cart-drawer[open] {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  @starting-style {
+    .cart-drawer[open] {
+      opacity: 0;
+      transform: translateY(4px);
+    }
+  }
+  @media (max-width: 1023px) {
+    .cart-drawer[open] {
+      display: none;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .cart-drawer {
+      transition-duration: 0.1s;
+    }
+  }
+  /* Mandatory scroll containment for modal dialogs: scrolling over the
+     backdrop or inside the dialog must not chain to the page behind. */
+  .cart-drawer:modal {
+    overscroll-behavior: contain;
+  }
+  .cart-drawer::backdrop {
+    background: transparent;
+    overflow: hidden;
+    overscroll-behavior: contain;
+  }
+
   /* ---- Type ladder (issue #354) -------------------------------------------
      One treatment per rung, defined once here and used everywhere. Sizes
      are rem-based so they honour the shopper's browser font-size setting;
