@@ -102,8 +102,8 @@ const ImageGallery = ({
             onClick={() => setActiveTab("photos")}
             className={
               activeTab === "photos"
-                ? "rounded-soft bg-paper-raised text-paper-text font-semibold text-[11px] px-3 py-1"
-                : "rounded-soft text-paper-muted text-[11px] px-3 py-1"
+                ? "rounded-soft bg-paper-raised text-paper-text font-semibold text-[11px] px-3 py-1 inline-flex items-center justify-center min-h-[44px]"
+                : "rounded-soft text-paper-muted text-[11px] px-3 py-1 inline-flex items-center justify-center min-h-[44px]"
             }
           >
             Photos
@@ -115,8 +115,8 @@ const ImageGallery = ({
             onClick={() => setActiveTab("3d")}
             className={
               activeTab === "3d"
-                ? "rounded-soft bg-paper-raised text-paper-text font-semibold text-[11px] px-3 py-1"
-                : "rounded-soft text-paper-muted text-[11px] px-3 py-1"
+                ? "rounded-soft bg-paper-raised text-paper-text font-semibold text-[11px] px-3 py-1 inline-flex items-center justify-center min-h-[44px]"
+                : "rounded-soft text-paper-muted text-[11px] px-3 py-1 inline-flex items-center justify-center min-h-[44px]"
             }
           >
             View in 3D

@@ -60,7 +60,7 @@ const Input = React.forwardRef<HTMLInputElement, InputProps>(
             <button
               type="button"
               onClick={() => setShowPassword(!showPassword)}
-              className="text-paper-muted px-4 focus:outline-none transition-all duration-150 outline-none focus:text-paper-text absolute right-0 top-3"
+              className="text-paper-muted focus:outline-none transition-all duration-150 outline-none focus:text-paper-text absolute right-0 top-0 h-11 min-w-[44px] flex items-center justify-center"
             >
               {showPassword ? <Eye /> : <EyeOff />}
             </button>
