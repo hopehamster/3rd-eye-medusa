@@ -136,6 +136,7 @@ const Addresses = ({
       <CheckoutStepSlide isOpen={isOpen}>
         <form
           ref={formRef}
+          noValidate
           action={formAction}
           onSubmit={(event) => {
             setPageError(null)

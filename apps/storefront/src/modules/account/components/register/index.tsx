@@ -81,6 +81,7 @@ const Register = ({ setCurrentView }: Props) => {
       )}
       <form
         className="w-full flex flex-col"
+        noValidate
         ref={formRef}
         action={formAction}
         onSubmit={(event) => {

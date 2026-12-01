@@ -75,6 +75,7 @@ const Login = ({ setCurrentView }: Props) => {
       )}
       <form
         className="w-full"
+        noValidate
         ref={formRef}
         action={formAction}
         onSubmit={(event) => {
