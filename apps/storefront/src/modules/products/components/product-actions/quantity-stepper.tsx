@@ -29,7 +29,7 @@ const QuantityStepper: React.FC<QuantityStepperProps> = ({
     quantity >= maxQuantity
 
   const buttonClass = clx(
-    "w-10 h-full flex items-center justify-center text-paper-muted",
+    "w-11 h-full flex items-center justify-center text-paper-muted",
     "disabled:text-paper-faint disabled:cursor-not-allowed",
     "hover:text-paper-text hover:bg-paper-surface transition-colors"
   )
