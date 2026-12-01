@@ -55,8 +55,8 @@ const SearchPanel = ({ onNavigate }: { onNavigate: () => void }) => {
           Pure CSS focus-within — a two-property state change needs no JS.
           300ms, under the half-second house rule; reduced-motion visitors
           get the same state instantly via motion-reduce. */}
-      <div className="flex items-center gap-x-3 border-b border-ui-border-base px-4 transition-[border-color,box-shadow] duration-300 ease-out focus-within:border-paper-accent focus-within:ring focus-within:ring-paper-accent/15 motion-reduce:transition-none">
-        <MagnifyingGlass className="shrink-0 text-ui-fg-muted" />
+      <div className="flex items-center gap-x-3 border-b border-paper-border px-4 transition-[border-color,box-shadow] duration-300 ease-out focus-within:border-paper-accent focus-within:ring focus-within:ring-paper-accent/15 motion-reduce:transition-none">
+        <MagnifyingGlass className="shrink-0 text-paper-faint" />
         <input
           type="search"
           value={inputValue}
@@ -67,12 +67,12 @@ const SearchPanel = ({ onNavigate }: { onNavigate: () => void }) => {
           placeholder="Search products"
           aria-label="Search products"
           autoFocus
-          className="txt-medium w-full bg-transparent py-4 text-ui-fg-base outline-none placeholder:text-ui-fg-muted"
+          className="text-base w-full bg-transparent py-4 text-paper-text outline-none placeholder:text-paper-faint"
           data-testid="search-input"
         />
       </div>
 
-      <Text className="border-b border-ui-border-base px-4 py-3 text-ui-fg-muted">
+      <Text className="border-b border-paper-border px-4 py-3 text-paper-faint">
         Searching by stone name works. Searching by what you need works too
         — that is what the AI is for.
       </Text>
@@ -80,14 +80,14 @@ const SearchPanel = ({ onNavigate }: { onNavigate: () => void }) => {
       <div className="flex-1 overflow-y-auto">
         {!hasInput ? (
           <Text
-            className="px-4 py-6 text-center text-ui-fg-muted"
+            className="px-4 py-6 text-center text-paper-faint"
             data-testid="search-empty"
           >
             Start typing to search for products.
           </Text>
         ) : status === "error" ? (
           <Text
-            className="px-4 py-6 text-center text-ui-fg-error"
+            className="px-4 py-6 text-center text-rose-600"
             data-testid="search-error"
           >
             Couldn&apos;t search products
@@ -95,7 +95,7 @@ const SearchPanel = ({ onNavigate }: { onNavigate: () => void }) => {
           </Text>
         ) : !isSettled ? (
           <Text
-            className="px-4 py-6 text-center text-ui-fg-muted"
+            className="px-4 py-6 text-center text-paper-faint"
             data-testid="search-loading"
           >
             Searching&hellip;
@@ -113,7 +113,7 @@ const SearchPanel = ({ onNavigate }: { onNavigate: () => void }) => {
           </ul>
         ) : isPending || !query.trim() ? (
           <Text
-            className="px-4 py-6 text-center text-ui-fg-muted"
+            className="px-4 py-6 text-center text-paper-faint"
             data-testid="search-loading"
           >
             Searching&hellip;
@@ -140,7 +140,7 @@ const Search = () => {
           open()
         }}
         aria-label="Search products"
-        className="flex items-center justify-center min-h-[44px] min-w-[44px] hover:text-ui-fg-base"
+        className="flex items-center justify-center min-h-[44px] min-w-[44px] hover:text-paper-text"
         data-testid="nav-search-button"
       >
         <MagnifyingGlass />

@@ -98,21 +98,6 @@
     font-family: var(--font-display), Fraunces, Georgia, serif;
   }
 
-  /* Subtle cosmic gradient wash for hero surfaces (pure CSS, restrained) */
-  .cosmos-wash {
-    background:
-      radial-gradient(ellipse 60% 50% at 20% 10%, rgba(139, 123, 199, 0.12), transparent),
-      radial-gradient(ellipse 50% 40% at 85% 85%, rgba(201, 162, 39, 0.08), transparent),
-      radial-gradient(ellipse 40% 35% at 70% 20%, rgba(94, 156, 143, 0.07), transparent),
-      #0b0b10;
-  }
-
-  /* Fine gold hairline used as a quiet divider accent */
-  .gold-hairline {
-    background: linear-gradient(90deg, transparent, #c9a22755, transparent);
-    height: 1px;
-  }
-
   /* Bright apothecary (issue #20): static per-surface paper grain.
      Pure CSS, no JS, no WebGL. Distinct from the sitewide animated
      FilmGrain component: this one is for light paper surfaces, using a
@@ -265,22 +250,6 @@
 
   .contrast-btn {
     @apply px-4 py-2 border border-black rounded-full hover:bg-black hover:text-white transition-colors duration-200 ease-in;
-  }
-
-  /* Brand primary button: warm gold on near-black */
-  .btn-gold {
-    @apply inline-flex items-center justify-center px-8 py-3.5 rounded-full
-      bg-cosmos-gold text-cosmos-bg text-sm font-medium tracking-wide
-      transition-all duration-300 ease-out
-      hover:bg-cosmos-goldBright hover:shadow-[0_0_32px_rgba(201,162,39,0.25)];
-  }
-
-  /* Brand ghost button: hairline border, quiet */
-  .btn-ghost {
-    @apply inline-flex items-center justify-center px-8 py-3.5 rounded-full
-      border border-cosmos-border text-cosmos-text text-sm font-medium tracking-wide
-      transition-all duration-300 ease-out
-      hover:border-cosmos-gold/60 hover:text-cosmos-goldBright;
   }
 
   /* ---- Bright apothecary primitives (issue #20) ----

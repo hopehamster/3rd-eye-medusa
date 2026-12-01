@@ -16,10 +16,10 @@ export default function NotFound() {
         The page you tried to access does not exist.
       </p>
       <Link className="flex gap-x-1 items-center group" href="/">
-        <Text className="text-ui-fg-interactive">Go to frontpage</Text>
+        <Text className="text-paper-accent">Go to frontpage</Text>
         <ArrowUpRightMini
           className="group-hover:rotate-45 ease-in-out duration-150"
-          color="var(--fg-interactive)"
+          color="#2E5339"
         />
       </Link>
     </div>
