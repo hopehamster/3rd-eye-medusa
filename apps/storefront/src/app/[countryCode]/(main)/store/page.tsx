@@ -3,6 +3,7 @@ import { notFound } from "next/navigation"
 
 import { isOfflineMode } from "@lib/data/offline"
 import { getRegion } from "@lib/data/regions"
+import Breadcrumbs from "@modules/common/components/breadcrumbs"
 import ShelfIndex from "@modules/store/components/shelf-index"
 import StoreTemplate from "@modules/store/templates"
 import PaginatedProducts from "@modules/store/templates/paginated-products"
@@ -22,11 +23,21 @@ export default async function StorePage(props: {
     notFound()
   }
 
+  // Breadcrumb (#357): the store page is the top of the trail.
+  const breadcrumb = (
+    <div className="paper-grain bg-paper-bg text-paper-text">
+      <div className="content-container relative z-[2] pt-6">
+        <Breadcrumbs items={[{ label: "Store", href: "/store" }]} />
+      </div>
+    </div>
+  )
+
   // In offline mode, the InstantSearch backend is unavailable.
   // Use the server-side product listing with fallback data instead.
   if (isOfflineMode()) {
     return (
       <>
+        {breadcrumb}
         <ShelfIndex region={region} />
         <div className="py-6 content-container" data-testid="category-container">
           <div className="mb-8 text-2xl-semi">
@@ -44,6 +55,7 @@ export default async function StorePage(props: {
 
   return (
     <>
+      {breadcrumb}
       <ShelfIndex region={region} />
       <StoreTemplate currencyCode={region.currency_code} />
     </>

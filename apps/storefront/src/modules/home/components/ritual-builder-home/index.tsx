@@ -25,9 +25,12 @@ const RitualBuilderHome = () => {
             attention. We will never tell you a stone will do the work
             for you — the steps are yours to do, and that is the point.
           </p>
+          {/* Secondary weight (#356): the Ritual Builder keeps its own
+              label but renders as a text link, so it does not compete
+              with the primary "Ask the Oracles" buttons. */}
           <LocalizedClientLink
             href="/ritual-builder"
-            className="mt-7 inline-flex items-center justify-center bg-paper-accent px-7 py-3.5 font-humanist text-sm font-semibold tracking-wide text-paper-raised transition-colors duration-200 hover:bg-paper-accentBright"
+            className="mt-7 inline-block font-humanist text-[13px] font-semibold text-paper-accent underline decoration-paper-border underline-offset-4 hover:decoration-paper-accent"
           >
             Build your first ritual
           </LocalizedClientLink>

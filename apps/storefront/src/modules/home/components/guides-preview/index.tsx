@@ -24,7 +24,7 @@ const GuidesPreview = async () => {
         </h2>
         <p className="text-cosmos-muted mt-2 max-w-xl mx-auto">
           Plain-language guides on crystals, rituals, and the metaphysical
-          basics — the same knowledge the Oracle draws on.
+          basics — the same knowledge the Oracles draw on.
         </p>
       </div>
       <div className="grid gap-4 small:grid-cols-3">

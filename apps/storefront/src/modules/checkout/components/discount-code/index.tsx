@@ -1,14 +1,13 @@
 "use client"
 
 import { motion, useAnimationControls, useReducedMotion } from "framer-motion"
-import { Badge, Heading, Input, Label, Text } from "@modules/common/components/ui"
+import { Badge, Heading, Input, Label, PageAlert, Text } from "@modules/common/components/ui"
 import React from "react"
 
 import { applyPromotions } from "@lib/data/cart"
 import { convertToLocale } from "@lib/util/money"
 import { HttpTypes } from "@medusajs/types"
 import Trash from "@modules/common/icons/trash"
-import ErrorMessage from "../error-message"
 import { SubmitButton } from "../submit-button"
 
 type DiscountCodeProps = {
@@ -108,8 +107,8 @@ const DiscountCode: React.FC<DiscountCodeProps> = ({ cart }) => {
                 </SubmitButton>
               </motion.div>
 
-              <ErrorMessage
-                error={errorMessage}
+              <PageAlert
+                message={errorMessage}
                 data-testid="discount-error-message"
               />
             </>

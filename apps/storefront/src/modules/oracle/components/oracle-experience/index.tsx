@@ -31,11 +31,11 @@ export default function OracleExperience({
       <div className="relative z-[2] mx-auto max-w-4xl px-6 py-12">
         <div className="mb-10 max-w-2xl">
           <h1 className="type-h1 text-paper-text mb-4">
-            Ask the Oracle
+            Ask the Oracles
           </h1>
           <p className="font-humanist text-paper-muted leading-7">
             Describe what you need in your own words — or take the guided quiz
-            and let the Oracle read between the lines. Four guides keep the
+            and let the Oracles read between the lines. Four guides keep the
             counter here, each with a different way of seeing.
           </p>
           <p className="mt-4 font-humanist text-paper-muted leading-7">
@@ -71,7 +71,7 @@ export default function OracleExperience({
         {!isSignedIn ? (
           <div className="specimen-card max-w-xl p-6 small:p-8">
             <p className="font-display text-xl text-paper-text">
-              The Oracle is kept for members
+              The Oracles are kept for members
             </p>
             <p className="mt-3 font-humanist text-[15px] leading-7 text-paper-muted">
               Readings are saved to your account so you can return to them, and

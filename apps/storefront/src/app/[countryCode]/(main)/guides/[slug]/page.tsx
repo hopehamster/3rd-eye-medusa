@@ -130,14 +130,14 @@ export default async function GuidePage({
       <div className="mt-10 rounded-lg bg-violet-950/40 border border-violet-800/30 p-6">
         <p className="font-medium mb-1">Want guidance tailored to you?</p>
         <p className="text-sm text-gray-400 mb-4">
-          Ask the Oracle — describe what you need, and it will guide you to the
-          right knowledge or the right piece.
+          Ask the Oracles — describe what you need, and they will guide you to
+          the right knowledge or the right piece.
         </p>
         <LocalizedClientLink
           href="/oracle"
           className="inline-block rounded bg-violet-600 px-4 py-2 text-sm font-medium text-white"
         >
-          Consult the Oracle
+          Ask the Oracles
         </LocalizedClientLink>
       </div>
     </div>

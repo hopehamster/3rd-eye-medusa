@@ -27,13 +27,16 @@ const QuizGreeter = () => {
             </h2>
             <p className="mt-4 max-w-md font-humanist text-base leading-7 text-paper-muted">
               Most people do not walk in knowing stone names. Start with
-              what is going on, and the Oracle will ask a few short
+              what is going on, and the Oracles will ask a few short
               questions and point you at the stones that fit — and the
               ones to skip.
             </p>
+            {/* Secondary weight (#356): the quiz keeps its own label
+                but renders as a text link — the filled primary button
+                everywhere is the one shared "Ask the Oracles". */}
             <LocalizedClientLink
               href="/oracle"
-              className="mt-7 inline-flex items-center justify-center bg-paper-accent px-7 py-3.5 font-humanist text-sm font-semibold tracking-wide text-paper-raised transition-colors duration-200 hover:bg-paper-accentBright"
+              className="mt-7 inline-block font-humanist text-[13px] font-semibold text-paper-accent underline decoration-paper-border underline-offset-4 hover:decoration-paper-accent"
             >
               Take the guided quiz
             </LocalizedClientLink>
@@ -55,8 +58,8 @@ const QuizGreeter = () => {
               ))}
             </div>
             <p className="mt-5 font-humanist text-sm leading-6 text-paper-muted">
-              Or skip the questions and ask the Oracle in your own words —
-              it answers from the shop's own shelves, not the whole
+              Or skip the questions and ask the Oracles in your own words —
+              they answer from the shop's own shelves, not the whole
               internet.
             </p>
           </div>

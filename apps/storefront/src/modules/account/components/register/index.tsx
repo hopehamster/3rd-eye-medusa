@@ -1,10 +1,16 @@
 "use client"
 
-import { useActionState } from "react"
+import { useActionState, useEffect, useRef, useState } from "react"
 import Input from "@modules/common/components/input"
 import { LOGIN_VIEW } from "@modules/account/templates/login-template"
-import ErrorMessage from "@modules/checkout/components/error-message"
 import { SubmitButton } from "@modules/checkout/components/submit-button"
+import { PageAlert } from "@modules/common/components/ui"
+import {
+  FieldErrors,
+  blockInvalidSubmit,
+  fieldErrorFromMessage,
+  focusFirstFieldError,
+} from "@lib/util/field-errors"
 import LocalizedClientLink from "@modules/common/components/localized-client-link"
 import { signup } from "@lib/data/customer"
 
@@ -12,8 +18,45 @@ type Props = {
   setCurrentView: (view: LOGIN_VIEW) => void
 }
 
+const REGISTER_FIELD_NAMES = ["first_name", "last_name", "email", "phone", "password"]
+
 const Register = ({ setCurrentView }: Props) => {
   const [message, formAction] = useActionState(signup, null)
+  const [fieldErrors, setFieldErrors] = useState<FieldErrors>({})
+  const [pageError, setPageError] = useState<string | null>(null)
+  const formRef = useRef<HTMLFormElement>(null)
+
+  // A service failure that names a field goes to that field; the rest are
+  // page-level and go to the alert at the top of the form (#351, #352).
+  useEffect(() => {
+    if (message?.state !== "error") {
+      return
+    }
+    const mapped = fieldErrorFromMessage(message.error, REGISTER_FIELD_NAMES)
+    if (mapped) {
+      const next = { [mapped.field]: mapped.message }
+      setFieldErrors(next)
+      setPageError(null)
+      requestAnimationFrame(() => focusFirstFieldError(formRef.current, next))
+    } else {
+      setFieldErrors({})
+      setPageError(message.error)
+    }
+  }, [message])
+
+  const clearFieldError = (name?: string) => {
+    if (!name) {
+      return
+    }
+    setFieldErrors((prev) => {
+      if (!prev[name]) {
+        return prev
+      }
+      const next = { ...prev }
+      delete next[name]
+      return next
+    })
+  }
 
   return (
     <div
@@ -36,11 +79,25 @@ const Register = ({ setCurrentView }: Props) => {
           Please check your inbox to verify your email, then sign in.
         </div>
       )}
-      <form className="w-full flex flex-col" action={formAction}>
+      <form
+        className="w-full flex flex-col"
+        noValidate
+        ref={formRef}
+        action={formAction}
+        onSubmit={(event) => {
+          setPageError(null)
+          blockInvalidSubmit(event, setFieldErrors)
+        }}
+        onChange={(event) =>
+          clearFieldError((event.target as HTMLInputElement).name)
+        }
+      >
+        <PageAlert message={pageError} data-testid="register-error" />
         <div className="flex flex-col w-full gap-y-2">
           <Input
             label="First name"
             name="first_name"
+            error={fieldErrors["first_name"]}
             required
             autoComplete="given-name"
             data-testid="first-name-input"
@@ -48,6 +105,7 @@ const Register = ({ setCurrentView }: Props) => {
           <Input
             label="Last name"
             name="last_name"
+            error={fieldErrors["last_name"]}
             required
             autoComplete="family-name"
             data-testid="last-name-input"
@@ -55,6 +113,7 @@ const Register = ({ setCurrentView }: Props) => {
           <Input
             label="Email"
             name="email"
+            error={fieldErrors["email"]}
             required
             type="email"
             autoComplete="email"
@@ -63,6 +122,7 @@ const Register = ({ setCurrentView }: Props) => {
           <Input
             label="Phone"
             name="phone"
+            error={fieldErrors["phone"]}
             type="tel"
             autoComplete="tel"
             data-testid="phone-input"
@@ -70,16 +130,13 @@ const Register = ({ setCurrentView }: Props) => {
           <Input
             label="Password"
             name="password"
+            error={fieldErrors["password"]}
             required
             type="password"
             autoComplete="new-password"
             data-testid="password-input"
           />
         </div>
-        <ErrorMessage
-          error={message?.state === "error" ? message.error : null}
-          data-testid="register-error"
-        />
         <span className="text-center text-paper-text text-sm mt-6">
           By creating an account, you agree to 3rd Eye Supply&apos;s{" "}
           <LocalizedClientLink

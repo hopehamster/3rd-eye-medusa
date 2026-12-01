@@ -10,7 +10,37 @@ import {
   ThHTMLAttributes,
 } from "react"
 
-// TODO: Add Toaster component back when needed for notifications
+// Page-level alert (issue #352): the top-of-page pattern for failures no
+// single field caused — a payment or account service not responding, a
+// sign-in the service rejected. Field errors render at the field instead
+// (issue #351); this is only for the rest. Render it above the form or
+// section it belongs to.
+type PageAlertProps = HTMLAttributes<HTMLDivElement> & {
+  message?: string | null
+}
+
+export const PageAlert = forwardRef<HTMLDivElement, PageAlertProps>(
+  ({ className, message, children, ...props }, ref) => {
+    const content = message ?? children
+    if (!content) {
+      return null
+    }
+    return (
+      <div
+        ref={ref}
+        role="alert"
+        className={clsx(
+          "mb-6 w-full rounded-specimen border border-rose-300 bg-rose-50 px-4 py-3 text-sm text-rose-700",
+          className
+        )}
+        {...props}
+      >
+        {content}
+      </div>
+    )
+  }
+)
+PageAlert.displayName = "PageAlert"
 
 // Re-export clsx as clx for compatibility
 export { clsx as clx }

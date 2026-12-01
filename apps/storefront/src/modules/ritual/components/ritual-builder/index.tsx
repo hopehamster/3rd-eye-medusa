@@ -116,6 +116,11 @@ const RITUAL_SCRIPTS: Record<string, (items: string[]) => string[]> = {
 const PAGE_SIZE = 100
 const MAX_PAGES = 50
 
+/** The builder's steps, in order. The progress bar and the "step N of
+ * 3" line both read this list, so the stated count is always the real
+ * count. */
+const STEP_LABELS = ["Intention", "Components", "Your ritual"]
+
 /**
  * Every product, page by page (#147).
  *
@@ -226,8 +231,14 @@ export default function RitualBuilder({
 
   return (
     <div className="mx-auto max-w-3xl">
+      {/* Step position (#360): the builder has three steps — the count
+          comes from STEP_LABELS, the same list the progress bar draws,
+          so the words and the bar can never disagree. */}
+      <p className="text-sm text-gray-400 mb-3" aria-live="polite">
+        Step {step + 1} of {STEP_LABELS.length} — {STEP_LABELS[step]}
+      </p>
       <div className="flex items-center gap-2 mb-8">
-        {["Intention", "Components", "Your ritual"].map((label, i) => (
+        {STEP_LABELS.map((label, i) => (
           <div key={label} className="flex items-center gap-2 flex-1">
             <div
               className={`h-1 flex-1 rounded-full ${

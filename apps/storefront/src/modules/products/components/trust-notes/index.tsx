@@ -22,20 +22,19 @@
  * returns. The general return window is still [FILL] on the returns page,
  * so no window is stated here.
  *
+ * Revised (#359): the Shipping and Returns notes are gone. The product
+ * page stated shipping and returns here, again in the buy-box trust
+ * block, and a third time in the below-fold Shipping & Returns tab.
+ * Policy now lives in one place — BuyBoxTrust, below the buy block —
+ * and this block keeps only the Sourcing note, which is product
+ * detail, not policy.
+ *
  * COPY SLOT (Agent Voice, issue #26): final wording reviewed there.
  */
 const NOTES: { title: string; body: string }[] = [
   {
     title: "Sourcing",
     body: "Curated stones and ritual goods from our supplier partners. Every listing names the stone and the material, and the photographs are the supplier's own.",
-  },
-  {
-    title: "Shipping",
-    body: "Prepared by our supplier partners and shipped with tracking. Dispatch and delivery estimates are on the shipping page.",
-  },
-  {
-    title: "Returns",
-    body: "If your piece arrives damaged or is not what you ordered, contact us within 72 hours of delivery with photographs and we will replace it or refund you. EU customers have fourteen days to withdraw, no reason needed.",
   },
 ]
 

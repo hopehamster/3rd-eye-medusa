@@ -26,7 +26,7 @@ export default async function GuidesPage({
       <h1 className="type-h1 mb-2">Guides</h1>
       <p className="text-gray-400 mb-10 max-w-2xl">
         Plain-language guides on the metaphysical basics — crystals, cleansing,
-        rituals, moon work, and more. The same knowledge the Oracle draws on.
+        rituals, moon work, and more. The same knowledge the Oracles draw on.
       </p>
       {/* Guide cards lift on hover (issue #248), matching the shelf cards:
           a 4px rise over 0.3s, easeOut. The card itself is a client

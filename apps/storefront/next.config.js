@@ -75,11 +75,17 @@ const nextConfig = {
     ignoreDuringBuilds: true,
   },
   images: {
-    unoptimized: true,
     remotePatterns: [
       {
         protocol: "http",
         hostname: "localhost",
+      },
+      {
+        // Supplier (CJ Dropshipping) product photos. Most catalog images
+        // are served from this host; without the pattern the optimizer
+        // rejects them, which is why the flag above was on (#342).
+        protocol: "https",
+        hostname: "cf.cjdropshipping.com",
       },
       {
         protocol: "https",

@@ -3,7 +3,6 @@ import { RadioGroup } from "@headlessui/react"
 import { isStripeLike, paymentInfoMap } from "@lib/constants"
 import { initiatePaymentSession } from "@lib/data/cart"
 import { CheckCircleSolid, CreditCard } from "@medusajs/icons"
-import ErrorMessage from "@modules/checkout/components/error-message"
 import CheckoutStepSlide from "@modules/checkout/components/checkout-step-slide"
 import PaymentContainer, {
   StripePaymentContainer,
@@ -13,6 +12,7 @@ import {
   Button,
   Container,
   Heading,
+  PageAlert,
   Text,
   clx,
 } from "@modules/common/components/ui"
@@ -48,9 +48,13 @@ const Payment = ({
     setError(null)
     setSelectedPaymentMethod(method)
     if (isStripeLike(method)) {
-      await initiatePaymentSession(cart, {
-        provider_id: method,
-      })
+      try {
+        await initiatePaymentSession(cart, {
+          provider_id: method,
+        })
+      } catch (err) {
+        setError(err instanceof Error ? err.message : String(err))
+      }
     }
   }
 
@@ -73,6 +77,12 @@ const Payment = ({
 
   const handleEdit = () => {
     router.push(pathname + "?" + createQueryString("step", "payment"), {
+      scroll: false,
+    })
+  }
+
+  const handleBack = () => {
+    router.push(pathname + "?" + createQueryString("step", "delivery"), {
       scroll: false,
     })
   }
@@ -128,7 +138,14 @@ const Payment = ({
           {!isOpen && paymentReady && <CheckCircleSolid />}
         </Heading>
         {!isOpen && paymentReady && (
-          <Text>
+          <Text className="flex items-center gap-x-4">
+            <button
+              onClick={handleBack}
+              className="text-ui-fg-interactive hover:text-ui-fg-interactive-hover"
+              data-testid="back-payment-button"
+            >
+              Back
+            </button>
             <button
               onClick={handleEdit}
               className="text-paper-accent hover:text-paper-accentBright"
@@ -185,13 +202,13 @@ const Payment = ({
             </div>
           )}
 
-          <ErrorMessage
-            error={error}
+          <PageAlert
+            message={error}
             data-testid="payment-method-error-message"
           />
 
           <Button
-            size="large"
+            size="medium"
             className="mt-6"
             onClick={handleSubmit}
             isLoading={isLoading}

@@ -8,12 +8,40 @@ import Divider from "@modules/common/components/divider"
 import { Heading, Text } from "@modules/common/components/ui"
 import Spinner from "@modules/common/icons/spinner"
 import { usePathname, useRouter, useSearchParams } from "next/navigation"
-import { useActionState } from "react"
+import { useActionState, useEffect, useRef, useState } from "react"
 import BillingAddress from "../billing_address"
 import CheckoutStepSlide from "../checkout-step-slide"
-import ErrorMessage from "../error-message"
 import ShippingAddress from "../shipping-address"
 import { SubmitButton } from "../submit-button"
+import {
+  FieldErrors,
+  blockInvalidSubmit,
+  fieldErrorFromMessage,
+  focusFirstFieldError,
+} from "@lib/util/field-errors"
+import { PageAlert } from "@modules/common/components/ui"
+
+const ADDRESS_FIELD_NAMES = [
+  "shipping_address.first_name",
+  "shipping_address.last_name",
+  "shipping_address.address_1",
+  "shipping_address.company",
+  "shipping_address.postal_code",
+  "shipping_address.city",
+  "shipping_address.country_code",
+  "shipping_address.province",
+  "shipping_address.phone",
+  "billing_address.first_name",
+  "billing_address.last_name",
+  "billing_address.address_1",
+  "billing_address.company",
+  "billing_address.postal_code",
+  "billing_address.city",
+  "billing_address.country_code",
+  "billing_address.province",
+  "billing_address.phone",
+  "email",
+]
 
 const Addresses = ({
   cart,
@@ -38,7 +66,43 @@ const Addresses = ({
     router.push(pathname + "?step=address")
   }
 
+  const handleBack = () => {
+    router.push(pathname.replace(/\/checkout$/, "/cart"))
+  }
+
   const [message, formAction] = useActionState(setAddresses, null)
+  const [fieldErrors, setFieldErrors] = useState<FieldErrors>({})
+  const [pageError, setPageError] = useState<string | null>(null)
+  const formRef = useRef<HTMLFormElement>(null)
+
+  const clearFieldError = (name: string) => {
+    setFieldErrors((prev) => {
+      if (!prev[name]) {
+        return prev
+      }
+      const next = { ...prev }
+      delete next[name]
+      return next
+    })
+  }
+
+  // A server failure that names a field goes to that field; the rest are
+  // page-level and go to the alert at the top of the section (#351, #352).
+  useEffect(() => {
+    if (!message) {
+      return
+    }
+    const mapped = fieldErrorFromMessage(message, ADDRESS_FIELD_NAMES)
+    if (mapped) {
+      const next = { [mapped.field]: mapped.message }
+      setFieldErrors(next)
+      setPageError(null)
+      requestAnimationFrame(() => focusFirstFieldError(formRef.current, next))
+    } else {
+      setFieldErrors({})
+      setPageError(message)
+    }
+  }, [message])
 
   return (
     <div className="bg-paper-surface">
@@ -51,7 +115,14 @@ const Addresses = ({
           {!isOpen && <CheckCircleSolid />}
         </Heading>
         {!isOpen && cart?.shipping_address && (
-          <Text>
+          <Text className="flex items-center gap-x-4">
+            <button
+              onClick={handleBack}
+              className="text-ui-fg-interactive hover:text-ui-fg-interactive-hover"
+              data-testid="back-address-button"
+            >
+              Back
+            </button>
             <button
               onClick={handleEdit}
               className="text-paper-accent hover:text-paper-accentBright"
@@ -63,13 +134,24 @@ const Addresses = ({
         )}
       </div>
       <CheckoutStepSlide isOpen={isOpen}>
-        <form action={formAction}>
+        <form
+          ref={formRef}
+          noValidate
+          action={formAction}
+          onSubmit={(event) => {
+            setPageError(null)
+            blockInvalidSubmit(event, setFieldErrors)
+          }}
+        >
           <div className="pb-8">
+            <PageAlert message={pageError} data-testid="address-error-message" />
             <ShippingAddress
               customer={customer}
               checked={sameAsBilling}
               onChange={toggleSameAsBilling}
               cart={cart}
+              errors={fieldErrors}
+              onClearError={clearFieldError}
             />
 
             {!sameAsBilling && (
@@ -81,13 +163,16 @@ const Addresses = ({
                   Billing address
                 </Heading>
 
-                <BillingAddress cart={cart} />
+                <BillingAddress
+                  cart={cart}
+                  errors={fieldErrors}
+                  onClearError={clearFieldError}
+                />
               </div>
             )}
             <SubmitButton className="mt-6" data-testid="submit-address-button">
               Continue to delivery
             </SubmitButton>
-            <ErrorMessage error={message} data-testid="address-error-message" />
           </div>
         </form>
       </CheckoutStepSlide>

@@ -21,21 +21,21 @@ const OracleFrontDoor = () => {
         <div className="grid grid-cols-1 gap-10 small:grid-cols-2 small:gap-16">
           <div>
             <h2 className="type-h2">
-              The Oracle keeps the counter.
+              The Oracles keep the counter.
             </h2>
             <p className="mt-5 max-w-md font-humanist text-base leading-7 text-paper-raised/85">
               Every good crystal shop has someone behind the counter who
               has heard it all and will tell you the truth — including
-              when a cheaper stone does the same job. Ours is the Oracle:
+              when a cheaper stone does the same job. Ours are the Oracles:
               ask in your own words, or take the four-question quiz, and
-              it points you at the right shelf. It only recommends what
+              they point you at the right shelf. They only recommend what
               this shop actually sells.
             </p>
             <LocalizedClientLink
               href="/oracle"
               className="mt-8 inline-flex items-center justify-center bg-paper-raised px-7 py-3.5 font-humanist text-sm font-semibold tracking-wide text-paper-accent transition-colors duration-200 hover:bg-paper-accentSoft"
             >
-              Ask the Oracle
+              Ask the Oracles
             </LocalizedClientLink>
           </div>
 
