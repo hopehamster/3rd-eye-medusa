@@ -16,11 +16,11 @@ export default async function RitualBuilderPage({
   return (
     <div className="mx-auto max-w-4xl px-6 py-10">
       <div className="text-center mb-10">
-        <p className="text-xs uppercase tracking-widest text-violet-400 mb-2">
+        <p className="type-caption uppercase tracking-widest text-paper-accent mb-2">
           3rd Eye Supply
         </p>
-        <h1 className="text-3xl font-semibold mb-3">Ritual Builder</h1>
-        <p className="text-gray-400 max-w-xl mx-auto text-sm">
+        <h1 className="type-h1 mb-3">Ritual Builder</h1>
+        <p className="type-body text-paper-muted max-w-xl mx-auto">
           Choose an intention, gather the pieces that align with it, and
           receive a ritual written around exactly what you hold.
         </p>

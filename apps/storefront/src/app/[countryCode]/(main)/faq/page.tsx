@@ -49,7 +49,7 @@ export default async function FaqPage() {
     <div className="bg-paper-bg paper-grain text-paper-text">
       <div className="relative z-[2] mx-auto max-w-4xl px-6 py-12">
         <header className="mb-10 max-w-2xl">
-          <h1 className="font-display text-4xl small:text-5xl font-light tracking-tight text-paper-text mb-4">
+          <h1 className="type-h1 text-paper-text mb-4">
             Questions, answered plainly
           </h1>
           <p className="font-humanist text-paper-muted leading-7">
@@ -76,7 +76,7 @@ export default async function FaqPage() {
         </div>
 
         <section>
-          <p className="mt-10 font-humanist text-[15px] leading-7 text-paper-text">
+          <p className="mt-10 font-humanist text-base leading-7 text-paper-text">
             Still stuck? Write to support@3rdeyesupply.com with your order
             number, and a person on this end will answer.
           </p>

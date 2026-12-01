@@ -44,7 +44,7 @@ const MeetTheOracles = () => {
     <section className="paper-grain text-paper-text">
       <div className="content-container relative z-[2] py-16 small:py-24">
         <div className="mb-10 inline-block max-w-2xl rounded-specimen border border-paper-border bg-paper-raised px-6 py-5">
-          <h2 className="font-display text-4xl font-light tracking-tight text-paper-text small:text-5xl">
+          <h2 className="type-h2 text-paper-text">
             Four guides keep this counter. All of them are AI.
           </h2>
           <p className="mt-4 font-humanist text-base leading-7 text-paper-muted">

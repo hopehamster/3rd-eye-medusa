@@ -45,9 +45,9 @@ const Input = React.forwardRef<HTMLInputElement, InputProps>(
     return (
       <div className="flex flex-col w-full">
         {topLabel && (
-          <Label className="mb-2 txt-compact-medium-plus">{topLabel}</Label>
+          <Label className="mb-2 text-sm font-medium">{topLabel}</Label>
         )}
-        <div className="flex relative z-0 w-full txt-compact-medium">
+        <div className="flex relative z-0 w-full text-sm">
           <input
             type={inputType}
             id={name}
@@ -56,7 +56,7 @@ const Input = React.forwardRef<HTMLInputElement, InputProps>(
             required={required}
             aria-invalid={errorMessage ? true : undefined}
             aria-describedby={errorMessage ? errorId : undefined}
-            className={`pt-4 pb-1 block w-full h-11 px-4 mt-0 bg-paper-raised border rounded-specimen appearance-none focus:outline-none focus:ring-0 focus:shadow-borders-interactive-with-active text-paper-text hover:bg-paper-surface ${
+            className={`pt-4 pb-1 block w-full h-11 px-4 mt-0 bg-paper-raised border rounded-specimen appearance-none focus:outline-none focus:ring-0 focus:border-paper-accent focus:shadow-borders-interactive-with-active text-paper-text hover:bg-paper-surface ${
               errorMessage ? "border-rose-500" : "border-paper-border"
             }`}
             {...props}

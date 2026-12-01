@@ -15,18 +15,18 @@ type MyInformationProps = {
 const ProfileEmail: React.FC<MyInformationProps> = ({ customer }) => {
   return (
     <div
-      className="text-small-regular"
+      className="text-sm"
       data-testid="account-email-editor"
     >
       <div className="flex items-end justify-between">
         <div className="flex flex-col">
-          <span className="uppercase text-ui-fg-base">Email</span>
+          <span className="uppercase text-paper-text">Email</span>
           <span className="font-semibold" data-testid="current-info">
             {customer.email}
           </span>
         </div>
       </div>
-      <p className="mt-2 text-ui-fg-subtle">
+      <p className="mt-2 text-paper-muted">
         Your sign-in email is tied to your login, so it can&apos;t be changed
         here. Email{" "}
         <a className="underline" href="mailto:support@3rdeyesupply.com">

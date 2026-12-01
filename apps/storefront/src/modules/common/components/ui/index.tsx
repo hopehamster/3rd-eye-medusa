@@ -53,7 +53,11 @@ type TextProps = HTMLAttributes<HTMLParagraphElement> & {
 export const Text = forwardRef<HTMLParagraphElement, TextProps>(
   ({ className, as: Component = "p", children, ...props }, ref) => {
     return (
-      <Component ref={ref} className={clsx("txt-medium", className)} {...props}>
+      <Component
+        ref={ref}
+        className={clsx("type-body", className)}
+        {...props}
+      >
         {children}
       </Component>
     )
@@ -72,10 +76,11 @@ export const Heading = forwardRef<HTMLHeadingElement, HeadingProps>(
       <Component
         ref={ref}
         className={clsx(
-          "font-semibold",
-          Component === "h1" && "text-3xl",
-          Component === "h2" && "text-2xl",
-          Component === "h3" && "text-xl",
+          // Type ladder (issue #354): one treatment per level, defined in
+          // styles/globals.css — do not add per-component heading sizes.
+          Component === "h1" && "type-h1",
+          Component === "h2" && "type-h2",
+          Component === "h3" && "type-h3",
           className
         )}
         {...props}
@@ -141,7 +146,10 @@ export const Container = forwardRef<HTMLDivElement, ContainerProps>(
     return (
       <div
         ref={ref}
-        className={clsx("bg-white rounded-lg p-4", className)}
+        className={clsx(
+          "bg-paper-raised rounded-specimen border border-paper-border p-4",
+          className
+        )}
         {...props}
       >
         {children}

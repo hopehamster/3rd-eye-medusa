@@ -98,7 +98,7 @@ const ProductInfo = ({ product, part = "all" }: ProductInfoProps) => {
       <div>
         <Heading
           level="h1"
-          className="font-display text-[28px] sm:text-[32px] leading-tight text-paper-text font-normal"
+          className="text-paper-text"
           data-testid="product-title"
         >
           {product.title}
@@ -133,7 +133,7 @@ const ProductInfo = ({ product, part = "all" }: ProductInfoProps) => {
     <>
       {description && (
         <p
-          className="text-[15px] leading-relaxed text-paper-muted whitespace-pre-line"
+          className="type-body text-paper-muted whitespace-pre-line"
           data-testid="product-description"
         >
           {description}

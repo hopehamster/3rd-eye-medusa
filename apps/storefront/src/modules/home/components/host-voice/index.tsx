@@ -17,7 +17,7 @@ const HostVoice = () => {
       <div className="content-container relative z-[2] py-16 small:py-24">
         <div className="grid grid-cols-1 gap-10 small:grid-cols-[1.3fr_1fr] small:gap-16">
           <div className="mx-auto max-w-2xl rounded-specimen border border-paper-border bg-paper-bg p-8 sm:p-10">
-            <h2 className="font-display text-4xl font-light tracking-tight text-paper-text">
+            <h2 className="type-h2 text-paper-text">
               I choose what goes on these shelves. A supplier puts it in the
               box.
             </h2>

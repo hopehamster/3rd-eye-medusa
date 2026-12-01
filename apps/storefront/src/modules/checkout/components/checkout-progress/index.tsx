@@ -48,18 +48,18 @@ const CheckoutProgress = ({
         aria-valuemax={TOTAL_STEPS}
         aria-valuenow={currentStep + 1}
         data-testid="checkout-progress"
-        className="h-0.5 w-full bg-ui-border-base"
+        className="h-0.5 w-full bg-paper-border"
       >
         {prefersReducedMotion ? (
           <div
             data-testid="checkout-progress-fill"
-            className="h-full bg-cosmos-gold"
+            className="h-full bg-paper-accent"
             style={{ width: `${progress * 100}%` }}
           />
         ) : (
           <motion.div
             data-testid="checkout-progress-fill"
-            className="h-full origin-left bg-cosmos-gold"
+            className="h-full origin-left bg-paper-accent"
             initial={false}
             animate={{ scaleX: progress }}
             transition={{ duration: 0.4, ease: "easeOut" }}
@@ -77,15 +77,15 @@ const CheckoutProgress = ({
               aria-current={index === currentStep ? "step" : undefined}
               className={
                 index === currentStep
-                  ? "font-semibold text-ui-fg-base"
-                  : "text-ui-fg-subtle"
+                  ? "font-semibold text-paper-text"
+                  : "text-paper-muted"
               }
             >
               {STEP_LABELS[step]}
             </li>
           ))}
         </ol>
-        <span className="text-sm text-ui-fg-subtle">
+        <span className="text-sm text-paper-muted">
           Step {currentStep + 1} of {TOTAL_STEPS}
         </span>
       </div>

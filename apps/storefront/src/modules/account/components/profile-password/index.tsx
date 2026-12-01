@@ -83,7 +83,7 @@ const ProfilePassword: React.FC<MyInformationProps> = ({ customer }) => {
           />
         </div>
         {pending && (
-          <p className="mt-2 text-small-regular text-ui-fg-muted">
+          <p className="mt-2 text-sm text-paper-faint">
             Updating…
           </p>
         )}

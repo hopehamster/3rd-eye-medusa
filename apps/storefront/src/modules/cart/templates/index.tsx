@@ -17,7 +17,7 @@ const CartTemplate = ({
       <div className="content-container" data-testid="cart-container">
         {cart?.items?.length ? (
           <div className="grid grid-cols-1 small:grid-cols-[1fr_360px] gap-x-40">
-            <div className="flex flex-col bg-cosmos-surface py-6 gap-y-6 rounded-lg border border-cosmos-borderSoft">
+            <div className="flex flex-col bg-paper-surface py-6 gap-y-6 rounded-specimen border border-paper-borderSoft">
               {!customer && (
                 <>
                   <SignInPrompt />
@@ -30,7 +30,7 @@ const CartTemplate = ({
               <div className="flex flex-col gap-y-8 sticky top-12">
                 {cart && cart.region && (
                   <>
-                    <div className="bg-cosmos-surface py-6 rounded-lg border border-cosmos-borderSoft">
+                    <div className="bg-paper-surface py-6 rounded-specimen border border-paper-borderSoft">
                       <Summary cart={cart} />
                     </div>
                   </>

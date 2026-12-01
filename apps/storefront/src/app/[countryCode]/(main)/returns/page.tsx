@@ -16,7 +16,7 @@ export default async function ReturnsPage() {
     <div className="bg-paper-bg paper-grain text-paper-text">
       <div className="relative z-[2] mx-auto max-w-4xl px-6 py-12">
         <header className="mb-10 max-w-2xl">
-          <h1 className="font-display text-4xl small:text-5xl font-light tracking-tight text-paper-text mb-4">
+          <h1 className="type-h1 text-paper-text mb-4">
             Returns &amp; Refunds
           </h1>
           <p className="font-humanist text-paper-muted leading-7">
@@ -32,7 +32,7 @@ export default async function ReturnsPage() {
         <section>
           <div className="specimen-card max-w-xl p-6 small:p-8">
             <p className="font-display text-xl text-paper-text">At a glance</p>
-            <ul className="mt-4 list-disc pl-5 space-y-2 font-humanist text-[15px] leading-7 text-paper-text marker:text-paper-border">
+            <ul className="mt-4 list-disc pl-5 space-y-2 font-humanist text-base leading-7 text-paper-text marker:text-paper-border">
               <li>
                 <strong className="font-semibold">The window.</strong>{" "}
                 30 days from delivery.
@@ -55,10 +55,10 @@ export default async function ReturnsPage() {
         </section>
 
         <section>
-          <h2 className="font-display text-2xl font-light tracking-tight text-paper-text mt-12 mb-4">
+          <h2 className="type-h2 text-paper-text mt-12 mb-4">
             The window
           </h2>
-          <p className="font-humanist text-[15px] leading-7 text-paper-text">
+          <p className="font-humanist text-base leading-7 text-paper-text">
             You have 30 days from the day your parcel is
             delivered — or, where an order arrives in more than one parcel, from
             the day the last parcel arrives — to tell us you want to return
@@ -66,17 +66,17 @@ export default async function ReturnsPage() {
             have to get it into the post that day, but we ask you to send it
             within fourteen days of us agreeing to it.
           </p>
-          <p className="mt-4 font-humanist text-[15px] leading-7 text-paper-text">
+          <p className="mt-4 font-humanist text-base leading-7 text-paper-text">
             A return has to start with a message, not a parcel. Write to support@3rdeyesupply.com with your order number and what you want to return,
             and wait for our reply before posting anything.
           </p>
         </section>
 
         <section>
-          <h2 className="font-display text-2xl font-light tracking-tight text-paper-text mt-12 mb-4">
+          <h2 className="type-h2 text-paper-text mt-12 mb-4">
             How to send something back
           </h2>
-          <ol className="mt-5 list-decimal pl-5 space-y-2 font-humanist text-[15px] leading-7 text-paper-text marker:text-paper-border">
+          <ol className="mt-5 list-decimal pl-5 space-y-2 font-humanist text-base leading-7 text-paper-text marker:text-paper-border">
             <li>
               Email support@3rdeyesupply.com with your order number, the items, and
               the reason — plus a photograph if anything is damaged.
@@ -108,21 +108,21 @@ export default async function ReturnsPage() {
         </section>
 
         <section>
-          <h2 className="font-display text-2xl font-light tracking-tight text-paper-text mt-12 mb-4">
+          <h2 className="type-h2 text-paper-text mt-12 mb-4">
             Who pays return postage
           </h2>
-          <p className="font-humanist text-[15px] leading-7 text-paper-text">
+          <p className="font-humanist text-base leading-7 text-paper-text">
             In the ordinary case — a change of mind, the wrong size chosen, a
             gift that did not land — return postage is on you. You pay the
             carrier, and we do not reimburse that cost.
           </p>
-          <p className="mt-4 font-humanist text-[15px] leading-7 text-paper-text">
+          <p className="mt-4 font-humanist text-base leading-7 text-paper-text">
             When the return is our fault — the item arrived damaged, faulty, or
             is not what you ordered — we cover return postage and refund the
             original shipping as well. Say so when you write, and we will arrange
             it.
           </p>
-          <p className="mt-4 font-humanist text-[15px] leading-7 text-paper-muted">
+          <p className="mt-4 font-humanist text-base leading-7 text-paper-muted">
             EU customers exercising the statutory right of withdrawal bear the
             direct cost of returning the goods, except where we have agreed
             otherwise or the goods are faulty. That is set out in full below.
@@ -130,10 +130,10 @@ export default async function ReturnsPage() {
         </section>
 
         <section>
-          <h2 className="font-display text-2xl font-light tracking-tight text-paper-text mt-12 mb-4">
+          <h2 className="type-h2 text-paper-text mt-12 mb-4">
             Refunds
           </h2>
-          <p className="font-humanist text-[15px] leading-7 text-paper-text">
+          <p className="font-humanist text-base leading-7 text-paper-text">
             We inspect a return when it reaches us, then refund to the card you
             paid with, through Stripe. We cannot refund to a different card, or in
             cash. Refunds are issued within fourteen days of our receiving the
@@ -141,7 +141,7 @@ export default async function ReturnsPage() {
             in practice we usually process them within 5–10 business days of
             arrival.
           </p>
-          <p className="mt-4 font-humanist text-[15px] leading-7 text-paper-text">
+          <p className="mt-4 font-humanist text-base leading-7 text-paper-text">
             We refund the price you paid for the item, plus the standard shipping
             you were charged where the return is our fault or where you are
             exercising the EU right of withdrawal. If you chose a more expensive
@@ -152,10 +152,10 @@ export default async function ReturnsPage() {
         </section>
 
         <section>
-          <h2 className="font-display text-2xl font-light tracking-tight text-paper-text mt-12 mb-4">
+          <h2 className="type-h2 text-paper-text mt-12 mb-4">
             What we cannot take back
           </h2>
-          <ul className="mt-5 list-disc pl-5 space-y-2 font-humanist text-[15px] leading-7 text-paper-text marker:text-paper-border">
+          <ul className="mt-5 list-disc pl-5 space-y-2 font-humanist text-base leading-7 text-paper-text marker:text-paper-border">
             <li>
               <strong className="font-semibold">
                 Pierced jewellery, once its hygiene seal is broken.
@@ -193,7 +193,7 @@ export default async function ReturnsPage() {
               the shipping label rather than the return address we gave you.
             </li>
           </ul>
-          <p className="mt-5 font-humanist text-[15px] leading-7 text-paper-text">
+          <p className="mt-5 font-humanist text-base leading-7 text-paper-text">
             Natural variation is not a fault. Colour, veining, pattern, size and
             weight differ from piece to piece and from the photographs — that is
             the material. A piece that is genuinely not what was described is a
@@ -202,17 +202,17 @@ export default async function ReturnsPage() {
         </section>
 
         <section>
-          <h2 className="font-display text-2xl font-light tracking-tight text-paper-text mt-12 mb-4">
+          <h2 className="type-h2 text-paper-text mt-12 mb-4">
             Damaged, faulty, or the wrong item
           </h2>
-          <p className="font-humanist text-[15px] leading-7 text-paper-text">
+          <p className="font-humanist text-base leading-7 text-paper-text">
             Message us within 72 hours of delivery with
             photographs of the item and the packaging, and we will sort out a
             replacement or a refund with return postage on us. Keep the packaging
             until we are done — carriers and customs sometimes ask to see it, and
             a photograph of the label is often all that is needed to open a claim.
           </p>
-          <p className="mt-4 font-humanist text-[15px] leading-7 text-paper-text">
+          <p className="mt-4 font-humanist text-base leading-7 text-paper-text">
             This sits alongside your statutory rights, not instead of them. A
             faulty item can always come back, whatever its condition, because the
             fault is ours to answer for.
@@ -220,10 +220,10 @@ export default async function ReturnsPage() {
         </section>
 
         <section>
-          <h2 className="font-display text-2xl font-light tracking-tight text-paper-text mt-12 mb-4">
+          <h2 className="type-h2 text-paper-text mt-12 mb-4">
             The EU fourteen-day right of withdrawal
           </h2>
-          <p className="font-humanist text-[15px] leading-7 text-paper-text">
+          <p className="font-humanist text-base leading-7 text-paper-text">
             If you are a consumer in the European Union, you have a statutory
             right to withdraw from your purchase within{" "}
             <strong className="font-semibold">fourteen days</strong> without
@@ -231,7 +231,7 @@ export default async function ReturnsPage() {
             are happy with the item, and it sits on top of everything else on this
             page.
           </p>
-          <ul className="mt-5 list-disc pl-5 space-y-2 font-humanist text-[15px] leading-7 text-paper-text marker:text-paper-border">
+          <ul className="mt-5 list-disc pl-5 space-y-2 font-humanist text-base leading-7 text-paper-text marker:text-paper-border">
             <li>
               <strong className="font-semibold">When it starts.</strong> The day
               you, or a third party you nominated other than the carrier,
@@ -272,10 +272,10 @@ export default async function ReturnsPage() {
         </section>
 
         <section>
-          <h2 className="font-display text-2xl font-light tracking-tight text-paper-text mt-12 mb-4">
+          <h2 className="type-h2 text-paper-text mt-12 mb-4">
             Model withdrawal form
           </h2>
-          <p className="font-humanist text-[15px] leading-7 text-paper-text">
+          <p className="font-humanist text-base leading-7 text-paper-text">
             Optional. Use it if you prefer a form to an email — either is valid.
           </p>
           <div className="specimen-card my-6 p-6 small:p-8">
@@ -283,7 +283,7 @@ export default async function ReturnsPage() {
               Complete and return this form only if you wish to withdraw from the
               contract.
             </p>
-            <div className="mt-5 space-y-4 font-humanist text-[15px] leading-7 text-paper-text">
+            <div className="mt-5 space-y-4 font-humanist text-base leading-7 text-paper-text">
               <p>
                 To 3rd Eye Supply, Las Vegas, Nevada, United States,
                 support@3rdeyesupply.com:
@@ -306,10 +306,10 @@ export default async function ReturnsPage() {
         </section>
 
         <section>
-          <h2 className="font-display text-2xl font-light tracking-tight text-paper-text mt-12 mb-4">
+          <h2 className="type-h2 text-paper-text mt-12 mb-4">
             Where else to look
           </h2>
-          <p className="font-humanist text-[15px] leading-7 text-paper-text">
+          <p className="font-humanist text-base leading-7 text-paper-text">
             Shipping &amp; Delivery covers parcels that arrive late, damaged or
             held at customs. Terms of Sale covers the contract and the limits of
             our metaphysical language. The Contact page has the route and our

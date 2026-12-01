@@ -254,13 +254,13 @@ export default async function RelatedProducts({
 
   return (
     <div className="border-t border-paper-border pt-10 small:pt-14 font-humanist">
-      <h2 className="font-display text-2xl text-paper-text font-normal tracking-tight mb-8">
+      <h2 className="type-h2 text-paper-text mb-8">
         Pair it with
       </h2>
       {peers.length > 0 && <RelatedGrid products={peers} />}
       {separate.length > 0 && separateHeading && (
         <>
-          <h3 className="font-display text-xl text-paper-text font-normal tracking-tight mt-10 mb-6">
+          <h3 className="type-h3 text-paper-text mt-10 mb-6">
             {separateHeading}
           </h3>
           <RelatedGrid products={separate} />

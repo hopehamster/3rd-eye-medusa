@@ -34,7 +34,7 @@ const GuideCard = ({ href, title, excerpt, topics }: GuideCardProps) => {
         href={href}
         className="block h-full rounded-lg border border-white/10 bg-white/[0.02] p-5 hover:border-violet-700/50 hover:bg-white/[0.04] transition"
       >
-        <h2 className="font-medium mb-1">{title}</h2>
+        <h2 className="type-h3 mb-1">{title}</h2>
         <p className="text-sm text-gray-400 line-clamp-2">{excerpt}</p>
         {topics.length > 0 && (
           <p className="text-xs text-gray-500 mt-3">

@@ -15,7 +15,7 @@ export default async function ShippingPage() {
     <div className="bg-paper-bg paper-grain text-paper-text">
       <div className="relative z-[2] mx-auto max-w-4xl px-6 py-12">
         <header className="mb-10 max-w-2xl">
-          <h1 className="font-display text-4xl small:text-5xl font-light tracking-tight text-paper-text mb-4">
+          <h1 className="type-h1 text-paper-text mb-4">
             Shipping &amp; Delivery
           </h1>
           <p className="font-humanist text-paper-muted leading-7">
@@ -30,10 +30,10 @@ export default async function ShippingPage() {
         </header>
 
         <section>
-          <h2 className="font-display text-2xl font-light tracking-tight text-paper-text mt-12 mb-4">
+          <h2 className="type-h2 text-paper-text mt-12 mb-4">
             Dispatch is not delivery
           </h2>
-          <p className="font-humanist text-[15px] leading-7 text-paper-text">
+          <p className="font-humanist text-base leading-7 text-paper-text">
             These are two different clocks, and we quote them separately.{" "}
             <strong className="font-semibold">Dispatch time</strong> is how long
             the supplier takes to pick, pack and hand your parcel to a carrier
@@ -42,7 +42,7 @@ export default async function ShippingPage() {
             the carrier then takes to reach you, and it starts only once the
             parcel is actually moving.
           </p>
-          <p className="mt-4 font-humanist text-[15px] leading-7 text-paper-text">
+          <p className="mt-4 font-humanist text-base leading-7 text-paper-text">
             Our dispatch confirmation email is the moment the second clock
             starts. Until it arrives, your order has not been accepted and
             nothing has left a warehouse.
@@ -109,7 +109,7 @@ export default async function ShippingPage() {
               </tbody>
             </table>
           </div>
-          <p className="font-humanist text-[15px] leading-7 text-paper-muted">
+          <p className="font-humanist text-base leading-7 text-paper-muted">
             Business days, Monday to Friday, excluding US public holidays and any
             holiday period the supplier or carrier observes. End to end, most US
             orders arrive within 7 to 15 business days of ordering. Estimates are
@@ -119,17 +119,17 @@ export default async function ShippingPage() {
         </section>
 
         <section>
-          <h2 className="font-display text-2xl font-light tracking-tight text-paper-text mt-12 mb-4">
+          <h2 className="type-h2 text-paper-text mt-12 mb-4">
             Who ships, and from where
           </h2>
-          <p className="font-humanist text-[15px] leading-7 text-paper-text">
+          <p className="font-humanist text-base leading-7 text-paper-text">
             We are a dropshipping shop. Orders are fulfilled by our supplier, CJ
             Dropshipping, from its own warehouses — in China and, for some
             lines, the United States. We do not inspect parcels before they go
             out, and we cannot add a note, gift-wrap an order, or repack it in
             our own materials.
           </p>
-          <ul className="mt-5 list-disc pl-5 space-y-2 font-humanist text-[15px] leading-7 text-paper-text marker:text-paper-border">
+          <ul className="mt-5 list-disc pl-5 space-y-2 font-humanist text-base leading-7 text-paper-text marker:text-paper-border">
             <li>
               <strong className="font-semibold">Split parcels.</strong> Items in
               one order can sit in different warehouses. They may ship on
@@ -155,17 +155,17 @@ export default async function ShippingPage() {
         </section>
 
         <section>
-          <h2 className="font-display text-2xl font-light tracking-tight text-paper-text mt-12 mb-4">
+          <h2 className="type-h2 text-paper-text mt-12 mb-4">
             Tracking
           </h2>
-          <p className="font-humanist text-[15px] leading-7 text-paper-text">
+          <p className="font-humanist text-base leading-7 text-paper-text">
             Tracking numbers are sent in the dispatch confirmation, one per
             parcel. Some economy lanes are only part-scanned: a number may show
             nothing for the first few days, then jump, and the last scan can be
             the final one you see before the parcel appears. Tracking that has
             gone quiet is not proof that a parcel is lost.
           </p>
-          <p className="mt-4 font-humanist text-[15px] leading-7 text-paper-text">
+          <p className="mt-4 font-humanist text-base leading-7 text-paper-text">
             If there has been no movement at all for 10 business days, write to
             support@3rdeyesupply.com with your order number and we
             will open a trace with the carrier and the supplier.
@@ -173,10 +173,10 @@ export default async function ShippingPage() {
         </section>
 
         <section>
-          <h2 className="font-display text-2xl font-light tracking-tight text-paper-text mt-12 mb-4">
+          <h2 className="type-h2 text-paper-text mt-12 mb-4">
             Import VAT, duty and customs
           </h2>
-          <p className="font-humanist text-[15px] leading-7 text-paper-text">
+          <p className="font-humanist text-base leading-7 text-paper-text">
             Because goods are shipped from outside the European Union, most EU
             deliveries are imports. Import VAT, customs duty and any carrier
             handling fee are{" "}
@@ -188,7 +188,7 @@ export default async function ShippingPage() {
             before you pay. Where checkout does not collect them, they have not
             been paid, and the border will ask for them.
           </p>
-          <ul className="mt-5 list-disc pl-5 space-y-2 font-humanist text-[15px] leading-7 text-paper-text marker:text-paper-border">
+          <ul className="mt-5 list-disc pl-5 space-y-2 font-humanist text-base leading-7 text-paper-text marker:text-paper-border">
             <li>
               The charge is normally raised by your national customs authority
               and collected by the delivering carrier — sometimes before
@@ -220,16 +220,16 @@ export default async function ShippingPage() {
         </section>
 
         <section>
-          <h2 className="font-display text-2xl font-light tracking-tight text-paper-text mt-12 mb-4">
+          <h2 className="type-h2 text-paper-text mt-12 mb-4">
             Addresses, and parcels that come back
           </h2>
-          <p className="font-humanist text-[15px] leading-7 text-paper-text">
+          <p className="font-humanist text-base leading-7 text-paper-text">
             Check the address at checkout — it is passed to the supplier exactly
             as you typed it, and it cannot always be changed after dispatch. If
             you spot a mistake, email support@3rdeyesupply.com immediately; we will
             try to intercept, but we cannot promise it.
           </p>
-          <p className="mt-4 font-humanist text-[15px] leading-7 text-paper-text">
+          <p className="mt-4 font-humanist text-base leading-7 text-paper-text">
             A parcel returned to the supplier as undeliverable or unclaimed is
             refunded once it arrives back, less the shipping that was actually
             spent. If you would rather have it sent again, we will quote the
@@ -238,10 +238,10 @@ export default async function ShippingPage() {
         </section>
 
         <section>
-          <h2 className="font-display text-2xl font-light tracking-tight text-paper-text mt-12 mb-4">
+          <h2 className="type-h2 text-paper-text mt-12 mb-4">
             Lost, damaged or held
           </h2>
-          <p className="font-humanist text-[15px] leading-7 text-paper-text">
+          <p className="font-humanist text-base leading-7 text-paper-text">
             Tell us within 72 hours of the expected delivery date,
             or of the delivery itself if it arrived damaged. Send your order
             number, a photograph of the parcel and its label, and a photograph of
@@ -252,10 +252,10 @@ export default async function ShippingPage() {
         </section>
 
         <section>
-          <h2 className="font-display text-2xl font-light tracking-tight text-paper-text mt-12 mb-4">
+          <h2 className="type-h2 text-paper-text mt-12 mb-4">
             What we cannot promise
           </h2>
-          <ul className="mt-5 list-disc pl-5 space-y-2 font-humanist text-[15px] leading-7 text-paper-text marker:text-paper-border">
+          <ul className="mt-5 list-disc pl-5 space-y-2 font-humanist text-base leading-7 text-paper-text marker:text-paper-border">
             <li>
               A guaranteed delivery date, a timed delivery slot, or weekend and
               holiday delivery.
@@ -276,10 +276,10 @@ export default async function ShippingPage() {
         </section>
 
         <section>
-          <h2 className="font-display text-2xl font-light tracking-tight text-paper-text mt-12 mb-4">
+          <h2 className="type-h2 text-paper-text mt-12 mb-4">
             Shipping costs and destinations
           </h2>
-          <p className="font-humanist text-[15px] leading-7 text-paper-text">
+          <p className="font-humanist text-base leading-7 text-paper-text">
             Shipping is calculated at checkout from the destination, the weight
             and the number of parcels the supplier will use, and is shown before
             you pay — never added afterwards. We currently ship to the United
@@ -290,10 +290,10 @@ export default async function ShippingPage() {
         </section>
 
         <section>
-          <h2 className="font-display text-2xl font-light tracking-tight text-paper-text mt-12 mb-4">
+          <h2 className="type-h2 text-paper-text mt-12 mb-4">
             Questions
           </h2>
-          <p className="font-humanist text-[15px] leading-7 text-paper-text">
+          <p className="font-humanist text-base leading-7 text-paper-text">
             Write to support@3rdeyesupply.com with your order number in the subject
             line. The Contact page explains what to include and when to expect a
             reply; Terms of Sale covers the contract itself; Returns &amp; Refunds

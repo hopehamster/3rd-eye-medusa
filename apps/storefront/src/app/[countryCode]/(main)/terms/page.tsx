@@ -15,7 +15,7 @@ export default async function TermsPage() {
     <div className="bg-paper-bg paper-grain text-paper-text">
       <div className="relative z-[2] mx-auto max-w-4xl px-6 py-12">
         <header className="mb-10 max-w-2xl">
-          <h1 className="font-display text-4xl small:text-5xl font-light tracking-tight text-paper-text mb-4">
+          <h1 className="type-h1 text-paper-text mb-4">
             Terms of Sale
           </h1>
           <p className="font-humanist text-paper-muted leading-7">
@@ -33,7 +33,7 @@ export default async function TermsPage() {
             <p className="font-display text-xl text-paper-text">
               The short version
             </p>
-            <ul className="mt-4 list-disc pl-5 space-y-2 font-humanist text-[15px] leading-7 text-paper-text marker:text-paper-border">
+            <ul className="mt-4 list-disc pl-5 space-y-2 font-humanist text-base leading-7 text-paper-text marker:text-paper-border">
               <li>
                 Your contract with us forms when we confirm dispatch — not when
                 you pay.
@@ -55,17 +55,17 @@ export default async function TermsPage() {
         </section>
 
         <section>
-          <h2 className="font-display text-2xl font-light tracking-tight text-paper-text mt-12 mb-4">
+          <h2 className="type-h2 text-paper-text mt-12 mb-4">
             Who we are
           </h2>
-          <p className="font-humanist text-[15px] leading-7 text-paper-text">
+          <p className="font-humanist text-base leading-7 text-paper-text">
             3rd Eye Supply is the trading name of [FILL: registered business
             name], a sole proprietorship based in Las Vegas, Nevada, in the
             United States. We sell metaphysical goods — crystals, stone
             jewellery, orgone pieces, incense and apparel — to customers in the
             United States and the European Union.
           </p>
-          <p className="mt-4 font-humanist text-[15px] leading-7 text-paper-text">
+          <p className="mt-4 font-humanist text-base leading-7 text-paper-text">
             Our postal address is [FILL: business address] and our support email
             is support@3rdeyesupply.com. Either is the address for a notice under
             these terms.
@@ -73,10 +73,10 @@ export default async function TermsPage() {
         </section>
 
         <section>
-          <h2 className="font-display text-2xl font-light tracking-tight text-paper-text mt-12 mb-4">
+          <h2 className="type-h2 text-paper-text mt-12 mb-4">
             When the contract forms
           </h2>
-          <p className="font-humanist text-[15px] leading-7 text-paper-text">
+          <p className="font-humanist text-base leading-7 text-paper-text">
             Placing an order is an offer to buy. We accept that offer, and a
             contract comes into existence between us,{" "}
             <strong className="font-semibold">
@@ -86,7 +86,7 @@ export default async function TermsPage() {
             that your order reached us. It is not acceptance, and nothing has
             been bought or sold until dispatch is confirmed.
           </p>
-          <p className="mt-4 font-humanist text-[15px] leading-7 text-paper-text">
+          <p className="mt-4 font-humanist text-base leading-7 text-paper-text">
             Before dispatch we may decline or cancel an order — if an item turns
             out to be unavailable from our supplier, if a price or description
             was plainly wrong, if we cannot deliver to the address you gave us,
@@ -94,7 +94,7 @@ export default async function TermsPage() {
             everything you paid, and neither of us owes the other anything more
             than that.
           </p>
-          <p className="mt-4 font-humanist text-[15px] leading-7 text-paper-text">
+          <p className="mt-4 font-humanist text-base leading-7 text-paper-text">
             If you need to change or cancel, write to support@3rdeyesupply.com as
             quickly as you can. Before dispatch we can usually manage it. Once a
             parcel is dispatched it belongs to the returns process, not the
@@ -103,16 +103,16 @@ export default async function TermsPage() {
         </section>
 
         <section>
-          <h2 className="font-display text-2xl font-light tracking-tight text-paper-text mt-12 mb-4">
+          <h2 className="type-h2 text-paper-text mt-12 mb-4">
             Who actually ships your order
           </h2>
-          <p className="font-humanist text-[15px] leading-7 text-paper-text">
+          <p className="font-humanist text-base leading-7 text-paper-text">
             We do not hold stock. Orders are passed to a third-party supplier,
             CJ Dropshipping, which packs and ships directly to you from its own
             warehouses. A few things follow from that, and you should know them
             before you order:
           </p>
-          <ul className="mt-5 list-disc pl-5 space-y-2 font-humanist text-[15px] leading-7 text-paper-text marker:text-paper-border">
+          <ul className="mt-5 list-disc pl-5 space-y-2 font-humanist text-base leading-7 text-paper-text marker:text-paper-border">
             <li>Your parcel is packed and dispatched by the supplier, not by us.</li>
             <li>
               Items in one order can come from different warehouses. They may
@@ -131,7 +131,7 @@ export default async function TermsPage() {
               when it goes wrong.
             </li>
           </ul>
-          <p className="mt-5 font-humanist text-[15px] leading-7 text-paper-text">
+          <p className="mt-5 font-humanist text-base leading-7 text-paper-text">
             None of this changes who you are dealing with.{" "}
             <strong className="font-semibold">
               Your contract is with us
@@ -144,10 +144,10 @@ export default async function TermsPage() {
         </section>
 
         <section>
-          <h2 className="font-display text-2xl font-light tracking-tight text-paper-text mt-12 mb-4">
+          <h2 className="type-h2 text-paper-text mt-12 mb-4">
             Prices, currency and tax
           </h2>
-          <ul className="mt-5 list-disc pl-5 space-y-2 font-humanist text-[15px] leading-7 text-paper-text marker:text-paper-border">
+          <ul className="mt-5 list-disc pl-5 space-y-2 font-humanist text-base leading-7 text-paper-text marker:text-paper-border">
             <li>
               <strong className="font-semibold">Currency.</strong> Prices are
               shown in US dollars (USD) for United States orders and euros (EUR) for European Union orders. Shipping is calculated separately and
@@ -188,10 +188,10 @@ export default async function TermsPage() {
         </section>
 
         <section>
-          <h2 className="font-display text-2xl font-light tracking-tight text-paper-text mt-12 mb-4">
+          <h2 className="type-h2 text-paper-text mt-12 mb-4">
             Natural materials, and the limits of our language
           </h2>
-          <p className="font-humanist text-[15px] leading-7 text-paper-text">
+          <p className="font-humanist text-base leading-7 text-paper-text">
             Much of what we sell is natural, hand-finished or made in small
             batches. Colour, pattern, size, weight and veining vary from piece to
             piece and from the photographs, and stones can carry pits, inclusions
@@ -200,17 +200,17 @@ export default async function TermsPage() {
             damaged in transit — is a different matter, and the Returns &amp;
             Refunds page covers it.
           </p>
-          <p className="mt-4 font-humanist text-[15px] leading-7 text-paper-text">
+          <p className="mt-4 font-humanist text-base leading-7 text-paper-text">
             We write about crystals, stones, orgone and incense in the language
             of intention, resonance, energy and ritual. That language is cultural
             and personal. It is not a statement of scientific fact, and it is not
             a promise of any outcome — not health, not wealth, not luck, not
             love, not protection from harm.
           </p>
-          <p className="mt-4 font-humanist text-[15px] leading-7 text-paper-text">
+          <p className="mt-4 font-humanist text-base leading-7 text-paper-text">
             <strong className="font-semibold">What we do not claim.</strong>
           </p>
-          <ul className="mt-4 list-disc pl-5 space-y-2 font-humanist text-[15px] leading-7 text-paper-text marker:text-paper-border">
+          <ul className="mt-4 list-disc pl-5 space-y-2 font-humanist text-base leading-7 text-paper-text marker:text-paper-border">
             <li>
               Nothing we sell is a medical device, a medicine or a treatment.
             </li>
@@ -236,14 +236,14 @@ export default async function TermsPage() {
         </section>
 
         <section>
-          <h2 className="font-display text-2xl font-light tracking-tight text-paper-text mt-12 mb-4">
+          <h2 className="type-h2 text-paper-text mt-12 mb-4">
             Using what you buy safely
           </h2>
-          <p className="font-humanist text-[15px] leading-7 text-paper-text">
+          <p className="font-humanist text-base leading-7 text-paper-text">
             These are ordinary precautions, not admissions that a product does
             anything in particular:
           </p>
-          <ul className="mt-5 list-disc pl-5 space-y-2 font-humanist text-[15px] leading-7 text-paper-text marker:text-paper-border">
+          <ul className="mt-5 list-disc pl-5 space-y-2 font-humanist text-base leading-7 text-paper-text marker:text-paper-border">
             <li>
               Do not ingest stones, crystals, resins, ash or loose herbs, and do
               not use stones in water you intend to drink or on broken skin.
@@ -272,16 +272,16 @@ export default async function TermsPage() {
         </section>
 
         <section>
-          <h2 className="font-display text-2xl font-light tracking-tight text-paper-text mt-12 mb-4">
+          <h2 className="type-h2 text-paper-text mt-12 mb-4">
             The Oracle
           </h2>
-          <p className="font-humanist text-[15px] leading-7 text-paper-text">
+          <p className="font-humanist text-base leading-7 text-paper-text">
             The Oracle is a members-only AI chat. It is a language model — not a
             person, not a reader, and not an authority. It is a tool for thinking
             out loud about ritual, stones and practice, and we would rather tell
             you its limits than have you find them yourself.
           </p>
-          <ul className="mt-5 list-disc pl-5 space-y-2 font-humanist text-[15px] leading-7 text-paper-text marker:text-paper-border">
+          <ul className="mt-5 list-disc pl-5 space-y-2 font-humanist text-base leading-7 text-paper-text marker:text-paper-border">
             <li>
               <strong className="font-semibold">It can be wrong.</strong> It can
               be confidently wrong, too. It may misremember a stone, a tradition,
@@ -335,17 +335,17 @@ export default async function TermsPage() {
         </section>
 
         <section>
-          <h2 className="font-display text-2xl font-light tracking-tight text-paper-text mt-12 mb-4">
+          <h2 className="type-h2 text-paper-text mt-12 mb-4">
             Delivery, risk and title
           </h2>
-          <p className="font-humanist text-[15px] leading-7 text-paper-text">
+          <p className="font-humanist text-base leading-7 text-paper-text">
             Delivery estimates are estimates, not commitments — carrier networks
             and customs clearance are outside our control, and no date we give is
             a guaranteed date. Risk in the goods passes to you when they are
             delivered to the address you gave us. Title passes when we have
             received payment in full.
           </p>
-          <p className="mt-4 font-humanist text-[15px] leading-7 text-paper-text">
+          <p className="mt-4 font-humanist text-base leading-7 text-paper-text">
             Dispatch time and delivery time are separate things, and the Shipping
             &amp; Delivery page sets out both, along with what happens when a
             parcel is split, held, or charged at the border.
@@ -353,10 +353,10 @@ export default async function TermsPage() {
         </section>
 
         <section>
-          <h2 className="font-display text-2xl font-light tracking-tight text-paper-text mt-12 mb-4">
+          <h2 className="type-h2 text-paper-text mt-12 mb-4">
             Returns, refunds and the EU right to withdraw
           </h2>
-          <p className="font-humanist text-[15px] leading-7 text-paper-text">
+          <p className="font-humanist text-base leading-7 text-paper-text">
             Our return window, who pays return postage, and the exclusions are set
             out on the Returns &amp; Refunds page, which forms part of these
             terms. Consumers in the European Union also have a statutory
@@ -367,10 +367,10 @@ export default async function TermsPage() {
         </section>
 
         <section>
-          <h2 className="font-display text-2xl font-light tracking-tight text-paper-text mt-12 mb-4">
+          <h2 className="type-h2 text-paper-text mt-12 mb-4">
             Your statutory rights
           </h2>
-          <p className="font-humanist text-[15px] leading-7 text-paper-text">
+          <p className="font-humanist text-base leading-7 text-paper-text">
             Nothing in these terms removes a right the law gives you and that we
             are not allowed to exclude. That includes, in the United States, the
             state-law implied warranties of merchantability and fitness for a
@@ -383,10 +383,10 @@ export default async function TermsPage() {
         </section>
 
         <section>
-          <h2 className="font-display text-2xl font-light tracking-tight text-paper-text mt-12 mb-4">
+          <h2 className="type-h2 text-paper-text mt-12 mb-4">
             Our liability
           </h2>
-          <p className="font-humanist text-[15px] leading-7 text-paper-text">
+          <p className="font-humanist text-base leading-7 text-paper-text">
             We do not limit liability that cannot lawfully be limited — including
             liability for death or personal injury caused by our negligence, for
             fraud, and for your non-excludable statutory rights. Subject to that,
@@ -398,10 +398,10 @@ export default async function TermsPage() {
         </section>
 
         <section>
-          <h2 className="font-display text-2xl font-light tracking-tight text-paper-text mt-12 mb-4">
+          <h2 className="type-h2 text-paper-text mt-12 mb-4">
             Using our site
           </h2>
-          <p className="font-humanist text-[15px] leading-7 text-paper-text">
+          <p className="font-humanist text-base leading-7 text-paper-text">
             The text, photography, guides and design on this site are ours, and
             are for your personal use. Do not scrape the site at scale, attempt
             to bypass authentication or usage limits, copy our catalogue to run a
@@ -412,10 +412,10 @@ export default async function TermsPage() {
         </section>
 
         <section>
-          <h2 className="font-display text-2xl font-light tracking-tight text-paper-text mt-12 mb-4">
+          <h2 className="type-h2 text-paper-text mt-12 mb-4">
             Changes to these terms
           </h2>
-          <p className="font-humanist text-[15px] leading-7 text-paper-text">
+          <p className="font-humanist text-base leading-7 text-paper-text">
             We may update these terms as the shop, the law or our supplier
             arrangements change. The version that applies to your order is the
             one published when you placed it, and we will not apply a change
@@ -424,33 +424,33 @@ export default async function TermsPage() {
         </section>
 
         <section>
-          <h2 className="font-display text-2xl font-light tracking-tight text-paper-text mt-12 mb-4">
+          <h2 className="type-h2 text-paper-text mt-12 mb-4">
             Governing law and where disputes go
           </h2>
-          <p className="font-humanist text-[15px] leading-7 text-paper-text">
+          <p className="font-humanist text-base leading-7 text-paper-text">
             These terms are governed by the laws of the State of Nevada, United
             States, without regard to its conflict-of-laws rules, and the state
             and federal courts sitting in Clark County, Nevada have jurisdiction
             over any dispute — subject to the next paragraph.
           </p>
-          <p className="mt-4 font-humanist text-[15px] leading-7 text-paper-text">
+          <p className="mt-4 font-humanist text-base leading-7 text-paper-text">
             If you are a consumer resident elsewhere, this does not deprive you
             of the protection of mandatory rules in your own country, and you may
             bring proceedings in the courts of your place of residence. Nothing
             here stops you using a consumer body, ombudsman or small-claims
             procedure that is open to you.
           </p>
-          <p className="mt-4 font-humanist text-[15px] leading-7 text-paper-text">
+          <p className="mt-4 font-humanist text-base leading-7 text-paper-text">
             Before anything formal, please write to support@3rdeyesupply.com. Most
             problems are a parcel update and two emails away from being solved.
           </p>
         </section>
 
         <section>
-          <h2 className="font-display text-2xl font-light tracking-tight text-paper-text mt-12 mb-4">
+          <h2 className="type-h2 text-paper-text mt-12 mb-4">
             Getting in touch
           </h2>
-          <p className="font-humanist text-[15px] leading-7 text-paper-text">
+          <p className="font-humanist text-base leading-7 text-paper-text">
             The Contact page has the route, what to include in a message, and how
             long a reply takes. Shipping &amp; Delivery covers dispatch, transit
             and import charges. Returns &amp; Refunds covers sending something

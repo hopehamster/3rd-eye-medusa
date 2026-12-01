@@ -99,7 +99,7 @@ export default function ShelfTemplate({
         </div>
         <div className="grid gap-8 small:grid-cols-2 small:items-center">
           <div>
-            <h1 className="font-display text-5xl font-light leading-[1.05] tracking-tight small:text-6xl">
+            <h1 className="type-h1">
               {shelf.headline}
             </h1>
             <p className="mt-5 max-w-md font-humanist text-[17px] leading-relaxed text-paper-muted">
@@ -130,7 +130,7 @@ export default function ShelfTemplate({
       {/* Products */}
       <section className="content-container relative z-[2] pb-14">
         <div className="bg-paper-surface border border-paper-border rounded-specimen px-6 py-5 mb-8 flex items-baseline justify-between">
-          <h2 className="font-display text-[24px] sm:text-[28px] font-normal text-paper-text inline-block mr-3">
+          <h2 className="type-h2 text-paper-text inline-block mr-3">
             The {shelf.label.toLowerCase()} shelf
           </h2>
           {/* Piece count (issue #217): a client component so the number
@@ -304,14 +304,14 @@ export default function ShelfTemplate({
       {/* How people use these */}
       <section className="border-t border-paper-borderSoft bg-paper-surface">
         <div className="content-container relative z-[2] py-12">
-          <h2 className="font-display text-3xl font-light">
+          <h2 className="type-h2">
             {shelf.usageTitle}
           </h2>
           <ul className="mt-6 grid gap-4 small:grid-cols-3">
             {shelf.usage.map((item, i) => (
               <li
                 key={i}
-                className="specimen-card p-5 font-humanist text-[15px] leading-relaxed text-paper-muted"
+                className="specimen-card p-5 type-body text-paper-muted"
               >
                 {item}
               </li>
@@ -322,7 +322,7 @@ export default function ShelfTemplate({
 
       {/* Sibling shelves + catalog */}
       <section className="content-container relative z-[2] py-12">
-        <h2 className="font-display text-3xl font-light">
+        <h2 className="type-h2">
           Keep looking around
         </h2>
         <div className="mt-6 grid gap-5 small:grid-cols-3">

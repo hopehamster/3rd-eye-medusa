@@ -1,6 +1,6 @@
 import { getBaseURL } from "@lib/util/env"
 import { Metadata } from "next"
-import { Fraunces, Inter } from "next/font/google"
+import { Fraunces, Source_Sans_3 } from "next/font/google"
 import FilmGrain from "@modules/common/components/film-grain"
 import ScrollProgress from "@modules/common/components/scroll-progress"
 import ScrollReset from "@modules/common/components/scroll-reset"
@@ -14,10 +14,14 @@ const fraunces = Fraunces({
   weight: ["300", "400", "500", "600"],
 })
 
-const inter = Inter({
+// Issue #354: Source Sans 3 is the body font the Tailwind config names
+// (`font-humanist`); it must actually be loaded here or every use falls
+// back to system fonts.
+const sourceSans = Source_Sans_3({
   subsets: ["latin"],
-  variable: "--font-sans",
+  variable: "--font-humanist",
   display: "swap",
+  weight: ["300", "400", "600", "700"],
 })
 
 export const metadata: Metadata = {
@@ -45,12 +49,8 @@ export const metadata: Metadata = {
 
 export default function RootLayout(props: { children: React.ReactNode }) {
   return (
-    <html
-      lang="en"
-      data-mode="dark"
-      className={`dark ${fraunces.variable} ${inter.variable}`}
-    >
-      <body className="bg-cosmos-bg text-cosmos-text antialiased flex h-[100dvh] flex-col overflow-hidden">
+    <html lang="en" className={`${fraunces.variable} ${sourceSans.variable}`}>
+      <body className="bg-paper-bg text-paper-text font-humanist antialiased flex h-[100dvh] flex-col overflow-hidden">
         <a
           href="#main-content"
           className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-[100] focus:rounded-specimen focus:border focus:border-paper-border focus:bg-paper-raised focus:px-4 focus:py-2 focus:text-paper-text focus:outline-none"

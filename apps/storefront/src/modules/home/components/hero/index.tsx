@@ -61,7 +61,7 @@ const Hero = ({ product }: { product: HttpTypes.StoreProduct | null }) => {
             <p className="mb-5 font-humanist text-[12px] font-semibold uppercase tracking-[0.18em] text-paper-accent">
               Where AI meets the metaphysical arts — a wellness shop unlike any other.
             </p>
-            <h1 className="font-display text-[48px] font-normal leading-[1.05] tracking-tight text-paper-text sm:text-[64px]">
+            <h1 className="type-h1 text-paper-text">
               Real stones.
               <br />
               Plain talk.

@@ -103,7 +103,7 @@ const Item = ({ item, type = "full", currencyCode, cartId }: ItemProps) => {
       <Table.Cell className="text-left">
         <CellContent exiting={exiting}>
           <Text
-            className="txt-medium-plus text-ui-fg-base"
+            className="text-base font-medium text-paper-text"
             data-testid="product-title"
           >
             {item.product_title}
@@ -174,7 +174,7 @@ const Item = ({ item, type = "full", currencyCode, cartId }: ItemProps) => {
           >
             {type === "preview" && (
               <span className="flex gap-x-1 ">
-                <Text className="text-ui-fg-muted">{item.quantity}x </Text>
+                <Text className="text-paper-faint">{item.quantity}x </Text>
                 <LineItemUnitPrice
                   item={item}
                   style="tight"

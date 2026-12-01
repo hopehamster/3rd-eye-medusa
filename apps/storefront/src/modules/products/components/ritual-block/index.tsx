@@ -47,7 +47,7 @@ const RitualBlock = ({ product }: RitualBlockProps) => {
       <div className="grid grid-cols-1 small:grid-cols-2 gap-10 small:gap-16">
         {showStory && (
           <div>
-            <h2 className="font-display text-2xl text-paper-text font-normal tracking-tight">
+            <h2 className="type-h2 text-paper-text">
               The story
             </h2>
             <p className="mt-4 text-[15px] leading-relaxed text-paper-muted whitespace-pre-line">
@@ -57,7 +57,7 @@ const RitualBlock = ({ product }: RitualBlockProps) => {
         )}
         {showRitual && (
           <div>
-            <h2 className="font-display text-2xl text-paper-text font-normal tracking-tight">
+            <h2 className="type-h2 text-paper-text">
               How to use it
             </h2>
             <p className="mt-4 text-[15px] leading-relaxed text-paper-muted whitespace-pre-line">

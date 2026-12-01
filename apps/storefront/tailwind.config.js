@@ -93,7 +93,8 @@ module.exports = {
       },
       fontFamily: {
         sans: [
-          "Inter",
+          "var(--font-humanist)",
+          "Source Sans 3",
           "-apple-system",
           "BlinkMacSystemFont",
           "Segoe UI",
@@ -104,9 +105,10 @@ module.exports = {
         ],
         display: ["Fraunces", "Georgia", "serif"],
         // Bright apothecary body voice (issue #20): plain humanist sans.
-        // Use as `font-humanist`. Loading Source Sans 3 in layout.tsx is a
-        // follow-up; the stack degrades to system humanist faces until then.
+        // Use as `font-humanist`. Source Sans 3 is loaded in layout.tsx
+        // via next/font (issue #354) and exposed as --font-humanist.
         humanist: [
+          "var(--font-humanist)",
           "Source Sans 3",
           "Source Sans Pro",
           "Segoe UI",

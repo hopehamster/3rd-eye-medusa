@@ -16,7 +16,7 @@ export default async function PrivacyPage() {
     <div className="bg-paper-bg paper-grain text-paper-text">
       <div className="relative z-[2] mx-auto max-w-4xl px-6 py-12">
         <header className="mb-10 max-w-2xl">
-          <h1 className="font-display text-4xl small:text-5xl font-light tracking-tight text-paper-text mb-4">
+          <h1 className="type-h1 text-paper-text mb-4">
             Privacy Policy
           </h1>
           <p className="font-humanist text-paper-muted leading-7">
@@ -30,22 +30,22 @@ export default async function PrivacyPage() {
         </header>
 
         <section>
-          <h2 className="font-display text-2xl font-light tracking-tight text-paper-text mt-12 mb-4">
+          <h2 className="type-h2 text-paper-text mt-12 mb-4">
             Who we are
           </h2>
-          <p className="font-humanist text-[15px] leading-7 text-paper-text">
+          <p className="font-humanist text-base leading-7 text-paper-text">
             3rd Eye Supply is a sole proprietorship run out of Las Vegas, Nevada,
             in the United States. We sell metaphysical goods — crystals, curios,
             and the supplies that go with them — and ship to customers in the
             United States and the European Union.
           </p>
-          <p className="mt-4 font-humanist text-[15px] leading-7 text-paper-text">
+          <p className="mt-4 font-humanist text-base leading-7 text-paper-text">
             Under the EU General Data Protection Regulation and the UK GDPR we
             are the <strong className="font-semibold">data controller</strong>{" "}
             for the personal data described here. That means we decide what is
             collected and why, and we answer for it.
           </p>
-          <ul className="mt-5 list-disc pl-5 space-y-2 font-humanist text-[15px] leading-7 text-paper-text marker:text-paper-border">
+          <ul className="mt-5 list-disc pl-5 space-y-2 font-humanist text-base leading-7 text-paper-text marker:text-paper-border">
             <li>
               <span className="font-semibold">Legal entity:</span> 3rd Eye
               Supply, sole proprietorship (Las Vegas, Nevada)
@@ -79,10 +79,10 @@ export default async function PrivacyPage() {
         </section>
 
         <section>
-          <h2 className="font-display text-2xl font-light tracking-tight text-paper-text mt-12 mb-4">
+          <h2 className="type-h2 text-paper-text mt-12 mb-4">
             What this policy covers
           </h2>
-          <p className="font-humanist text-[15px] leading-7 text-paper-text">
+          <p className="font-humanist text-base leading-7 text-paper-text">
             This policy covers the storefront at 3rdeyesupply.com, including
             browsing, creating an account, placing orders, and using the Oracle.
             It does not cover other companies’ sites, and it does not cover the
@@ -92,13 +92,13 @@ export default async function PrivacyPage() {
         </section>
 
         <section>
-          <h2 className="font-display text-2xl font-light tracking-tight text-paper-text mt-12 mb-4">
+          <h2 className="type-h2 text-paper-text mt-12 mb-4">
             The data we hold
           </h2>
-          <p className="font-humanist text-[15px] leading-7 text-paper-text">
+          <p className="font-humanist text-base leading-7 text-paper-text">
             We try to hold as little as the shop can run on. Here is all of it.
           </p>
-          <ul className="mt-5 list-disc pl-5 space-y-3 font-humanist text-[15px] leading-7 text-paper-text marker:text-paper-border">
+          <ul className="mt-5 list-disc pl-5 space-y-3 font-humanist text-base leading-7 text-paper-text marker:text-paper-border">
             <li>
               <span className="font-semibold">Account details.</span> Your email
               address and password. The password is stored as a one-way hash —
@@ -145,22 +145,22 @@ export default async function PrivacyPage() {
               Emails you send us, and our replies.
             </li>
           </ul>
-          <p className="mt-4 font-humanist text-[15px] leading-7 text-paper-text">
+          <p className="mt-4 font-humanist text-base leading-7 text-paper-text">
             We never see your card number. It goes straight to Stripe and stays
             there; we receive only the last four digits, the brand, and whether
             the charge succeeded.
           </p>
-          <p className="mt-4 font-humanist text-[15px] leading-7 text-paper-muted">
+          <p className="mt-4 font-humanist text-base leading-7 text-paper-muted">
             If you give us someone else’s details — a gift sent to a friend, for
             instance — please make sure they are happy for you to hand them over.
           </p>
         </section>
 
         <section>
-          <h2 className="font-display text-2xl font-light tracking-tight text-paper-text mt-12 mb-4">
+          <h2 className="type-h2 text-paper-text mt-12 mb-4">
             Why we hold it, and on what legal ground
           </h2>
-          <p className="font-humanist text-[15px] leading-7 text-paper-text">
+          <p className="font-humanist text-base leading-7 text-paper-text">
             Every purpose below has a lawful basis under GDPR Article 6. We do
             not process personal data without one, and we do not quietly use
             data for a purpose that is not listed here.
@@ -353,14 +353,14 @@ export default async function PrivacyPage() {
               </tbody>
             </table>
           </div>
-          <p className="font-humanist text-[15px] leading-7 text-paper-text">
+          <p className="font-humanist text-base leading-7 text-paper-text">
             Where we lean on legitimate interests we have weighed our need
             against yours and written the reasoning down [FILL: confirm the
             assessment exists and where it is kept]. You can object to that
             processing at any time, and we will stop unless we have a compelling
             reason to continue.
           </p>
-          <p className="mt-4 font-humanist text-[15px] leading-7 text-paper-text">
+          <p className="mt-4 font-humanist text-base leading-7 text-paper-text">
             Where we rely on consent, you can withdraw it as easily as you gave
             it. Withdrawal stops the processing from that point; it does not
             undo what happened while consent was in place.
@@ -368,10 +368,10 @@ export default async function PrivacyPage() {
         </section>
 
         <section>
-          <h2 className="font-display text-2xl font-light tracking-tight text-paper-text mt-12 mb-4">
+          <h2 className="type-h2 text-paper-text mt-12 mb-4">
             Cookies
           </h2>
-          <p className="font-humanist text-[15px] leading-7 text-paper-text">
+          <p className="font-humanist text-base leading-7 text-paper-text">
             Cookies are small files the shop leaves in your browser. We use a
             handful, and only these.
           </p>
@@ -485,24 +485,24 @@ export default async function PrivacyPage() {
               </tbody>
             </table>
           </div>
-          <p className="font-humanist text-[15px] leading-7 text-paper-text">
+          <p className="font-humanist text-base leading-7 text-paper-text">
             The first four are set without asking, because sign-in and checkout
             do not work without them. Analytics cookies are set only if you
             accept them in the consent banner — declining, or never answering,
             means no analytics runs at all. We do not use advertising cookies,
             cross-site tracking, or advertising profiles.
           </p>
-          <p className="mt-4 font-humanist text-[15px] leading-7 text-paper-muted">
+          <p className="mt-4 font-humanist text-base leading-7 text-paper-muted">
             You can block or delete cookies in your browser. Blocking the
             strictly necessary ones will break signing in and checking out.
           </p>
         </section>
 
         <section>
-          <h2 className="font-display text-2xl font-light tracking-tight text-paper-text mt-12 mb-4">
+          <h2 className="type-h2 text-paper-text mt-12 mb-4">
             Who else sees your data
           </h2>
-          <p className="font-humanist text-[15px] leading-7 text-paper-text">
+          <p className="font-humanist text-base leading-7 text-paper-text">
             We are a small shop and we do not run our own infrastructure. The
             companies below process data on our instructions, under written
             contracts that limit them to that job.
@@ -696,7 +696,7 @@ export default async function PrivacyPage() {
               </tbody>
             </table>
           </div>
-          <p className="font-humanist text-[15px] leading-7 text-paper-text">
+          <p className="font-humanist text-base leading-7 text-paper-text">
             Beyond those, we share data only: with professional advisers, such as
             an accountant, who are bound by their own duties of confidence; with
             a court or law-enforcement body where the law actually requires it;
@@ -704,7 +704,7 @@ export default async function PrivacyPage() {
             which case your data would move with it and you would be told before
             anything changed.
           </p>
-          <p className="mt-4 font-humanist text-[15px] leading-7 text-paper-text">
+          <p className="mt-4 font-humanist text-base leading-7 text-paper-text">
             <strong className="font-semibold">
               We do not sell your personal data.
             </strong>{" "}
@@ -714,16 +714,16 @@ export default async function PrivacyPage() {
         </section>
 
         <section>
-          <h2 className="font-display text-2xl font-light tracking-tight text-paper-text mt-12 mb-4">
+          <h2 className="type-h2 text-paper-text mt-12 mb-4">
             The Oracle, and what it infers
           </h2>
-          <p className="font-humanist text-[15px] leading-7 text-paper-text">
+          <p className="font-humanist text-base leading-7 text-paper-text">
             The Oracle is a member-only conversation counter. It is the one place
             on this site where we do something that deserves its own paragraph
             rather than a table row, because it involves inference — and inference
             is where privacy gets interesting.
           </p>
-          <p className="mt-4 font-humanist text-[15px] leading-7 text-paper-text">
+          <p className="mt-4 font-humanist text-base leading-7 text-paper-text">
             <strong className="font-semibold">What happens.</strong> You write a
             message. We send it to a language model, which writes back. Your
             conversation is saved to your account so the next reading can pick up
@@ -732,7 +732,7 @@ export default async function PrivacyPage() {
             drawn to, what you asked about, what you dismissed — and stores that
             in our database alongside your account.
           </p>
-          <p className="mt-4 font-humanist text-[15px] leading-7 text-paper-text">
+          <p className="mt-4 font-humanist text-base leading-7 text-paper-text">
             <strong className="font-semibold">Why we are telling you this.</strong>{" "}
             A profile built by a machine, kept across sessions, is profiling in
             the legal sense. It can be wrong. It can record an impression rather
@@ -740,7 +740,7 @@ export default async function PrivacyPage() {
             the right to see it, correct it, object to it, or have it erased, and
             you can do that without giving a reason.
           </p>
-          <p className="mt-4 font-humanist text-[15px] leading-7 text-paper-text">
+          <p className="mt-4 font-humanist text-base leading-7 text-paper-text">
             <strong className="font-semibold">What the Oracle does not do.</strong>{" "}
             It does not decide whether you get an account, a price, a discount,
             or a delivery. No automated decision here has a legal effect on you or
@@ -751,34 +751,34 @@ export default async function PrivacyPage() {
             <p className="font-display text-xl leading-snug text-paper-accent">
               Please do not type health or belief information into the Oracle
             </p>
-            <p className="mt-3 font-humanist text-[15px] leading-7 text-paper-muted">
+            <p className="mt-3 font-humanist text-base leading-7 text-paper-muted">
               That means symptoms, diagnoses, pregnancy, medication, mental-health
               crises, disability, or details of religious and spiritual belief.
               The same goes for ethnicity, sexual orientation, political views,
               union membership, genetic or biometric data, and any government
               identifier.
             </p>
-            <p className="mt-3 font-humanist text-[15px] leading-7 text-paper-muted">
+            <p className="mt-3 font-humanist text-base leading-7 text-paper-muted">
               We ask for two reasons. The law treats that information as a special
               category requiring an explicit legal basis, which we do not have for
               a chat feature — so we cannot lawfully collect it, however kindly it
               is meant. And once it leaves our server for a model provider, we
               cannot promise to reach every copy of it on request.
             </p>
-            <p className="mt-3 font-humanist text-[15px] leading-7 text-paper-muted">
+            <p className="mt-3 font-humanist text-base leading-7 text-paper-muted">
               The Oracle is not a doctor, therapist, lawyer, financial adviser, or
               emergency service. If you are in crisis, please contact a local
               emergency number rather than this shop.
             </p>
           </div>
-          <p className="mt-6 font-humanist text-[15px] leading-7 text-paper-text">
+          <p className="mt-6 font-humanist text-base leading-7 text-paper-text">
             We instruct the model not to solicit that kind of detail. If it
             surfaces anyway, we delete what we can [FILL: describe the deletion
             process and who performs it]. If you have already sent something you
             regret, write to support@3rdeyesupply.com and we will remove the
             conversation and any profile drawn from it.
           </p>
-          <p className="mt-4 font-humanist text-[15px] leading-7 text-paper-text">
+          <p className="mt-4 font-humanist text-base leading-7 text-paper-text">
             Because this is profiling at scale, GDPR Article 35 requires a data
             protection impact assessment before the feature runs. Status: not yet started. A transfer
             impact assessment covering the China transfer is outstanding.
@@ -786,10 +786,10 @@ export default async function PrivacyPage() {
         </section>
 
         <section>
-          <h2 className="font-display text-2xl font-light tracking-tight text-paper-text mt-12 mb-4">
+          <h2 className="type-h2 text-paper-text mt-12 mb-4">
             Sending data outside your country
           </h2>
-          <p className="font-humanist text-[15px] leading-7 text-paper-text">
+          <p className="font-humanist text-base leading-7 text-paper-text">
             We are a US business and most of our systems sit in the United States.
             If you are in the EU, the UK, or Switzerland, that means your data
             crosses a border. We rely on the European Commission’s Standard
@@ -797,7 +797,7 @@ export default async function PrivacyPage() {
             EU–US Data Privacy Framework [FILL: confirm which mechanism applies to
             each processor]. The UK addendum applies to UK data [FILL: confirm].
           </p>
-          <p className="mt-4 font-humanist text-[15px] leading-7 text-paper-text">
+          <p className="mt-4 font-humanist text-base leading-7 text-paper-text">
             <strong className="font-semibold">
               A specific caveat about the Oracle.
             </strong>{" "}
@@ -811,7 +811,7 @@ export default async function PrivacyPage() {
             sending only the conversation itself, never your address, phone, or
             payment details, and by encrypting the link in transit.
           </p>
-          <p className="mt-4 font-humanist text-[15px] leading-7 text-paper-muted">
+          <p className="mt-4 font-humanist text-base leading-7 text-paper-muted">
             If that trade-off is not one you want to make, simply do not use the
             Oracle. Browsing, ordering, and everything else on this site work
             without it. You can also ask us for a copy of the safeguards we rely
@@ -820,10 +820,10 @@ export default async function PrivacyPage() {
         </section>
 
         <section>
-          <h2 className="font-display text-2xl font-light tracking-tight text-paper-text mt-12 mb-4">
+          <h2 className="type-h2 text-paper-text mt-12 mb-4">
             How long we keep it
           </h2>
-          <p className="font-humanist text-[15px] leading-7 text-paper-text">
+          <p className="font-humanist text-base leading-7 text-paper-text">
             We keep things for as long as we need them and no longer. Where a law
             forces us to hold records — tax and accounting, mostly — that period
             wins.
@@ -961,10 +961,10 @@ export default async function PrivacyPage() {
         </section>
 
         <section>
-          <h2 className="font-display text-2xl font-light tracking-tight text-paper-text mt-12 mb-4">
+          <h2 className="type-h2 text-paper-text mt-12 mb-4">
             Your rights — EU, EEA, UK, and Switzerland
           </h2>
-          <ul className="mt-5 list-disc pl-5 space-y-2 font-humanist text-[15px] leading-7 text-paper-text marker:text-paper-border">
+          <ul className="mt-5 list-disc pl-5 space-y-2 font-humanist text-base leading-7 text-paper-text marker:text-paper-border">
             <li>
               <span className="font-semibold">Access.</span> A copy of the
               personal data we hold about you, and an explanation of what we do
@@ -1002,7 +1002,7 @@ export default async function PrivacyPage() {
               rely on consent, take it back whenever you like.
             </li>
           </ul>
-          <p className="mt-5 font-humanist text-[15px] leading-7 text-paper-text">
+          <p className="mt-5 font-humanist text-base leading-7 text-paper-text">
             Write to support@3rdeyesupply.com and say what you want. We answer
             within one month. If a request is genuinely complex we may extend that
             by two further months and will tell you why before the first month is
@@ -1010,7 +1010,7 @@ export default async function PrivacyPage() {
             ask you to verify — proportionate to what is at stake, and never more
             than we need.
           </p>
-          <p className="mt-4 font-humanist text-[15px] leading-7 text-paper-text">
+          <p className="mt-4 font-humanist text-base leading-7 text-paper-text">
             If we get it wrong, you can complain to your local supervisory
             authority. [FILL: identify the lead supervisory authority and add its
             contact, or note that the competent authority is the one in the
@@ -1020,15 +1020,15 @@ export default async function PrivacyPage() {
         </section>
 
         <section>
-          <h2 className="font-display text-2xl font-light tracking-tight text-paper-text mt-12 mb-4">
+          <h2 className="type-h2 text-paper-text mt-12 mb-4">
             Your rights — California
           </h2>
-          <p className="font-humanist text-[15px] leading-7 text-paper-text">
+          <p className="font-humanist text-base leading-7 text-paper-text">
             If you live in California, the CCPA as amended by the CPRA gives you
             the following. We extend them to any US customer who asks, because it
             is easier than working out where the line falls.
           </p>
-          <ul className="mt-5 list-disc pl-5 space-y-2 font-humanist text-[15px] leading-7 text-paper-text marker:text-paper-border">
+          <ul className="mt-5 list-disc pl-5 space-y-2 font-humanist text-base leading-7 text-paper-text marker:text-paper-border">
             <li>
               <span className="font-semibold">To know.</span> The categories and
               specific pieces of personal information we have collected, the
@@ -1064,22 +1064,22 @@ export default async function PrivacyPage() {
               service, or the quality of what you get.
             </li>
           </ul>
-          <p className="mt-5 font-humanist text-[15px] leading-7 text-paper-text">
+          <p className="mt-5 font-humanist text-base leading-7 text-paper-text">
             Ask at support@3rdeyesupply.com. We respond within
             45 days, and may extend once by a further 45 with notice. An authorised
             agent may ask on your behalf, with written permission we can check.
           </p>
-          <p className="mt-4 font-humanist text-[15px] leading-7 text-paper-muted">
+          <p className="mt-4 font-humanist text-base leading-7 text-paper-muted">
             Nevada residents: we do not sell covered information as Nevada law
             defines it, so there is no opt-out to exercise.
           </p>
         </section>
 
         <section>
-          <h2 className="font-display text-2xl font-light tracking-tight text-paper-text mt-12 mb-4">
+          <h2 className="type-h2 text-paper-text mt-12 mb-4">
             How we protect it
           </h2>
-          <ul className="mt-5 list-disc pl-5 space-y-2 font-humanist text-[15px] leading-7 text-paper-text marker:text-paper-border">
+          <ul className="mt-5 list-disc pl-5 space-y-2 font-humanist text-base leading-7 text-paper-text marker:text-paper-border">
             <li>
               Traffic to and from the shop is encrypted in transit with TLS.
             </li>
@@ -1106,23 +1106,23 @@ export default async function PrivacyPage() {
               Software and dependencies are updated [FILL: cadence].
             </li>
           </ul>
-          <p className="mt-4 font-humanist text-[15px] leading-7 text-paper-text">
+          <p className="mt-4 font-humanist text-base leading-7 text-paper-text">
             No system is perfect, and we will not pretend otherwise. If a breach
             happens that is likely to put your rights at risk, we notify the
             supervisory authority within 72 hours of becoming aware of it, and we
             tell you directly, without undue delay, if the risk to you is high.
           </p>
-          <p className="mt-4 font-humanist text-[15px] leading-7 text-paper-muted">
+          <p className="mt-4 font-humanist text-base leading-7 text-paper-muted">
             We will never ask for your password by email. If a message claims to be
             from us and does, it is not.
           </p>
         </section>
 
         <section>
-          <h2 className="font-display text-2xl font-light tracking-tight text-paper-text mt-12 mb-4">
+          <h2 className="type-h2 text-paper-text mt-12 mb-4">
             Children
           </h2>
-          <p className="font-humanist text-[15px] leading-7 text-paper-text">
+          <p className="font-humanist text-base leading-7 text-paper-text">
             The shop is for adults. We do not knowingly collect personal data from
             anyone under 16 in the EU or under 13 in the United States, and we do
             not direct the Oracle at children. If you believe a child has given us
@@ -1132,10 +1132,10 @@ export default async function PrivacyPage() {
         </section>
 
         <section>
-          <h2 className="font-display text-2xl font-light tracking-tight text-paper-text mt-12 mb-4">
+          <h2 className="type-h2 text-paper-text mt-12 mb-4">
             Changes to this policy
           </h2>
-          <p className="font-humanist text-[15px] leading-7 text-paper-text">
+          <p className="font-humanist text-base leading-7 text-paper-text">
             When our practice changes, this page changes with it, and the date at
             the top moves. If a change materially affects you — a new purpose, a
             new processor outside the US or EU, a longer retention period — we will
@@ -1145,13 +1145,13 @@ export default async function PrivacyPage() {
         </section>
 
         <section>
-          <h2 className="font-display text-2xl font-light tracking-tight text-paper-text mt-12 mb-4">
+          <h2 className="type-h2 text-paper-text mt-12 mb-4">
             Contact
           </h2>
-          <p className="font-humanist text-[15px] leading-7 text-paper-text">
+          <p className="font-humanist text-base leading-7 text-paper-text">
             One person reads these, so please be direct and we will be too.
           </p>
-          <ul className="mt-5 list-disc pl-5 space-y-2 font-humanist text-[15px] leading-7 text-paper-text marker:text-paper-border">
+          <ul className="mt-5 list-disc pl-5 space-y-2 font-humanist text-base leading-7 text-paper-text marker:text-paper-border">
             <li>
               Privacy and data requests: support@3rdeyesupply.com
             </li>

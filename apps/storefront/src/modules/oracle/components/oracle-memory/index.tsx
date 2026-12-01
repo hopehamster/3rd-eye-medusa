@@ -112,7 +112,7 @@ const OracleMemory = () => {
     <section className="border-t border-paper-borderSoft bg-paper-surface paper-grain text-paper-text">
       <div className="content-container relative z-[2] py-12 small:py-16">
         <div className="max-w-2xl">
-          <h2 className="font-display text-2xl font-light tracking-tight">
+          <h2 className="type-h2">
             What the Oracle remembers about you
           </h2>
 

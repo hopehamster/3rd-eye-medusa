@@ -33,7 +33,7 @@ const TrustFaq = () => {
     <section className="border-y border-paper-border paper-grain text-paper-text">
       <div className="content-container relative z-[2] py-16">
         <div className="mx-auto mb-10 w-fit max-w-2xl rounded-specimen border border-paper-border bg-paper-raised px-6 py-5">
-          <h2 className="text-center font-display text-[28px] text-paper-text">
+          <h2 className="type-h2 text-center text-paper-text">
             Asked at every crystal counter, ever.
           </h2>
           <p className="mx-auto mt-4 max-w-md text-center font-humanist text-base leading-7 text-paper-muted">
