@@ -142,7 +142,7 @@ const CartDropdown = ({
       <div className="relative h-full">
         <div className="h-full">
           <LocalizedClientLink
-            className="border border-paper-border bg-paper-raised rounded-specimen px-2.5 py-1 text-[11px] font-semibold text-paper-text hover:border-paper-accent transition-colors inline-flex items-center justify-center min-h-[44px]"
+            className="border border-paper-border bg-paper-raised rounded-specimen px-2.5 py-1 text-[11px] font-semibold text-paper-text hover:border-paper-accent transition-colors inline-flex items-center justify-center min-h-[44px] whitespace-nowrap"
             href="/cart"
             data-testid="nav-cart-link"
             aria-haspopup="dialog"

@@ -1,3 +1,5 @@
+import Image from "next/image"
+
 import { listCategories } from "@lib/data/categories"
 import { listCollections } from "@lib/data/collections"
 import { Text, clx } from "@modules/common/components/ui"
@@ -34,12 +36,11 @@ export default async function Footer() {
         <div className="content-container flex flex-col w-full">
           <div className="flex flex-col gap-y-10 xsmall:flex-row items-start justify-between">
             <div className="max-w-xs">
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img
+              <Image
                 src="/logo.png"
                 alt="3rd Eye Supply"
-                width={887}
-                height={552}
+                width={308}
+                height={192}
                 className="h-24 w-auto mb-5"
               />
               <FooterLiftLink

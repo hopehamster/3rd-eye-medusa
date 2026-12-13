@@ -1,5 +1,5 @@
 import { getBaseURL } from "@lib/util/env"
-import { Metadata } from "next"
+import { Metadata, Viewport } from "next"
 import { Fraunces, Source_Sans_3 } from "next/font/google"
 import FilmGrain from "@modules/common/components/film-grain"
 import ScrollProgress from "@modules/common/components/scroll-progress"
@@ -23,6 +23,10 @@ const sourceSans = Source_Sans_3({
   display: "swap",
   weight: ["300", "400", "600", "700"],
 })
+
+export const viewport: Viewport = {
+  themeColor: "#FAF6EF",
+}
 
 export const metadata: Metadata = {
   metadataBase: new URL(getBaseURL()),

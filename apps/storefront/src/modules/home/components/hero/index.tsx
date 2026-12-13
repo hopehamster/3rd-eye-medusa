@@ -55,10 +55,10 @@ const Hero = ({ product }: { product: HttpTypes.StoreProduct | null }) => {
 
   return (
     <section className="relative border-b border-paper-border paper-grain text-paper-text">
-      <div className="content-container relative z-[2] grid grid-cols-1 items-center gap-10 py-20 small:grid-cols-2 small:gap-14 sm:py-28">
-        <div className="rounded-specimen border border-paper-border bg-paper-bg/95 p-8 sm:p-12">
+      <div className="content-container relative z-[2] grid grid-cols-1 items-center gap-8 py-8 small:grid-cols-2 small:gap-14 sm:py-12 large:py-28">
+        <div className="rounded-specimen border border-paper-border bg-paper-bg/95 p-6 sm:p-8 large:p-12">
           <div>
-            <p className="mb-5 font-humanist text-[12px] font-semibold uppercase tracking-[0.18em] text-paper-accent">
+            <p className="mb-3 font-humanist large:mb-5 text-[12px] font-semibold uppercase tracking-[0.18em] text-paper-accent">
               Where AI meets the metaphysical arts — a wellness shop unlike any other.
             </p>
             <h1 className="type-h1 text-paper-text">
@@ -66,7 +66,7 @@ const Hero = ({ product }: { product: HttpTypes.StoreProduct | null }) => {
               <br />
               Plain talk.
             </h1>
-            <p className="mt-6 max-w-md font-humanist text-[16px] leading-relaxed text-paper-muted sm:text-[18px]">
+            <p className="mt-4 max-w-md large:mt-6 font-humanist text-[16px] leading-relaxed text-paper-muted sm:text-[18px]">
               Nothing promised but the stone itself. And something no other
               crystal shop has: a counter staffed by AI guides who know
               every stone on our shelves. Tell them what is going on in
@@ -77,7 +77,7 @@ const Hero = ({ product }: { product: HttpTypes.StoreProduct | null }) => {
               traditionally reached for it for.
             </p>
           </div>
-          <div className="mt-9 flex flex-wrap items-center gap-4">
+          <div className="mt-6 flex flex-wrap items-center gap-4 large:mt-9">
             <LocalizedClientLink
               href="/oracle"
               className="inline-flex h-12 items-center justify-center rounded-specimen bg-paper-accent px-8 font-humanist text-[12px] font-semibold uppercase tracking-wider text-paper-raised transition-colors duration-200 hover:bg-[#24422D]"
@@ -86,7 +86,7 @@ const Hero = ({ product }: { product: HttpTypes.StoreProduct | null }) => {
             </LocalizedClientLink>
             <LocalizedClientLink
               href="/store"
-              className="font-humanist text-[13px] font-semibold text-paper-accent underline decoration-paper-border underline-offset-4 hover:decoration-paper-accent"
+              className="inline-flex min-h-[44px] items-center px-1 font-humanist text-[13px] font-semibold text-paper-accent underline decoration-paper-border underline-offset-4 hover:decoration-paper-accent"
             >
               Browse the shelves
             </LocalizedClientLink>

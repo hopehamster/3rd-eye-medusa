@@ -79,7 +79,6 @@ module.exports = {
       },
       fontFamily: {
         sans: [
-          "var(--font-humanist)",
           "Source Sans 3",
           "-apple-system",
           "BlinkMacSystemFont",
@@ -94,7 +93,6 @@ module.exports = {
         // Use as `font-humanist`. Source Sans 3 is loaded in layout.tsx
         // via next/font (issue #354) and exposed as --font-humanist.
         humanist: [
-          "var(--font-humanist)",
           "Source Sans 3",
           "Source Sans Pro",
           "Segoe UI",

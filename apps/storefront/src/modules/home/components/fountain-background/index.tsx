@@ -1,6 +1,6 @@
 "use client"
 
-import { useEffect, useState } from "react"
+import { useEffect, useRef, useState } from "react"
 import { useReducedMotion } from "framer-motion"
 
 /**
@@ -54,55 +54,97 @@ const VIDEO_4K_WEBM = "/videos/zen-fountain-hero-loop-4k.webm"
 const VIDEO_4K_MP4 = "/videos/zen-fountain-hero-loop-4k.mp4"
 const POSTER = "/videos/zen-fountain-poster-1920.jpg"
 const WIDE_VIEWPORT_MIN_WIDTH = 1600
+// 2026-12-12 audit: the 1080 loop (2,457.7 KiB measured) was most of
+// the phone page weight. Phones and save-data visitors keep the same
+// fountain as its poster still; no video file is downloaded there.
+const POSTER_ONLY_MAX_WIDTH = 767
 
 const FountainBackground = () => {
   const prefersReducedMotion = useReducedMotion()
   // null = the viewport has not been measured yet. No <video> is
   // rendered in that state, so no video download can begin before
   // the resolution choice is made.
-  const [isWideViewport, setIsWideViewport] = useState<boolean | null>(null)
+  const [mode, setMode] = useState<"poster" | "1080" | "4k" | null>(null)
+  const [paused, setPaused] = useState(false)
+  const videoRef = useRef<HTMLVideoElement>(null)
 
   useEffect(() => {
-    setIsWideViewport(window.innerWidth >= WIDE_VIEWPORT_MIN_WIDTH)
+    const saveData = (
+      navigator as Navigator & { connection?: { saveData?: boolean } }
+    ).connection?.saveData
+    if (saveData || window.innerWidth <= POSTER_ONLY_MAX_WIDTH) {
+      setMode("poster")
+    } else {
+      setMode(window.innerWidth >= WIDE_VIEWPORT_MIN_WIDTH ? "4k" : "1080")
+    }
   }, [])
 
+  const showVideo = !prefersReducedMotion && (mode === "1080" || mode === "4k")
+
+  const togglePaused = () => {
+    const video = videoRef.current
+    if (!video) {
+      return
+    }
+    if (paused) {
+      void video.play()
+    } else {
+      video.pause()
+    }
+    setPaused(!paused)
+  }
+
   return (
-    <div
-      aria-hidden="true"
-      className="pointer-events-none fixed inset-0 z-0 overflow-hidden"
-    >
-      {prefersReducedMotion || isWideViewport === null ? (
-        <img
-          src={POSTER}
-          alt=""
-          className="h-full w-full object-cover object-[35%_50%]"
-        />
-      ) : (
-        <video
-          key={isWideViewport ? "4k" : "1080"}
-          poster={POSTER}
-          className="h-full w-full object-cover object-[35%_50%]"
-          autoPlay
-          muted
-          loop
-          playsInline
-          preload="auto"
+    <>
+      <div
+        aria-hidden="true"
+        className="pointer-events-none fixed inset-0 z-0 overflow-hidden"
+      >
+        {!showVideo ? (
+          <img
+            src={POSTER}
+            alt=""
+            className="h-full w-full object-cover object-[35%_50%]"
+          />
+        ) : (
+          <video
+            ref={videoRef}
+            key={mode}
+            poster={POSTER}
+            className="h-full w-full object-cover object-[35%_50%]"
+            autoPlay
+            muted
+            loop
+            playsInline
+            preload="auto"
+          >
+            {mode === "4k" ? (
+              <>
+                <source src={VIDEO_4K_WEBM} type="video/webm" />
+                <source src={VIDEO_4K_MP4} type="video/mp4" />
+              </>
+            ) : (
+              <>
+                <source src={VIDEO_1080_WEBM} type="video/webm" />
+                <source src={VIDEO_1080_MP4} type="video/mp4" />
+              </>
+            )}
+          </video>
+        )}
+        <div className="absolute inset-0 bg-[#2E5339]/10" />
+      </div>
+      {showVideo && (
+        <button
+          type="button"
+          onClick={togglePaused}
+          aria-pressed={paused}
+          style={{ bottom: "calc(var(--consent-dock, 0px) + 1rem)" }}
+          className="fixed right-4 z-[6] inline-flex min-h-[44px] items-center rounded-specimen border border-paper-border bg-paper-raised/95 px-3 font-humanist text-[12px] font-semibold text-paper-text hover:border-paper-accent"
         >
-          {isWideViewport ? (
-            <>
-              <source src={VIDEO_4K_WEBM} type="video/webm" />
-              <source src={VIDEO_4K_MP4} type="video/mp4" />
-            </>
-          ) : (
-            <>
-              <source src={VIDEO_1080_WEBM} type="video/webm" />
-              <source src={VIDEO_1080_MP4} type="video/mp4" />
-            </>
-          )}
-        </video>
+          {paused ? "Play background" : "Pause background"}
+        </button>
       )}
-      <div className="absolute inset-0 bg-[#2E5339]/10" />
-    </div>
+    </>
   )
 }
 
