@@ -79,7 +79,8 @@ module.exports = {
       },
       fontFamily: {
         sans: [
-          "Source Sans 3",
+          "var(--font-humanist)",
+          '"Source Sans 3"',
           "-apple-system",
           "BlinkMacSystemFont",
           "Segoe UI",
@@ -92,8 +93,12 @@ module.exports = {
         // Bright apothecary body voice (issue #20): plain humanist sans.
         // Use as `font-humanist`. Source Sans 3 is loaded in layout.tsx
         // via next/font (issue #354) and exposed as --font-humanist.
+        // The family name carries embedded CSS quotes: unquoted,
+        // "Source Sans 3" is invalid CSS (3 is not an identifier)
+        // and the whole font-family declaration is dropped.
         humanist: [
-          "Source Sans 3",
+          "var(--font-humanist)",
+          '"Source Sans 3"',
           "Source Sans Pro",
           "Segoe UI",
           "Frutiger",

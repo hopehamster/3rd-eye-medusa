@@ -21,7 +21,7 @@
   body {
     background-color: #faf6ef;
     color: #23201b;
-    font-family: "Source Sans 3", system-ui, sans-serif;
+    font-family: var(--font-humanist), "Source Sans 3", system-ui, sans-serif;
     -webkit-font-smoothing: antialiased;
     text-rendering: optimizeLegibility;
   }
