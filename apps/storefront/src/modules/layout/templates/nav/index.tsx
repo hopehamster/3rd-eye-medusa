@@ -31,9 +31,9 @@ export default async function Nav() {
                 currentLocale={currentLocale}
               />
             </div>
-            <div className="hidden medium:flex items-center gap-x-2 h-full ml-2">
+            <div className="hidden small:flex items-center gap-x-2 medium:gap-x-6 h-full ml-2">
               <NavLink
-                className="inline-flex min-h-[44px] items-center whitespace-nowrap font-humanist text-[12px] font-semibold uppercase tracking-[0.14em] text-paper-muted hover:text-paper-accent px-2 py-2 transition-colors"
+                className="min-h-[44px] font-humanist text-[12px] font-semibold uppercase tracking-[0.14em] text-paper-muted hover:text-paper-accent px-2 medium:px-3 transition-colors"
                 href="/store"
                 data-testid="nav-shop-link"
               >
@@ -43,7 +43,7 @@ export default async function Nav() {
                 Stones
               </NavLink>
               <NavLink
-                className="inline-flex min-h-[44px] items-center whitespace-nowrap font-humanist text-[12px] font-semibold uppercase tracking-[0.14em] text-paper-muted hover:text-paper-accent px-2 py-2 transition-colors"
+                className="min-h-[44px] min-w-[132px] font-humanist text-[12px] font-semibold uppercase tracking-[0.14em] text-paper-muted hover:text-paper-accent px-2 medium:px-3 transition-colors"
                 href="/oracle"
                 data-testid="nav-oracle-link"
               >
@@ -53,7 +53,7 @@ export default async function Nav() {
                 Ask the Oracles
               </NavLink>
               <NavLink
-                className="inline-flex min-h-[44px] items-center whitespace-nowrap font-humanist text-[12px] font-semibold uppercase tracking-[0.14em] text-paper-muted hover:text-paper-accent px-2 py-2 transition-colors"
+                className="min-h-[44px] font-humanist text-[12px] font-semibold uppercase tracking-[0.14em] text-paper-muted hover:text-paper-accent px-2 medium:px-3 transition-colors"
                 href="/guides"
                 data-testid="nav-guides-link"
               >
@@ -63,7 +63,7 @@ export default async function Nav() {
                 Canon
               </NavLink>
               <NavLink
-                className="inline-flex min-h-[44px] items-center whitespace-nowrap font-humanist text-[12px] font-semibold uppercase tracking-[0.14em] text-paper-muted hover:text-paper-accent px-2 py-2 transition-colors"
+                className="min-h-[44px] font-humanist text-[12px] font-semibold uppercase tracking-[0.14em] text-paper-muted hover:text-paper-accent px-2 medium:px-3 transition-colors"
                 href="/ritual-builder"
                 data-testid="nav-ritual-link"
               >
