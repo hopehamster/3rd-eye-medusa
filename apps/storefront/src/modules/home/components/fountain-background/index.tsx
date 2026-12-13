@@ -136,13 +136,20 @@ const FountainBackground = () => {
     }
   }
 
-  // Pause control placement: bottom-LEFT, fixed 160px wide, and shown
-  // whenever the video is mounted (the effect above unmounts the video
-  // below 768px, so there is no playing loop without this control).
-  // At 768px it spans x 16-176, while the free-shipping popup
-  // (400px, right-5) starts at x 348 and BackToTop (40px, right-5) at
-  // x 708; the consent band sits below --consent-dock. No persistent
-  // fixed control shares this slot. The changing label is the one
+  // Pause control placement: absolute at the top-right of the relative
+  // homepage wrapper, 160px wide, shown whenever the video is mounted
+  // (the effect above unmounts the video below 768px, so there is no
+  // playing loop without this control). The fixed bottom-left slot was
+  // measured covering the hero in the PR #370 proof (most of Ask the
+  // Oracles at 1440x900, hero paragraph text at 1024x768): a fixed
+  // bottom control always lands on whatever the first screen holds.
+  // This slot is the open-water gap between the header and the hero
+  // plaque -- 44px tall inside the 48px sm hero top padding (112px at
+  // large, where it sits lower) -- and it scrolls away with the hero,
+  // so it stays clear of the bottom-fixed free-shipping popup,
+  // BackToTop (which appears only after scrolling), or the consent
+  // band. Trade-off, deliberate: pausing from far down the page means
+  // scrolling back to the top. The changing label is the one
   // accessible state pattern (no aria-pressed).
   return (
     <>
@@ -189,8 +196,7 @@ const FountainBackground = () => {
         <button
           type="button"
           onClick={togglePaused}
-          style={{ bottom: "calc(var(--consent-dock, 0px) + 1rem)" }}
-          className="fixed left-4 z-[6] inline-flex min-h-[44px] w-[160px] items-center justify-center rounded-specimen border border-paper-border bg-paper-raised/95 px-3 font-humanist text-[12px] font-semibold text-paper-text hover:border-paper-accent"
+          className="absolute right-4 top-0.5 large:top-8 z-[6] inline-flex min-h-[44px] w-[160px] items-center justify-center rounded-specimen border border-paper-border bg-paper-raised/95 px-3 font-humanist text-[12px] font-semibold text-paper-text hover:border-paper-accent"
         >
           {paused ? "Play background" : "Pause background"}
         </button>

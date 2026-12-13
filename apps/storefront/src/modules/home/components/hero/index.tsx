@@ -46,6 +46,17 @@ import LocalizedClientLink from "@modules/common/components/localized-client-lin
  * solid paper plaque, so the headline stays crisp, and the right
  * side of the hero is open water around the product card. The
  * headline, copy, buttons, and product card are unchanged.
+ *
+ * First screen (2026-12-12 proof, PR #370): the consent band is not an
+ * overlay -- <main> ends above it, so actions below that line are simply
+ * below the scroll fold. Measured: at 390x844 Browse the shelves wrapped
+ * to a second row under the fold, and at 1024x768 both actions crossed
+ * it. Below large only, the plaque spacing is a little tighter, the
+ * paragraph stays 16px (18px returns at large), and on phone the button
+ * padding and gap let both actions share one row. Same layout, order,
+ * copy, and large-desktop spacing. At 320x700 the copy alone is taller
+ * than the space the consent band leaves, so the actions are reached by
+ * scrolling there; fitting them would mean cutting copy or type.
  */
 const Hero = ({ product }: { product: HttpTypes.StoreProduct | null }) => {
   const prefersReducedMotion = useReducedMotion()
@@ -55,10 +66,10 @@ const Hero = ({ product }: { product: HttpTypes.StoreProduct | null }) => {
 
   return (
     <section className="relative border-b border-paper-border paper-grain text-paper-text">
-      <div className="content-container relative z-[2] grid grid-cols-1 items-center gap-8 py-8 small:grid-cols-2 small:gap-14 sm:py-12 large:py-28">
-        <div className="rounded-specimen border border-paper-border bg-paper-bg/95 p-6 sm:p-8 large:p-12">
+      <div className="content-container relative z-[2] grid grid-cols-1 items-center gap-8 py-6 small:grid-cols-2 small:gap-14 sm:py-12 large:py-28">
+        <div className="rounded-specimen border border-paper-border bg-paper-bg/95 p-5 sm:p-8 large:p-12">
           <div>
-            <p className="mb-3 font-humanist large:mb-5 text-[12px] font-semibold uppercase tracking-[0.18em] text-paper-accent">
+            <p className="mb-2 font-humanist large:mb-5 text-[12px] font-semibold uppercase tracking-[0.18em] text-paper-accent">
               Where AI meets the metaphysical arts — a wellness shop unlike any other.
             </p>
             <h1 className="type-h1 text-paper-text">
@@ -66,7 +77,7 @@ const Hero = ({ product }: { product: HttpTypes.StoreProduct | null }) => {
               <br />
               Plain talk.
             </h1>
-            <p className="mt-4 max-w-md large:mt-6 font-humanist text-[16px] leading-relaxed text-paper-muted sm:text-[18px]">
+            <p className="mt-3 max-w-md large:mt-6 font-humanist text-[16px] leading-relaxed text-paper-muted large:text-[18px]">
               Nothing promised but the stone itself. And something no other
               crystal shop has: a counter staffed by AI guides who know
               every stone on our shelves. Tell them what is going on in
@@ -77,10 +88,10 @@ const Hero = ({ product }: { product: HttpTypes.StoreProduct | null }) => {
               traditionally reached for it for.
             </p>
           </div>
-          <div className="mt-6 flex flex-wrap items-center gap-4 large:mt-9">
+          <div className="mt-5 flex flex-wrap items-center gap-x-3 gap-y-2 sm:gap-4 large:mt-9">
             <LocalizedClientLink
               href="/oracle"
-              className="inline-flex h-12 items-center justify-center rounded-specimen bg-paper-accent px-8 font-humanist text-[12px] font-semibold uppercase tracking-wider text-paper-raised transition-colors duration-200 hover:bg-[#24422D]"
+              className="inline-flex h-12 items-center justify-center rounded-specimen bg-paper-accent px-5 sm:px-8 font-humanist text-[12px] font-semibold uppercase tracking-wider text-paper-raised transition-colors duration-200 hover:bg-[#24422D]"
             >
               Ask the Oracles
             </LocalizedClientLink>

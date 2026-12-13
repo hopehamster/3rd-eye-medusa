@@ -70,7 +70,12 @@ const SideMenu = ({ regions, locales, currentLocale }: SideMenuProps) => {
                     className="flex flex-col h-full bg-[rgba(3,7,18,0.88)] rounded-rounded justify-between p-6"
                   >
                     <div className="flex justify-end" id="xmark">
-                      <button data-testid="close-menu-button" onClick={close}>
+                      <button
+                        data-testid="close-menu-button"
+                        aria-label="Close menu"
+                        className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center"
+                        onClick={close}
+                      >
                         <XMark />
                       </button>
                     </div>
@@ -100,7 +105,7 @@ const SideMenu = ({ regions, locales, currentLocale }: SideMenuProps) => {
                           >
                             <LocalizedClientLink
                               href={href}
-                              className="text-3xl leading-10 hover:text-paper-faint"
+                              className="inline-flex min-h-[44px] items-center text-3xl leading-10 hover:text-paper-faint"
                               onClick={close}
                               data-testid={`${name.toLowerCase()}-link`}
                             >
