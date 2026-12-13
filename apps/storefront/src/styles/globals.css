@@ -26,11 +26,21 @@
     text-rendering: optimizeLegibility;
   }
 
-  /* Visible keyboard focus everywhere (2026-12-12 audit: the Menu
-     button removed its outline and measured 1.02:1). */
+  /* Visible keyboard focus on the light pages (2026-12-12 audit: the
+     Menu button removed its outline and measured 1.02:1). Base layer
+     only, so a component's own focus:outline-none utility still wins
+     where one is deliberately set. */
   :focus-visible {
     outline: 2px solid #2e5339;
     outline-offset: 2px;
+  }
+
+  /* The green outline is only 1.78:1 on the dark side-menu panel
+     (rgba(3,7,18,0.88) over paper), below the 3:1 focus needs. Inside
+     that panel the same outline goes paper #faf6ef: 14.39:1 over paper,
+     14.24:1 even if the panel composited over pure white. */
+  [data-testid="nav-menu-popup"] :focus-visible {
+    outline-color: #faf6ef;
   }
 
   ::selection {

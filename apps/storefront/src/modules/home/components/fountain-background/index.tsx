@@ -65,7 +65,10 @@ const FountainBackground = () => {
   // rendered in that state, so no video download can begin before
   // the resolution choice is made.
   const [mode, setMode] = useState<"poster" | "1080" | "4k" | null>(null)
-  const [paused, setPaused] = useState(false)
+  // Truthful until the element itself says otherwise: a <video> starts
+  // paused, and onPlay/onPause below keep this in sync with actual
+  // playback (including blocked autoplay), never with a hopeful flip.
+  const [paused, setPaused] = useState(true)
   const videoRef = useRef<HTMLVideoElement>(null)
 
   useEffect(() => {
@@ -86,14 +89,22 @@ const FountainBackground = () => {
     if (!video) {
       return
     }
-    if (paused) {
-      void video.play()
+    if (video.paused) {
+      // State changes only when the play event fires; a rejected play()
+      // (for example an interrupted or blocked start) leaves it paused.
+      video.play().catch(() => setPaused(true))
     } else {
       video.pause()
     }
-    setPaused(!paused)
   }
 
+  // Pause control placement: bottom-LEFT, fixed 160px wide, and only at
+  // 768px+ where the video mounts (a desktop-first load resized narrower
+  // hides it). At 768px it spans x 16-176, while the free-shipping popup
+  // (400px, right-5) starts at x 348 and BackToTop (40px, right-5) at
+  // x 708; the consent band sits below --consent-dock. No persistent
+  // fixed control shares this slot. The changing label is the one
+  // accessible state pattern (no aria-pressed).
   return (
     <>
       <div
@@ -116,6 +127,8 @@ const FountainBackground = () => {
             muted
             loop
             playsInline
+            onPlay={() => setPaused(false)}
+            onPause={() => setPaused(true)}
             preload="auto"
           >
             {mode === "4k" ? (
@@ -137,9 +150,8 @@ const FountainBackground = () => {
         <button
           type="button"
           onClick={togglePaused}
-          aria-pressed={paused}
           style={{ bottom: "calc(var(--consent-dock, 0px) + 1rem)" }}
-          className="fixed right-4 z-[6] inline-flex min-h-[44px] items-center rounded-specimen border border-paper-border bg-paper-raised/95 px-3 font-humanist text-[12px] font-semibold text-paper-text hover:border-paper-accent"
+          className="fixed left-4 z-[6] hidden min-h-[44px] w-[160px] items-center justify-center rounded-specimen border border-paper-border bg-paper-raised/95 px-3 font-humanist text-[12px] font-semibold text-paper-text hover:border-paper-accent min-[768px]:inline-flex"
         >
           {paused ? "Play background" : "Pause background"}
         </button>
