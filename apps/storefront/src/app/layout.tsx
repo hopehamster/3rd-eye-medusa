@@ -57,7 +57,7 @@ export default function RootLayout(props: { children: React.ReactNode }) {
       <body className="bg-paper-bg text-paper-text font-humanist antialiased flex h-[100dvh] flex-col overflow-hidden">
         <a
           href="#main-content"
-          className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-[100] focus:rounded-specimen focus:border focus:border-paper-border focus:bg-paper-raised focus:px-4 focus:py-2 focus:text-paper-text"
+          className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-[100] focus:rounded-specimen focus:border focus:border-paper-border focus:bg-paper-raised focus:px-4 focus:py-2.5 focus:text-paper-text"
         >
           Skip to main content
         </a>

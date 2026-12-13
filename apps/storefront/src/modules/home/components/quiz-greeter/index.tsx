@@ -36,7 +36,7 @@ const QuizGreeter = () => {
                 everywhere is the one shared "Ask the Oracles". */}
             <LocalizedClientLink
               href="/oracle"
-              className="mt-7 inline-block font-humanist text-[13px] font-semibold text-paper-accent underline decoration-paper-border underline-offset-4 hover:decoration-paper-accent"
+              className="mt-7 inline-flex min-h-[44px] items-center font-humanist text-[13px] font-semibold text-paper-accent underline decoration-paper-border underline-offset-4 hover:decoration-paper-accent"
             >
               Take the guided quiz
             </LocalizedClientLink>
@@ -51,7 +51,7 @@ const QuizGreeter = () => {
                 <LocalizedClientLink
                   key={label}
                   href="/oracle"
-                  className="border border-paper-border bg-paper-raised px-4 py-2.5 font-humanist text-sm text-paper-text transition-colors duration-200 hover:border-paper-accent hover:text-paper-accent"
+                  className="inline-flex min-h-[44px] items-center border border-paper-border bg-paper-raised px-4 py-2.5 font-humanist text-sm text-paper-text transition-colors duration-200 hover:border-paper-accent hover:text-paper-accent"
                 >
                   {label}
                 </LocalizedClientLink>

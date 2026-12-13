@@ -40,7 +40,7 @@ const SideMenu = ({ regions, locales, currentLocale }: SideMenuProps) => {
               <div className="relative flex h-full">
                 <Popover.Button
                   data-testid="nav-menu-button"
-                  className="relative h-full min-h-[44px] flex items-center px-1 font-humanist transition-all ease-out duration-200 hover:text-paper-text"
+                  className="relative h-full min-h-[44px] min-w-[44px] flex items-center justify-center px-1 font-humanist transition-all ease-out duration-200 hover:text-paper-text"
                 >
                   Menu
                 </Popover.Button>
@@ -64,10 +64,10 @@ const SideMenu = ({ regions, locales, currentLocale }: SideMenuProps) => {
                 leaveFrom="opacity-100 backdrop-blur-2xl"
                 leaveTo="opacity-0"
               >
-                <PopoverPanel className="flex flex-col absolute w-full pr-4 sm:pr-0 sm:w-1/3 2xl:w-1/4 sm:min-w-min h-[calc(100dvh-1rem)] z-[51] inset-x-0 text-sm text-paper-bg m-2 backdrop-blur-2xl">
+                <PopoverPanel className="flex flex-col absolute w-full pr-4 sm:pr-0 sm:w-1/3 2xl:w-1/4 sm:min-w-min h-[calc(100dvh-var(--consent-dock)-1rem)] z-[51] inset-x-0 text-sm text-paper-bg m-2 backdrop-blur-2xl">
                   <div
                     data-testid="nav-menu-popup"
-                    className="flex flex-col h-full bg-[rgba(3,7,18,0.88)] rounded-rounded justify-between p-6"
+                    className="flex flex-col h-full overflow-y-auto bg-[rgba(3,7,18,0.88)] rounded-rounded justify-between gap-6 p-6"
                   >
                     <div className="flex justify-end" id="xmark">
                       <button

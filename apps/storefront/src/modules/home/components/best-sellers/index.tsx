@@ -85,7 +85,7 @@ export default async function BestSellers({
               </h2>
               <LocalizedClientLink
                 href="/store"
-                className="font-humanist text-sm font-semibold text-paper-accent hover:text-paper-accentBright"
+                className="inline-flex min-h-[44px] items-center font-humanist text-sm font-semibold text-paper-accent hover:text-paper-accentBright"
               >
                 See the whole collection
               </LocalizedClientLink>
@@ -105,7 +105,7 @@ export default async function BestSellers({
               </h2>
               <LocalizedClientLink
                 href="/store"
-                className="font-humanist text-sm font-semibold text-paper-accent hover:text-paper-accentBright"
+                className="inline-flex min-h-[44px] items-center font-humanist text-sm font-semibold text-paper-accent hover:text-paper-accentBright"
               >
                 See the whole collection
               </LocalizedClientLink>

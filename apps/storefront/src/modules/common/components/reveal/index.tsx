@@ -39,7 +39,7 @@ const Reveal = ({
       whileInView={{ opacity: 1 }}
       viewport={{ once: true, margin: "-60px" }}
       transition={{ duration, ease: "easeOut", delay }}
-      className={className}
+      className={`${className} focus-within:!opacity-100`}
     >
       {children}
     </motion.div>

@@ -237,7 +237,7 @@ export default function ProductActions({
 
         <ProductPrice product={product} variant={selectedVariant} />
 
-        <div className="flex gap-3 items-center">
+        <div className="flex flex-wrap gap-3 items-center">
           {selectedVariant && (
             <QuantityStepper
               quantity={quantity}
@@ -259,8 +259,8 @@ export default function ProductActions({
             variant="primary"
             className={
               justAdded
-                ? "flex-1 h-10 bg-paper-accent hover:bg-paper-accent"
-                : "flex-1 h-10"
+                ? "flex-1 basis-[160px] min-h-[44px] whitespace-nowrap bg-paper-accent hover:bg-paper-accent"
+                : "flex-1 basis-[160px] min-h-[44px] whitespace-nowrap"
             }
             isLoading={isAdding}
             data-testid="add-product-button"
