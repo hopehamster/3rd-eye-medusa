@@ -73,12 +73,12 @@ const NavLink = ({
       {children}
       {prefersReducedMotion ? (
         active ? (
-          <span className="absolute -bottom-1 left-0 h-px w-full bg-paper-accent" />
+          <span className="absolute bottom-0 left-0 h-px w-full bg-paper-accent" />
         ) : null
       ) : (
         <motion.span
           aria-hidden="true"
-          className="absolute -bottom-1 left-0 h-px w-full origin-left bg-paper-accent"
+          className="absolute bottom-0 left-0 h-px w-full origin-left bg-paper-accent"
           initial={{ scaleX: 0 }}
           animate={{ scaleX: active ? 1 : 0 }}
           transition={{ duration: 0.3, ease: "easeOut" }}
