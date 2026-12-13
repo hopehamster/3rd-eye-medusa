@@ -35,7 +35,7 @@ import { useReducedMotion } from "framer-motion"
  *
  * Download fix (issue #344): the resolution is chosen BEFORE any
  * video file can start downloading. The component first renders only
- * the poster still; an effect then reads the viewport width once and
+ * the poster still; an effect then reads the viewport width and
  * only after that decision is known is a <video> element mounted at
  * all, carrying <source> elements for exactly one resolution — WebM
  * first, MP4 as the fallback — so a wide screen never downloads a
@@ -58,6 +58,13 @@ const WIDE_VIEWPORT_MIN_WIDTH = 1600
 // the phone page weight. Phones and save-data visitors keep the same
 // fountain as its poster still; no video file is downloaded there.
 const POSTER_ONLY_MAX_WIDTH = 767
+const VIDEO_MIN_WIDTH = POSTER_ONLY_MAX_WIDTH + 1
+
+type SaveDataConnection = {
+  saveData?: boolean
+  addEventListener?: (type: "change", listener: () => void) => void
+  removeEventListener?: (type: "change", listener: () => void) => void
+}
 
 const FountainBackground = () => {
   const prefersReducedMotion = useReducedMotion()
@@ -69,16 +76,45 @@ const FountainBackground = () => {
   // paused, and onPlay/onPause below keep this in sync with actual
   // playback (including blocked autoplay), never with a hopeful flip.
   const [paused, setPaused] = useState(true)
+  // A visitor's own pause survives an unmount/remount across the
+  // breakpoint: the loop does not autoplay again behind their back.
+  const [userPaused, setUserPaused] = useState(false)
   const videoRef = useRef<HTMLVideoElement>(null)
+  // The one resolution chosen for this page life, so crossing the
+  // poster breakpoint and back never downloads the other file.
+  const videoModeRef = useRef<"1080" | "4k" | null>(null)
 
   useEffect(() => {
-    const saveData = (
-      navigator as Navigator & { connection?: { saveData?: boolean } }
-    ).connection?.saveData
-    if (saveData || window.innerWidth <= POSTER_ONLY_MAX_WIDTH) {
-      setMode("poster")
-    } else {
-      setMode(window.innerWidth >= WIDE_VIEWPORT_MIN_WIDTH ? "4k" : "1080")
+    // Live, not measured once: a desktop-first load narrowed below
+    // 768px (or save-data turned on) unmounts the looping video for
+    // the poster, so it never keeps playing without its pause
+    // control; crossing back remounts the same chosen loop. The
+    // query is min-width 768px, the exact width the control's
+    // geometry was checked at, with no fractional-width gap.
+    const wideEnough = window.matchMedia(
+      `(min-width: ${VIDEO_MIN_WIDTH}px)`
+    )
+    const connection = (
+      navigator as Navigator & { connection?: SaveDataConnection }
+    ).connection
+    const update = () => {
+      if (connection?.saveData || !wideEnough.matches) {
+        setPaused(true)
+        setMode("poster")
+        return
+      }
+      if (!videoModeRef.current) {
+        videoModeRef.current =
+          window.innerWidth >= WIDE_VIEWPORT_MIN_WIDTH ? "4k" : "1080"
+      }
+      setMode(videoModeRef.current)
+    }
+    update()
+    wideEnough.addEventListener("change", update)
+    connection?.addEventListener?.("change", update)
+    return () => {
+      wideEnough.removeEventListener("change", update)
+      connection?.removeEventListener?.("change", update)
     }
   }, [])
 
@@ -90,17 +126,20 @@ const FountainBackground = () => {
       return
     }
     if (video.paused) {
-      // State changes only when the play event fires; a rejected play()
+      // Playback state changes only when the play event fires; a rejected play()
       // (for example an interrupted or blocked start) leaves it paused.
+      setUserPaused(false)
       video.play().catch(() => setPaused(true))
     } else {
+      setUserPaused(true)
       video.pause()
     }
   }
 
-  // Pause control placement: bottom-LEFT, fixed 160px wide, and only at
-  // 768px+ where the video mounts (a desktop-first load resized narrower
-  // hides it). At 768px it spans x 16-176, while the free-shipping popup
+  // Pause control placement: bottom-LEFT, fixed 160px wide, and shown
+  // whenever the video is mounted (the effect above unmounts the video
+  // below 768px, so there is no playing loop without this control).
+  // At 768px it spans x 16-176, while the free-shipping popup
   // (400px, right-5) starts at x 348 and BackToTop (40px, right-5) at
   // x 708; the consent band sits below --consent-dock. No persistent
   // fixed control shares this slot. The changing label is the one
@@ -123,7 +162,7 @@ const FountainBackground = () => {
             key={mode}
             poster={POSTER}
             className="h-full w-full object-cover object-[35%_50%]"
-            autoPlay
+            autoPlay={!userPaused}
             muted
             loop
             playsInline
@@ -151,7 +190,7 @@ const FountainBackground = () => {
           type="button"
           onClick={togglePaused}
           style={{ bottom: "calc(var(--consent-dock, 0px) + 1rem)" }}
-          className="fixed left-4 z-[6] hidden min-h-[44px] w-[160px] items-center justify-center rounded-specimen border border-paper-border bg-paper-raised/95 px-3 font-humanist text-[12px] font-semibold text-paper-text hover:border-paper-accent min-[768px]:inline-flex"
+          className="fixed left-4 z-[6] inline-flex min-h-[44px] w-[160px] items-center justify-center rounded-specimen border border-paper-border bg-paper-raised/95 px-3 font-humanist text-[12px] font-semibold text-paper-text hover:border-paper-accent"
         >
           {paused ? "Play background" : "Pause background"}
         </button>
