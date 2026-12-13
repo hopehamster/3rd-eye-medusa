@@ -1,5 +1,5 @@
 import { getBaseURL } from "@lib/util/env"
-import { Metadata } from "next"
+import { Metadata, Viewport } from "next"
 import { Fraunces, Source_Sans_3 } from "next/font/google"
 import FilmGrain from "@modules/common/components/film-grain"
 import ScrollProgress from "@modules/common/components/scroll-progress"
@@ -23,6 +23,10 @@ const sourceSans = Source_Sans_3({
   display: "swap",
   weight: ["300", "400", "600", "700"],
 })
+
+export const viewport: Viewport = {
+  themeColor: "#FAF6EF",
+}
 
 export const metadata: Metadata = {
   metadataBase: new URL(getBaseURL()),
@@ -53,7 +57,7 @@ export default function RootLayout(props: { children: React.ReactNode }) {
       <body className="bg-paper-bg text-paper-text font-humanist antialiased flex h-[100dvh] flex-col overflow-hidden">
         <a
           href="#main-content"
-          className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-[100] focus:rounded-specimen focus:border focus:border-paper-border focus:bg-paper-raised focus:px-4 focus:py-2 focus:text-paper-text focus:outline-none"
+          className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-[100] focus:rounded-specimen focus:border focus:border-paper-border focus:bg-paper-raised focus:px-4 focus:py-2.5 focus:text-paper-text"
         >
           Skip to main content
         </a>

@@ -81,6 +81,15 @@ const nextConfig = {
         hostname: "localhost",
       },
       {
+        // The shop's own rehosted product photos. Medusa stores these as
+        // absolute URLs on the storefront domain, so without this pattern
+        // the optimizer returned HTTP 400 for files that exist in
+        // public/products/ (the broken hero in the 2026-12-12 audit).
+        protocol: "https",
+        hostname: "3rdeyesupply.com",
+        pathname: "/products/**",
+      },
+      {
         // Supplier (CJ Dropshipping) product photos. Most catalog images
         // are served from this host; without the pattern the optimizer
         // rejects them, which is why the flag above was on (#342).

@@ -1,4 +1,5 @@
 import { Suspense } from "react"
+import Image from "next/image"
 
 import { listLocales } from "@lib/data/locales"
 import { getLocale } from "@lib/data/locale-actions"
@@ -22,7 +23,7 @@ export default async function Nav() {
     <div className="sticky top-0 inset-x-0 z-40 group">
       <ShrinkingHeader>
         <nav className="content-container txt-xsmall-plus font-humanist text-paper-muted flex items-center justify-between w-full h-full text-small-regular">
-          <div className="flex-1 basis-0 h-full flex items-center">
+          <div className="flex-none small:flex-1 small:basis-0 h-full flex items-center">
             <div className="h-full">
               <SideMenu
                 regions={regions}
@@ -30,9 +31,9 @@ export default async function Nav() {
                 currentLocale={currentLocale}
               />
             </div>
-            <div className="hidden small:flex items-center gap-x-6 h-full ml-2">
+            <div className="hidden small:flex items-center gap-x-2 medium:gap-x-6 h-full ml-2">
               <NavLink
-                className="font-humanist text-[12px] font-semibold uppercase tracking-[0.14em] text-paper-muted hover:text-paper-accent px-3 py-2 transition-colors"
+                className="min-h-[44px] font-humanist text-[12px] font-semibold uppercase tracking-[0.14em] text-paper-muted hover:text-paper-accent px-2 medium:px-3 transition-colors"
                 href="/store"
                 data-testid="nav-shop-link"
               >
@@ -42,17 +43,17 @@ export default async function Nav() {
                 Stones
               </NavLink>
               <NavLink
-                className="font-humanist text-[12px] font-semibold uppercase tracking-[0.14em] text-paper-muted hover:text-paper-accent px-3 py-2 transition-colors"
+                className="min-h-[44px] font-humanist text-[12px] font-semibold uppercase tracking-[0.14em] text-paper-muted hover:text-paper-accent px-2 medium:px-3 transition-colors"
                 href="/oracle"
                 data-testid="nav-oracle-link"
               >
                 <span className="inline-block font-humanist text-[10px] sm:text-[11px] font-bold uppercase tracking-[0.18em] text-paper-accent bg-paper-raised border border-paper-border px-2 py-0.5 rounded-soft mr-1.5">
                   II.
                 </span>{" "}
-                Ask the Oracles
+                <span className="block whitespace-nowrap">Ask the Oracles</span>
               </NavLink>
               <NavLink
-                className="font-humanist text-[12px] font-semibold uppercase tracking-[0.14em] text-paper-muted hover:text-paper-accent px-3 py-2 transition-colors"
+                className="min-h-[44px] font-humanist text-[12px] font-semibold uppercase tracking-[0.14em] text-paper-muted hover:text-paper-accent px-2 medium:px-3 transition-colors"
                 href="/guides"
                 data-testid="nav-guides-link"
               >
@@ -62,7 +63,7 @@ export default async function Nav() {
                 Canon
               </NavLink>
               <NavLink
-                className="font-humanist text-[12px] font-semibold uppercase tracking-[0.14em] text-paper-muted hover:text-paper-accent px-3 py-2 transition-colors"
+                className="min-h-[44px] font-humanist text-[12px] font-semibold uppercase tracking-[0.14em] text-paper-muted hover:text-paper-accent px-2 medium:px-3 transition-colors"
                 href="/ritual-builder"
                 data-testid="nav-ritual-link"
               >
@@ -77,25 +78,24 @@ export default async function Nav() {
           <div className="flex items-center h-full">
             <LocalizedClientLink
               href="/"
-              className="flex items-center gap-2.5 font-display text-[20px] tracking-tight font-medium text-paper-text hover:text-paper-accent transition-colors"
+              className="flex min-h-[44px] items-center gap-1.5 whitespace-nowrap font-display text-[13px] tracking-tight font-medium text-paper-text hover:text-paper-accent transition-colors xsmall:gap-2.5 xsmall:text-[20px]"
               data-testid="nav-store-link"
             >
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img
+              <Image
                 src="/logo-mark.png"
                 alt=""
-                width={621}
-                height={398}
-                className="h-9 w-auto shrink-0"
+                width={112}
+                height={72}
+                className="hidden h-9 w-auto shrink-0 min-[430px]:block"
               />
               3RD EYE <span className="text-paper-accent">SUPPLY</span>
             </LocalizedClientLink>
           </div>
 
-          <div className="flex items-center gap-x-6 h-full flex-1 basis-0 justify-end">
+          <div className="flex items-center gap-x-1.5 h-full flex-none small:flex-1 small:basis-0 small:gap-x-6 justify-end">
             <div className="hidden small:flex items-center gap-x-6 h-full">
 <NavLink
-                className="font-humanist text-[12px] font-semibold uppercase tracking-[0.14em] text-paper-muted hover:text-paper-accent px-3 py-2 transition-colors"
+                className="inline-flex min-h-[44px] items-center whitespace-nowrap font-humanist text-[12px] font-semibold uppercase tracking-[0.14em] text-paper-muted hover:text-paper-accent px-2 py-2 transition-colors"
                 href="/account"
                 data-testid="nav-account-link"
               >
@@ -105,7 +105,7 @@ export default async function Nav() {
             <Suspense
               fallback={
                 <LocalizedClientLink
-                  className="border border-paper-border bg-paper-raised rounded-specimen px-2.5 py-1 text-[11px] font-semibold text-paper-text hover:border-paper-accent transition-colors flex items-center min-h-[44px] gap-2"
+                  className="border border-paper-border bg-paper-raised rounded-specimen px-2.5 py-1 text-[11px] font-semibold text-paper-text hover:border-paper-accent transition-colors flex items-center min-h-[44px] gap-2 whitespace-nowrap"
                   href="/cart"
                   data-testid="nav-cart-link"
                 >

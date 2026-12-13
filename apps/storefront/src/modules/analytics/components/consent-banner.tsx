@@ -52,9 +52,9 @@ export default function ConsentBanner({
       role="dialog"
       aria-label="Analytics consent"
       data-testid="consent-banner"
-      className="relative z-[5] shrink-0 border-t border-paper-border bg-paper-surface px-6 py-4"
+      className="relative z-[5] shrink-0 border-t border-paper-border bg-paper-surface px-6 py-3 small:py-4"
     >
-      <div className="mx-auto flex max-w-4xl flex-col gap-3 small:flex-row small:items-center small:justify-between small:gap-6">
+      <div className="mx-auto flex max-w-4xl flex-col gap-2 small:flex-row small:items-center small:justify-between small:gap-6">
         <p className="font-humanist text-[13px] leading-5 text-paper-text small:text-sm small:leading-6">
           We would like to measure how the shop is used so we can improve it.
           Nothing beyond what the cart needs runs until you say yes — and saying
@@ -71,14 +71,14 @@ export default function ConsentBanner({
           <button
             type="button"
             onClick={() => onDecide("denied")}
-            className="inline-flex items-center justify-center border border-paper-border bg-paper-raised px-4 py-3 font-humanist text-sm font-semibold text-paper-text transition-colors hover:border-paper-accent small:px-5"
+            className="inline-flex min-h-[44px] items-center justify-center rounded-specimen border border-paper-border bg-paper-raised px-4 py-3 font-humanist text-sm font-semibold text-paper-text transition-colors hover:border-paper-accent small:px-5"
           >
             Essential only
           </button>
           <button
             type="button"
             onClick={() => onDecide("granted")}
-            className="inline-flex items-center justify-center border border-paper-accent bg-paper-accent px-4 py-3 font-humanist text-sm font-semibold text-paper-bg transition-opacity hover:opacity-90 small:px-5"
+            className="inline-flex min-h-[44px] items-center justify-center rounded-specimen border border-paper-accent bg-paper-accent px-4 py-3 font-humanist text-sm font-semibold text-paper-bg transition-opacity hover:opacity-90 small:px-5"
           >
             Allow analytics
           </button>
