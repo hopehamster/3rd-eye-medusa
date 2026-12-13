@@ -43,14 +43,14 @@ export default async function Nav() {
                 Stones
               </NavLink>
               <NavLink
-                className="min-h-[44px] min-w-[132px] font-humanist text-[12px] font-semibold uppercase tracking-[0.14em] text-paper-muted hover:text-paper-accent px-2 medium:px-3 transition-colors"
+                className="min-h-[44px] font-humanist text-[12px] font-semibold uppercase tracking-[0.14em] text-paper-muted hover:text-paper-accent px-2 medium:px-3 transition-colors"
                 href="/oracle"
                 data-testid="nav-oracle-link"
               >
                 <span className="inline-block font-humanist text-[10px] sm:text-[11px] font-bold uppercase tracking-[0.18em] text-paper-accent bg-paper-raised border border-paper-border px-2 py-0.5 rounded-soft mr-1.5">
                   II.
                 </span>{" "}
-                Ask the Oracles
+                <span className="block whitespace-nowrap">Ask the Oracles</span>
               </NavLink>
               <NavLink
                 className="min-h-[44px] font-humanist text-[12px] font-semibold uppercase tracking-[0.14em] text-paper-muted hover:text-paper-accent px-2 medium:px-3 transition-colors"
