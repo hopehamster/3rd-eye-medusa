@@ -19,7 +19,7 @@ export default function NotFound() {
         <Text className="text-paper-accent">Go to frontpage</Text>
         <ArrowUpRightMini
           className="group-hover:rotate-45 ease-in-out duration-150"
-          color="#2E5339"
+          color="#9030C0"
         />
       </Link>
     </div>

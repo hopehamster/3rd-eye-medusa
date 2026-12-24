@@ -1,9 +1,11 @@
 import { Metadata } from "next"
 import { notFound } from "next/navigation"
 import { MotionConfig } from "framer-motion"
+import { Suspense } from "react"
 import { getCanonGuide, getCanonGuides } from "@lib/canon"
 import LocalizedClientLink from "@modules/common/components/localized-client-link"
 import Reveal from "@modules/common/components/reveal"
+import GuideFeaturedShelf from "@modules/guides/components/guide-featured-shelf"
 
 /**
  * Split a rendered guide into its sections: the intro (everything before
@@ -64,7 +66,7 @@ export default async function GuidePage({
 }: {
   params: Promise<{ countryCode: string; slug: string }>
 }) {
-  const { slug } = await params
+  const { countryCode, slug } = await params
   const guide = await getCanonGuide(slug)
   if (!guide) {
     notFound()
@@ -115,6 +117,12 @@ export default async function GuidePage({
           ))}
         </article>
       </MotionConfig>
+      {/* Content loop: when this guide's canon intents name a shelf, show
+          that shelf's own products and link to the shelf. Renders nothing
+          for guides with no shelf intent. */}
+      <Suspense fallback={null}>
+        <GuideFeaturedShelf intents={guide.intents} countryCode={countryCode} />
+      </Suspense>
       {guide.sources.length > 0 && (
         <div className="mt-10 border-t border-white/10 pt-6">
           <p className="text-xs uppercase tracking-widest text-gray-500 mb-2">

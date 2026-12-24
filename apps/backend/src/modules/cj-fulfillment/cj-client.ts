@@ -12,6 +12,7 @@ import type {
   CJProductDetail,
   CJVariant,
   CJInventoryEntry,
+  CJOrderDetail,
 } from "./types"
 
 const DEFAULT_BASE_URL = "https://developers.cjdropshipping.com/api2.0/v1"
@@ -112,11 +113,7 @@ export class CJClient {
   }
 
   /** Fetch order detail incl. tracking info. */
-  async getOrderDetail(orderId: string): Promise<{
-    trackingNumber?: string
-    logisticName?: string
-    orderStatus?: string
-  }> {
+  async getOrderDetail(orderId: string): Promise<CJOrderDetail> {
     await this.getToken()
     return this.request(
       `/shopping/order/getOrderDetail?orderId=${encodeURIComponent(orderId)}`

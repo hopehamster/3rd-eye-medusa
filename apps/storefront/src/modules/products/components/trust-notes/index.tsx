@@ -29,12 +29,29 @@
  * and this block keeps only the Sourcing note, which is product
  * detail, not policy.
  *
+ * Revised (2026-12-24): the Shipping and Returns notes are back, with
+ * numbers. The reason they carried no numbers before — the policy
+ * pages leaving the times as [FILL] — no longer holds: the shipping
+ * page now states dispatch of 1–3 business days and transit of 5–12
+ * business days (US), 7–15 (EU) and 10–20 (rest of world), and the
+ * returns page states 30 days from delivery, the fault-based postage
+ * split, and refunds within 5–10 business days of a return arriving.
+ * The notes below repeat exactly those approved terms, nothing more.
+ *
  * COPY SLOT (Agent Voice, issue #26): final wording reviewed there.
  */
 const NOTES: { title: string; body: string }[] = [
   {
     title: "Sourcing",
     body: "Curated stones and ritual goods from our supplier partners. Every listing names the stone and the material, and the photographs are the supplier's own.",
+  },
+  {
+    title: "Shipping",
+    body: "Orders dispatch in 1–3 business days. Transit after dispatch is 5–12 business days in the US, 7–15 in the EU, and 10–20 for the rest of the world.",
+  },
+  {
+    title: "Returns",
+    body: "30-day returns from delivery. Return postage is on you unless the item arrived damaged, faulty, or not as described — then it is on us. Refunds are processed within 5–10 business days after a return arrives.",
   },
 ]
 

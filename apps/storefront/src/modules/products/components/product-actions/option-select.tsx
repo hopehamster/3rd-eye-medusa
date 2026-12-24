@@ -41,6 +41,8 @@ const OptionSelect: React.FC<OptionSelectProps> = ({
       <span className="text-sm font-humanist text-paper-text">Select {title}</span>
       <div
         className="flex flex-wrap justify-between gap-2"
+        role="group"
+        aria-label={`Select ${title}`}
         data-testid={dataTestId}
       >
         {filteredOptions.map((v) => {

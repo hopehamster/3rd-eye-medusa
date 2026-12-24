@@ -3,14 +3,25 @@ import { notFound } from "next/navigation"
 
 import { isOfflineMode } from "@lib/data/offline"
 import { getRegion } from "@lib/data/regions"
+import { getSiteOrigin } from "@lib/util/site"
 import Breadcrumbs from "@modules/common/components/breadcrumbs"
 import ShelfIndex from "@modules/store/components/shelf-index"
 import StoreTemplate from "@modules/store/templates"
 import PaginatedProducts from "@modules/store/templates/paginated-products"
 
-export const metadata: Metadata = {
-  title: "Store",
-  description: "Explore all of our products.",
+export async function generateMetadata(props: {
+  params: Promise<{ countryCode: string }>
+}): Promise<Metadata> {
+  const { countryCode } = await props.params
+  const origin = await getSiteOrigin()
+
+  return {
+    title: "Store",
+    description: "Explore all of our products.",
+    alternates: {
+      canonical: `${origin}/${countryCode}/store`,
+    },
+  }
 }
 
 export default async function StorePage(props: {

@@ -20,24 +20,28 @@ module.exports = {
         padding: "padding-top padding-right padding-bottom padding-left",
       },
       colors: {
-        // 3rd Eye Supply — bright apothecary palette (issue #20)
-        // Warm paper surfaces, ink text, stone-tone hairlines, and one
-        // disciplined accent: deep botanical green. The legacy dark cosmos
-        // palette was removed in the issue #364 migration, once its last
-        // usages moved to these paper tokens.
+        // 3rd Eye Supply — real brand palette (NotebookLM plan item 9,
+        // 2026-12-24). The token NAMES stay `paper` so no component layout
+        // or class changes; only the values move to the logo brand Michael
+        // ruled on 2026-11-27: lotus purple #9030C0 family (gradient
+        // #7030A0 -> #B040E0), sun orange #F09010 family (#F09010 ->
+        // #F78B0E), black and white. Surfaces stay light — one unified
+        // theme everywhere, no separate dark theme.
         paper: {
-          bg: "#FAF6EF", // warm cream — default page surface
-          surface: "#F4EEE1", // deeper cream — panels, shelves
-          raised: "#FFFDF7", // warm near-white — specimen cards
-          border: "#D9CFBB", // muted stone hairline
-          borderSoft: "#E5DDCC", // softer hairline
-          text: "#23201B", // ink
-          muted: "#6E675A", // warm stone gray — secondary text
-          faint: "#A39A86", // labels, captions
-          stone: "#B4A888", // mid stone tone — fills, markers
-          accent: "#2E5339", // deep botanical green — the one accent
-          accentBright: "#3C6E4B", // accent hover state
-          accentSoft: "#E4E9DC", // accent tint — chips, badges
+          bg: "#FAF8FC", // near-white lavender tint — default page surface
+          surface: "#F1EAF7", // light lavender — panels, shelves
+          raised: "#FDFBFF", // near-white — specimen cards
+          border: "#D8CBE8", // purple-gray hairline
+          borderSoft: "#E7DEF2", // softer hairline
+          text: "#1D1526", // purple-black ink
+          muted: "#6B6076", // purple-gray — secondary text
+          faint: "#A79BB5", // labels, captions
+          stone: "#B3A1C9", // mid lavender tone — fills, markers
+          accent: "#9030C0", // lotus purple — the primary accent
+          accentBright: "#B040E0", // brighter lotus purple — accent hover
+          accentSoft: "#EFE4F7", // purple tint — chips, badges
+          sun: "#F09010", // sun orange — the secondary brand accent
+          sunBright: "#F78B0E", // sun orange gradient end
         },
         grey: {
           0: "#FFFFFF",

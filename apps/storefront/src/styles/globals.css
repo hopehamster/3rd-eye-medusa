@@ -6,7 +6,7 @@
    layout joins the paper system the shop pages already use) */
 @layer base {
   html {
-    background-color: #faf6ef;
+    background-color: #faf8fc;
     color-scheme: light;
   }
 
@@ -19,7 +19,7 @@
   }
 
   body {
-    background-color: #faf6ef;
+    background-color: #faf8fc;
     color: #23201b;
     font-family: var(--font-humanist), "Source Sans 3", system-ui, sans-serif;
     -webkit-font-smoothing: antialiased;
@@ -31,21 +31,21 @@
      only, so a component's own focus:outline-none utility still wins
      where one is deliberately set. */
   :focus-visible {
-    outline: 2px solid #2e5339;
+    outline: 2px solid #9030c0;
     outline-offset: 2px;
   }
 
   /* The green outline is only 1.78:1 on the dark side-menu panel
      (rgba(3,7,18,0.88) over paper), below the 3:1 focus needs. Inside
-     that panel the same outline goes paper #faf6ef: 14.39:1 over paper,
+     that panel the same outline goes paper #faf8fc: 14.39:1 over paper,
      14.24:1 even if the panel composited over pure white. */
   [data-testid="nav-menu-popup"] :focus-visible {
-    outline-color: #faf6ef;
+    outline-color: #faf8fc;
   }
 
   ::selection {
-    background: #2e5339;
-    color: #faf6ef;
+    background: #9030c0;
+    color: #faf8fc;
   }
 
   /* Restrained paper scrollbar */
@@ -53,10 +53,10 @@
     width: 10px;
   }
   ::-webkit-scrollbar-track {
-    background: #faf6ef;
+    background: #faf8fc;
   }
   ::-webkit-scrollbar-thumb {
-    background: #d9cfbb;
+    background: #d8cbe8;
     border-radius: 8px;
   }
   ::-webkit-scrollbar-thumb:hover {
@@ -97,7 +97,7 @@
   select:-webkit-autofill,
   select:-webkit-autofill:hover,
   select:-webkit-autofill:focus {
-    border: 1px solid #d9cfbb;
+    border: 1px solid #d8cbe8;
     -webkit-text-fill-color: #23201b;
     -webkit-box-shadow: 0 0 0px 1000px #fffdf7 inset;
     transition: background-color 5000s ease-in-out 0s;
@@ -137,7 +137,7 @@
 
   /* Quiet 1px stone divider for paper surfaces */
   .paper-hairline {
-    background: #d9cfbb;
+    background: #d8cbe8;
     height: 1px;
   }
 }

@@ -1,6 +1,10 @@
 import LocalizedClientLink from "@modules/common/components/localized-client-link"
 import ChevronDown from "@modules/common/icons/chevron-down"
-import MedusaCTA from "@modules/layout/components/medusa-cta"
+
+// Payment marks are plain text chips, not brand assets: they name the
+// card networks Stripe accepts for the card payment offered at checkout
+// (see the payment step). No external logos are loaded for this.
+const PAYMENT_MARKS = ["Visa", "Mastercard", "American Express", "Discover"]
 
 export default function CheckoutLayout({
   children,
@@ -35,8 +39,50 @@ export default function CheckoutLayout({
         </nav>
       </div>
       <div className="relative" data-testid="checkout-container">{children}</div>
-      <div className="py-4 w-full flex items-center justify-center">
-        <MedusaCTA />
+      <div className="py-6 w-full flex justify-center px-6">
+        <div
+          data-testid="checkout-trust-footer"
+          className="w-full max-w-3xl rounded-specimen border border-paper-border bg-paper-surface px-6 py-5 text-center font-humanist"
+        >
+          <p className="text-sm font-semibold text-paper-text">
+            Secure checkout
+          </p>
+          <p className="mt-1 text-sm leading-relaxed text-paper-muted">
+            Payments are processed by Stripe. Your card details go to Stripe
+            and are never stored on our servers.
+          </p>
+          <div
+            aria-label="Accepted payment methods"
+            className="mt-3 flex flex-wrap items-center justify-center gap-2"
+          >
+            {PAYMENT_MARKS.map((mark) => (
+              <span
+                key={mark}
+                className="rounded border border-paper-border px-2 py-1 text-xs font-semibold uppercase tracking-wide text-paper-muted"
+              >
+                {mark}
+              </span>
+            ))}
+          </div>
+          <p className="mt-3 text-sm leading-relaxed text-paper-muted">
+            Orders dispatch in 1–3 business days. 30-day returns from
+            delivery. Full terms on the{" "}
+            <LocalizedClientLink
+              href="/shipping"
+              className="underline decoration-paper-border underline-offset-4 hover:text-paper-accent transition-colors"
+            >
+              shipping page
+            </LocalizedClientLink>{" "}
+            and the{" "}
+            <LocalizedClientLink
+              href="/returns"
+              className="underline decoration-paper-border underline-offset-4 hover:text-paper-accent transition-colors"
+            >
+              returns page
+            </LocalizedClientLink>
+            .
+          </p>
+        </div>
       </div>
     </div>
   )

@@ -1,5 +1,6 @@
 import { Metadata } from "next"
 import RitualBuilder from "@modules/ritual/components/ritual-builder"
+import RitualEmailCapture from "@modules/ritual/components/ritual-email-capture"
 
 export const metadata: Metadata = {
   title: "Ritual Builder | 3rd Eye Supply",
@@ -26,6 +27,7 @@ export default async function RitualBuilderPage({
         </p>
       </div>
       <RitualBuilder countryCode={countryCode} />
+      <RitualEmailCapture />
     </div>
   )
 }

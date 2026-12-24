@@ -35,7 +35,7 @@ export const getCacheTag = async (tag: string): Promise<string> => {
 
 export const getCacheOptions = async (
   tag: string
-): Promise<{ tags: string[] } | Record<string, never>> => {
+): Promise<{ tags: string[]; revalidate: number } | Record<string, never>> => {
   if (typeof window !== "undefined") {
     return {}
   }
@@ -46,7 +46,13 @@ export const getCacheOptions = async (
     return {}
   }
 
-  return { tags: [`${cacheTag}`] }
+  // Time-bound freshness (NotebookLM plan item 5, 2026-12-24): tags alone
+  // only refresh when a storefront server action revalidates them, so a
+  // backend-side change (Store Ops unpublishing a CJ-removed product, a
+  // price correction) could sit in the cache indefinitely. A 300-second
+  // revalidate bounds that staleness to five minutes while keeping the
+  // tag-based instant refresh for the storefront's own mutations.
+  return { tags: [`${cacheTag}`], revalidate: 300 }
 }
 
 // `sameSite: "lax"` rather than `"strict"`: the customer returns from a
