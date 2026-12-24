@@ -190,7 +190,7 @@ const FountainBackground = () => {
             )}
           </video>
         )}
-        <div className="absolute inset-0 bg-[#2E5339]/10" />
+        <div className="absolute inset-0 bg-[#9030C0]/10" />
       </div>
       {showVideo && (
         <button

@@ -25,7 +25,7 @@ const sourceSans = Source_Sans_3({
 })
 
 export const viewport: Viewport = {
-  themeColor: "#FAF6EF",
+  themeColor: "#9030C0",
 }
 
 export const metadata: Metadata = {

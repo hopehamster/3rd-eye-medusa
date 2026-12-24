@@ -73,6 +73,7 @@ export default function ShelfProductCard({
           <Thumbnail
             thumbnail={product.thumbnail}
             images={product.images}
+            alt={product.title ?? undefined}
             size="full"
             className="!bg-paper-surface !shadow-none rounded-soft overflow-hidden border border-paper-borderSoft"
             imageClassName="object-contain p-4"

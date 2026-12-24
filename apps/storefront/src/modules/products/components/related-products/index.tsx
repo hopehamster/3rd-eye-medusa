@@ -109,22 +109,46 @@ async function fetchRelated(
       return [...sameCollection, ...sameTag].slice(0, 4)
     }
 
-    // Fill the remainder from the wider catalogue. Which 4 "other" pieces show
-    // is deliberately arbitrary — there is no ranking signal — so one page is
-    // enough here.
-    const res = await fetch(
-      `${backendUrl}/store/products?limit=100&region_id=${region.id}&fields=${fields}`,
-      { headers }
-    )
-    if (!res.ok) return [...sameCollection, ...sameTag].slice(0, 4)
-    const data = await res.json()
+    // Fill the remainder from the wider catalogue, paging through it the
+    // same way listAllProducts does in src/lib/data/products.ts (#147):
+    // one limit=100 page silently truncated the catalogue past 100 items,
+    // so page by offset until we hold enough unpicked pieces or the
+    // server's own count says the catalogue is exhausted. Which "other"
+    // pieces show is still deliberately arbitrary — there is no ranking
+    // signal — and the rail still shows at most 4.
     const picked = new Set([
+      product.id,
       ...sameCollection.map((p) => p.id),
       ...sameTag.map((p) => p.id),
     ])
-    const rest: HttpTypes.StoreProduct[] = (data.products ?? []).filter(
-      (p: HttpTypes.StoreProduct) => p.id !== product.id && !picked.has(p.id)
-    )
+    const needed =
+      4 - sameCollection.length - sameTag.length
+    const rest: HttpTypes.StoreProduct[] = []
+    const PAGE_SIZE = 100
+    const MAX_PAGES = 50
+
+    for (let page = 0; page < MAX_PAGES && rest.length < needed; page++) {
+      const offset = page * PAGE_SIZE
+      const res = await fetch(
+        `${backendUrl}/store/products?limit=${PAGE_SIZE}&offset=${offset}&region_id=${region.id}&fields=${fields}`,
+        { headers }
+      )
+      if (!res.ok) break
+      const data = await res.json()
+      const pageProducts: HttpTypes.StoreProduct[] = data.products ?? []
+      rest.push(
+        ...pageProducts.filter((p) => !picked.has(p.id))
+      )
+      const count = typeof data.count === "number" ? data.count : null
+      if (
+        !pageProducts.length ||
+        (count !== null
+          ? offset + PAGE_SIZE >= count
+          : pageProducts.length < PAGE_SIZE)
+      ) {
+        break
+      }
+    }
 
     return [...sameCollection, ...sameTag, ...rest].slice(0, 4)
   } catch {

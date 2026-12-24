@@ -29,6 +29,7 @@ const hasTwilio = optional(
   'Twilio SMS'
 )
 const hasSmtp = optional('SMTP_HOST', process.env.SMTP_HOST, 'SMTP transactional email')
+const hasResend = optional('RESEND_API_KEY', process.env.RESEND_API_KEY, 'Resend email')
 
 if (!process.env.JWT_SECRET || !process.env.COOKIE_SECRET) {
   console.warn(
@@ -82,6 +83,12 @@ module.exports = defineConfig({
       resolve: './src/modules/ai-content',
     },
     {
+      // Email capture + marketing flows (NotebookLM plan item 10). The flows
+      // themselves stay dark until EMAIL_FLOWS_ENABLED=true; registering the
+      // module only enables subscriber storage and the subscribe route.
+      resolve: './src/modules/email-marketing',
+    },
+    {
       resolve: '@medusajs/medusa/fulfillment',
       options: {
         providers: [
@@ -121,7 +128,7 @@ module.exports = defineConfig({
         ],
       },
     },
-    ...(hasTwilio || hasSmtp
+    ...(hasTwilio || hasSmtp || hasResend
       ? [
           {
             resolve: '@medusajs/medusa/notification',
@@ -154,6 +161,18 @@ module.exports = defineConfig({
                           user: process.env.SMTP_USER,
                           pass: process.env.SMTP_PASS,
                           from: process.env.SMTP_FROM,
+                        },
+                      },
+                    ]
+                  : []),
+                ...(hasResend
+                  ? [
+                      {
+                        resolve: './src/modules/resend-notification',
+                        id: 'resend',
+                        options: {
+                          apiKey: process.env.RESEND_API_KEY,
+                          from: process.env.RESEND_FROM_EMAIL,
                         },
                       },
                     ]

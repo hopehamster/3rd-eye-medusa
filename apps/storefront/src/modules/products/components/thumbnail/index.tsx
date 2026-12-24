@@ -11,6 +11,10 @@ type ThumbnailProps = {
   isFeatured?: boolean
   className?: string
   imageClassName?: string
+  /** Real alt text for the product photo — the product's title, passed by
+   * product-rendering callers. Callers that render a line item next to its
+   * own visible title (cart, orders) may omit it. */
+  alt?: string
   "data-testid"?: string
 }
 
@@ -21,6 +25,7 @@ const Thumbnail: React.FC<ThumbnailProps> = ({
   isFeatured,
   className,
   imageClassName,
+  alt,
   "data-testid": dataTestid,
 }) => {
   const initialImage = thumbnail || images?.[0]?.url
@@ -45,6 +50,7 @@ const Thumbnail: React.FC<ThumbnailProps> = ({
         image={initialImage}
         size={size}
         imageClassName={imageClassName}
+        alt={alt}
       />
     </Container>
   )
@@ -54,13 +60,14 @@ const ImageOrPlaceholder = ({
   image,
   size,
   imageClassName,
-}: Pick<ThumbnailProps, "size" | "imageClassName"> & {
+  alt,
+}: Pick<ThumbnailProps, "size" | "imageClassName" | "alt"> & {
   image?: string
 }) => {
   return image ? (
     <Image
       src={image}
-      alt="Thumbnail"
+      alt={alt ?? "Thumbnail"}
       className={clx(
         imageClassName
           ? "absolute inset-0 object-center"

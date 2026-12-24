@@ -91,6 +91,40 @@ const Summary = ({ cart }: SummaryProps) => {
       >
         <Button className="w-full h-10">Go to checkout</Button>
       </LocalizedClientLink>
+      {/* Arrival estimate and returns terms, in plain text. The shipping
+          options loaded above carry prices for the free-shipping nudge,
+          not transit times, so no per-option estimate is shown here —
+          only the approved policy ranges from the shipping page. The
+          Shipping line in CartTotals above is the cart's shipping total
+          so far; the exact shipping cost is confirmed at checkout. */}
+      <div data-testid="cart-summary-trust" className="font-humanist">
+        <p className="text-sm leading-relaxed text-paper-muted">
+          Shipping is calculated at checkout and shown before you pay.
+          Orders dispatch in 1–3 business days. Transit after dispatch:
+          5–12 business days in the US, 7–15 in the EU, and 10–20 for the
+          rest of the world.
+        </p>
+        <p className="mt-2 text-sm leading-relaxed text-paper-muted">
+          30-day returns from delivery. Return postage is on you unless the
+          item arrived damaged, faulty, or not as described — then it is on
+          us. Refunds are processed within 5–10 business days after a return
+          arrives. See the{" "}
+          <LocalizedClientLink
+            href="/shipping"
+            className="underline decoration-paper-border underline-offset-4 hover:text-paper-accent transition-colors"
+          >
+            shipping page
+          </LocalizedClientLink>{" "}
+          and the{" "}
+          <LocalizedClientLink
+            href="/returns"
+            className="underline decoration-paper-border underline-offset-4 hover:text-paper-accent transition-colors"
+          >
+            returns page
+          </LocalizedClientLink>
+          .
+        </p>
+      </div>
     </div>
   )
 }

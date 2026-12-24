@@ -3,6 +3,7 @@ import { notFound } from "next/navigation"
 
 import { getCategoryByHandle, listCategories } from "@lib/data/categories"
 import { listRegions } from "@lib/data/regions"
+import { getSiteOrigin } from "@lib/util/site"
 import { HttpTypes, StoreRegion } from "@medusajs/types"
 import CategoryTemplate from "@modules/categories/templates"
 import { SortOptions } from "@modules/store/components/refinement-list/sort-products"
@@ -67,11 +68,15 @@ export async function generateMetadata(props: Props): Promise<Metadata> {
 
     const description = productCategory.description ?? `${title} category.`
 
+    const origin = await getSiteOrigin()
+
     return {
       title: `${title} | 3rd Eye Supply`,
       description,
       alternates: {
-        canonical: `${params.category.join("/")}`,
+        // Was just the joined category handles — a relative fragment that
+        // resolved against the current URL and never pointed at this page.
+        canonical: `${origin}/${params.countryCode}/categories/${params.category.join("/")}`,
       },
     }
   } catch {
@@ -91,13 +96,39 @@ export default async function CategoryPage(props: Props) {
     notFound()
   }
 
+  const origin = await getSiteOrigin()
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      {
+        "@type": "ListItem",
+        position: 1,
+        name: "Store",
+        item: `${origin}/${params.countryCode}/store`,
+      },
+      {
+        "@type": "ListItem",
+        position: 2,
+        name: productCategory.name,
+        item: `${origin}/${params.countryCode}/categories/${params.category.join("/")}`,
+      },
+    ],
+  }
+
   return (
-    <CategoryTemplate
-      category={productCategory}
-      sortBy={sortBy}
-      page={page}
-      countryCode={params.countryCode}
-      optionValueIds={optionValueIds}
-    />
+    <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+      />
+      <CategoryTemplate
+        category={productCategory}
+        sortBy={sortBy}
+        page={page}
+        countryCode={params.countryCode}
+        optionValueIds={optionValueIds}
+      />
+    </>
   )
 }

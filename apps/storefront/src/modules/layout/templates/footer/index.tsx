@@ -6,6 +6,7 @@ import { Text, clx } from "@modules/common/components/ui"
 import { MotionConfig } from "framer-motion"
 
 import BackToTop from "@modules/layout/templates/footer/back-to-top"
+import EmailCapture from "@modules/common/components/email-capture"
 import FooterLiftLink from "./footer-lift-link"
 
 /**
@@ -54,6 +55,12 @@ export default async function Footer() {
                 a Ritual Builder, and real stones, plainly described, shipped
                 from our supplier partners.
               </Text>
+              {/* Email capture: posts to /store/email-subscribers (the
+                  email-marketing module). Sits in the brand column so the
+                  link grid beside it is unchanged. */}
+              <div className="mt-6">
+                <EmailCapture source="footer" testId="footer-email-capture" />
+              </div>
             </div>
             <div className="font-humanist gap-10 md:gap-x-16 grid grid-cols-2 sm:grid-cols-3">
               {productCategories && productCategories?.length > 0 && (

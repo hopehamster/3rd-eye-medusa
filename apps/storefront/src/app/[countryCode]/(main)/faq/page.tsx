@@ -45,8 +45,27 @@ const FAQS = [
 ]
 
 export default async function FaqPage() {
+  // FAQ structured data, generated from the same FAQS list the page
+  // renders, so the markup can never drift from the visible answers.
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: FAQS.map((item) => ({
+      "@type": "Question",
+      name: item.q,
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: item.a,
+      },
+    })),
+  }
+
   return (
     <div className="bg-paper-bg paper-grain text-paper-text">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+      />
       <div className="relative z-[2] mx-auto max-w-4xl px-6 py-12">
         <header className="mb-10 max-w-2xl">
           <h1 className="type-h1 text-paper-text mb-4">

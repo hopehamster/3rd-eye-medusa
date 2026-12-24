@@ -34,6 +34,7 @@ export default async function ProductPreview({
             <Thumbnail
               thumbnail={product.thumbnail}
               images={product.images}
+              alt={product.title ?? undefined}
               size="full"
               isFeatured={isFeatured}
               className="!bg-paper-surface !shadow-none rounded-soft overflow-hidden border border-paper-borderSoft"

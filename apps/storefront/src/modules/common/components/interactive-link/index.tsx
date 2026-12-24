@@ -23,7 +23,7 @@ const InteractiveLink = ({
       <Text className="text-paper-accent">{children}</Text>
       <ArrowUpRightMini
         className="group-hover:rotate-45 ease-in-out duration-150"
-        color="#2E5339"
+        color="#9030C0"
       />
     </LocalizedClientLink>
   )

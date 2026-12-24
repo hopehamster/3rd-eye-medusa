@@ -3,6 +3,7 @@ import { notFound } from "next/navigation"
 
 import { getCollectionByHandle, listCollections } from "@lib/data/collections"
 import { listRegions } from "@lib/data/regions"
+import { getSiteOrigin } from "@lib/util/site"
 import { StoreCollection, StoreRegion } from "@medusajs/types"
 import CollectionTemplate from "@modules/collections/templates"
 import { SortOptions } from "@modules/store/components/refinement-list/sort-products"
@@ -71,9 +72,14 @@ export async function generateMetadata(props: Props): Promise<Metadata> {
     notFound()
   }
 
+  const origin = await getSiteOrigin()
+
   const metadata = {
     title: `${collection.title} | 3rd Eye Supply`,
     description: `${collection.title} collection`,
+    alternates: {
+      canonical: `${origin}/${params.countryCode}/collections/${params.handle}`,
+    },
   } as Metadata
 
   return metadata
@@ -93,13 +99,39 @@ export default async function CollectionPage(props: Props) {
     notFound()
   }
 
+  const origin = await getSiteOrigin()
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      {
+        "@type": "ListItem",
+        position: 1,
+        name: "Store",
+        item: `${origin}/${params.countryCode}/store`,
+      },
+      {
+        "@type": "ListItem",
+        position: 2,
+        name: collection.title,
+        item: `${origin}/${params.countryCode}/collections/${params.handle}`,
+      },
+    ],
+  }
+
   return (
-    <CollectionTemplate
-      collection={collection}
-      page={page}
-      sortBy={sortBy}
-      countryCode={params.countryCode}
-      optionValueIds={optionValueIds}
-    />
+    <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+      />
+      <CollectionTemplate
+        collection={collection}
+        page={page}
+        sortBy={sortBy}
+        countryCode={params.countryCode}
+        optionValueIds={optionValueIds}
+      />
+    </>
   )
 }

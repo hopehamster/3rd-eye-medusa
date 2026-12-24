@@ -1,6 +1,7 @@
 import { Metadata } from "next"
 import OracleExperience from "@modules/oracle/components/oracle-experience"
 import OracleMemory from "@modules/oracle/components/oracle-memory"
+import EmailCapture from "@modules/common/components/email-capture"
 import { retrieveCustomer } from "@lib/data/customer"
 
 export const metadata: Metadata = {
@@ -31,6 +32,16 @@ export default async function OraclePage({
       />
       {/* Renders nothing for guests; the control is for members with memory. */}
       <OracleMemory />
+      {/* Email capture (source="oracle"): same shared form as the footer,
+          stored by the same backend route. */}
+      <div className="mx-auto max-w-md px-6 pb-12">
+        <EmailCapture
+          source="oracle"
+          heading="Letters from the Oracles"
+          blurb="Occasional letters with new pieces and new Canon guides. No noise in between."
+          testId="oracle-email-capture"
+        />
+      </div>
     </>
   )
 }

@@ -1,6 +1,7 @@
 import { Metadata } from "next"
 import { notFound } from "next/navigation"
 import ProductTemplate from "@modules/products/templates"
+import { getSiteOrigin } from "@lib/util/site"
 import { HttpTypes } from "@medusajs/types"
 
 type Props = {
@@ -27,6 +28,8 @@ export async function generateMetadata(props: Props): Promise<Metadata> {
     ? `${product.title} — ${product.subtitle}`
     : product.title
 
+  const origin = await getSiteOrigin()
+
   return {
     title: pageTitle,
     description,
@@ -43,7 +46,9 @@ export async function generateMetadata(props: Props): Promise<Metadata> {
       images: product.thumbnail ? [product.thumbnail] : [],
     },
     alternates: {
-      canonical: `/us/products/${params.handle}`,
+      // Country-aware and absolute, matching the sitemap's URL pattern —
+      // this used to hardcode `/us/...` for every region.
+      canonical: `${origin}/${params.countryCode}/products/${params.handle}`,
     },
   }
 }
@@ -84,7 +89,7 @@ async function fetchProduct(
       handle,
       region_id: region.id,
       fields:
-        "id,handle,title,subtitle,description,thumbnail,images,metadata,material,origin_country,weight,length,width,height,*collection,*variants.calculated_price,*variants.images,*variants.options,*options,*tags",
+        "id,handle,title,subtitle,description,thumbnail,images,metadata,material,origin_country,weight,length,width,height,*collection,*variants.calculated_price,*variants.images,*variants.options,*variants.inventory_quantity,*variants.manage_inventory,*variants.allow_backorder,*options,*tags",
     })
 
     const productsRes = await fetch(
@@ -102,6 +107,79 @@ async function fetchProduct(
   }
 }
 
+type VariantWithPriceAndStock = HttpTypes.StoreProductVariant & {
+  calculated_price?: {
+    calculated_amount: number
+    currency_code: string
+  } | null
+  inventory_quantity?: number | null
+  manage_inventory?: boolean | null
+  allow_backorder?: boolean | null
+}
+
+/**
+ * Product structured data, built only from fields this page already
+ * fetched for the template: the cheapest variant's calculated price
+ * (Medusa amounts are minor units, so /100 for the major-unit price
+ * schema.org expects), its currency, and stock derived the same way
+ * ProductActions decides a variant can be bought. No reviews or
+ * aggregateRating — the store has not earned any yet.
+ */
+async function buildProductJsonLd(
+  product: HttpTypes.StoreProduct,
+  region: HttpTypes.StoreRegion,
+  countryCode: string
+) {
+  const origin = await getSiteOrigin()
+  const url = `${origin}/${countryCode}/products/${product.handle}`
+  const variants = (product.variants ?? []) as VariantWithPriceAndStock[]
+  const priced = variants
+    .filter((v) => v.calculated_price?.calculated_amount != null)
+    .sort(
+      (a, b) =>
+        (a.calculated_price?.calculated_amount ?? 0) -
+        (b.calculated_price?.calculated_amount ?? 0)
+    )
+  const cheapest = priced[0]
+
+  const anyInStock = variants.some(
+    (v) =>
+      !v.manage_inventory ||
+      v.allow_backorder ||
+      (v.inventory_quantity ?? 0) > 0
+  )
+
+  const images = [
+    product.thumbnail,
+    ...(product.images ?? []).map((image) => image.url),
+  ].filter((image): image is string => Boolean(image))
+
+  return {
+    "@context": "https://schema.org",
+    "@type": "Product",
+    name: product.title,
+    ...(product.description ? { description: product.description } : {}),
+    ...(images.length ? { image: images } : {}),
+    url,
+    ...(cheapest
+      ? {
+          offers: {
+            "@type": "Offer",
+            url,
+            priceCurrency:
+              cheapest.calculated_price?.currency_code ??
+              region.currency_code.toUpperCase(),
+            // Minor units (cents) -> major units, as a plain decimal string.
+            price: ((cheapest.calculated_price?.calculated_amount ?? 0) / 100).toFixed(2),
+            availability: anyInStock
+              ? "https://schema.org/InStock"
+              : "https://schema.org/OutOfStock",
+          },
+        }
+      : {}),
+  }
+}
+
 export default async function ProductPage(props: Props) {
   const params = await props.params
   const { product, region } = await fetchProduct(params.handle, params.countryCode)
@@ -110,12 +188,24 @@ export default async function ProductPage(props: Props) {
     notFound()
   }
 
+  const jsonLd = await buildProductJsonLd(
+    product,
+    region,
+    params.countryCode
+  )
+
   return (
-    <ProductTemplate
-      product={product}
-      region={region}
-      countryCode={params.countryCode}
-      images={product.images ?? []}
-    />
+    <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+      />
+      <ProductTemplate
+        product={product}
+        region={region}
+        countryCode={params.countryCode}
+        images={product.images ?? []}
+      />
+    </>
   )
 }

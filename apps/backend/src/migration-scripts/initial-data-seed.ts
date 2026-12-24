@@ -233,7 +233,12 @@ export default async function initial_data_seed({
         shipping_profile_id: shippingProfile.id,
         type: {
           label: "Standard",
-          description: "Ship in 2-3 days.",
+          // Approved terms (2026-11-28): dispatch 1-3 business days; transit
+          // is quoted separately per zone. The $0.10 starter price below is
+          // demo seed data only — the live rate is set by
+          // src/scripts/update-shipping-rates.ts (US flat $5.95, from real
+          // CJ freight figures; see that file for the math).
+          description: "Dispatch in 1-3 business days.",
           code: "standard",
         },
         prices: [

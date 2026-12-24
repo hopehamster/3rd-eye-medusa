@@ -143,6 +143,7 @@ const StoreHits = ({ hitsPerPage, currencyCode }: StoreHitsProps) => {
                     >
                       <Thumbnail
                         thumbnail={hit.thumbnail}
+                        alt={hit.title ?? undefined}
                         size="full"
                         className="!bg-paper-surface !shadow-none rounded-soft overflow-hidden border border-paper-borderSoft"
                         imageClassName="object-contain p-4"

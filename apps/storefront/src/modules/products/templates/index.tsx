@@ -8,6 +8,7 @@ import Breadcrumbs from "@modules/common/components/breadcrumbs"
 import { getProductShelf } from "@modules/store/data/shelves"
 import ProductViewTracker from "@modules/products/components/product-view-tracker"
 import RelatedProducts from "@modules/products/components/related-products"
+import ProductGuides from "@modules/products/components/product-guides"
 import RitualBlock from "@modules/products/components/ritual-block"
 import TrustNotes from "@modules/products/components/trust-notes"
 import ProductInfo from "@modules/products/templates/product-info"
@@ -116,6 +117,11 @@ const ProductTemplate: React.FC<ProductTemplateProps> = ({
         </div>
 
         <RitualBlock product={product} />
+        {/* Additive only: links Canon guides sharing this product's
+            intents; renders nothing when no guide matches. */}
+        <Suspense fallback={null}>
+          <ProductGuides product={product} />
+        </Suspense>
       </div>
       <div
         className="content-container pb-16 small:pb-24"
