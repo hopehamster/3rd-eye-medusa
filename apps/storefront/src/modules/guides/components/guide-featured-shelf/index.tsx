@@ -44,16 +44,31 @@ async function fetchShelfProducts(
 
     const fields =
       "id,handle,title,thumbnail,material,*images,*variants.calculated_price,+metadata"
-    const res = await fetch(
-      `${backendUrl}/store/products?limit=100&region_id=${region.id}&fields=${fields}`,
-      { headers }
-    )
-    if (!res.ok) return []
-    const data = await res.json()
-    return filterShelfProducts(
-      (data.products ?? []) as HttpTypes.StoreProduct[],
-      shelf
-    )
+    // Page through the WHOLE catalogue before filtering (#147): a single
+    // limit=100 page silently drops every product past the first 100, so a
+    // shelf whose products sit past the cap would render an empty block.
+    // Same offset-paging shape as RelatedProducts.
+    const PAGE_SIZE = 100
+    const MAX_PAGES = 50
+    const collected: HttpTypes.StoreProduct[] = []
+    for (let page = 0; page < MAX_PAGES; page++) {
+      const offset = page * PAGE_SIZE
+      const res = await fetch(
+        `${backendUrl}/store/products?limit=${PAGE_SIZE}&offset=${offset}&region_id=${region.id}&fields=${fields}`,
+        { headers }
+      )
+      if (!res.ok) return []
+      const data = await res.json()
+      const batch = (data.products ?? []) as HttpTypes.StoreProduct[]
+      collected.push(...batch)
+      if (
+        batch.length < PAGE_SIZE ||
+        (typeof data.count === "number" && offset + PAGE_SIZE >= data.count)
+      ) {
+        break
+      }
+    }
+    return filterShelfProducts(collected, shelf)
   } catch {
     return []
   }
